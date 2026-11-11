@@ -1,0 +1,40 @@
+Configuration ready.
+Expected segment length: 15,000 samples per segment
+Loaded file: C:\Me\EEG_Project\Ostad\Raw EEG Data.txt
+Rows: 84,024 | Columns: 6
+    0     1      2      3     4   5
+ 4.91 11.17 -71.89 -11.31 -8.70 0.0
+ 3.35 11.04 -66.83  -8.33 -5.35 0.0
+ 0.52 12.28 -62.65  -3.22 -0.28 0.0
+-2.66 14.80 -59.73   2.96  5.55 0.0
+-5.16 16.82 -59.18   7.38  9.76 0.0
+EEG column: 4 | Trigger column: 6
+EEG finite samples: 84,024/84,024
+Detected 5 trigger peaks in total.
+Selected final four trigger peaks (0-based sample indices): [32128, 47287, 63359, 78438]
+
+Extracted intervals (0-based, inclusive):
+  1. Eyes Closed 1: samples 17,129–32,128 (30.00 s)
+  2. Eyes Open 1: samples 32,288–47,287 (30.00 s)
+  3. Eyes Closed 2: samples 48,360–63,359 (30.00 s)
+  4. Eyes Open 2: samples 63,439–78,438 (30.00 s)
+Segment matrix shape: (15000, 4) (samples × segments)
+      Segment  Samples  Outliers replaced  Outliers (%)  Original SD  Cleaned SD
+Eyes Closed 1    15000                292         1.947        9.713       8.850
+  Eyes Open 1    15000                353         2.353        8.247       6.870
+Eyes Closed 2    15000                288         1.920        9.818       9.068
+  Eyes Open 2    15000                340         2.267        9.271       8.150
+Outlier counts per segment:
+  Eyes Closed 1: 292 (1.95%)
+  Eyes Open 1: 353 (2.35%)
+  Eyes Closed 2: 288 (1.92%)
+  Eyes Open 2: 340 (2.27%)
+  Condition  Mean alpha power (PSD integral)
+Eyes Closed                        30.652886
+  Eyes Open                         9.247349
+Note: the PSD averages the two segments assigned to each condition.
+      Segment  Mean smoothed relative alpha
+Eyes Closed 1                        0.3977
+  Eyes Open 1                        0.1937
+Eyes Closed 2                        0.3580
+  Eyes Open 2                        0.1882

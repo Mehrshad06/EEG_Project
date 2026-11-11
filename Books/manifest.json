@@ -1,0 +1,178 @@
+[
+  {
+    "id": "P01",
+    "path": "Books\\10.1109_embc44109.2020.9176741_w7u2.pdf",
+    "pages": 4,
+    "sha256": "0cded646ed32f7dc93fff6977ceac9923e4f2966ff6d8d8b82e5db802f006db0",
+    "title": "TinySleepNet",
+    "doi": "10.1109/EMBC44109.2020.9176741",
+    "priority": "high",
+    "summary": "Books/summaries/P01_TinySleepNet.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P02",
+    "path": "Books\\papers\\10.1016_j.bspc.2026.109687_n8jf.pdf",
+    "pages": 18,
+    "sha256": "9c6b04ff9445fa28da78131c81aed99fcdcb4f068a75589e9e597c56d7107d39",
+    "title": "DGC-STGAT",
+    "doi": "10.1016/j.bspc.2026.109687",
+    "priority": "low",
+    "summary": "Books/summaries/P02_DGC-STGAT.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P03",
+    "path": "Books\\papers\\10.1016_j.smrv.2024.101897_apob.pdf",
+    "pages": 12,
+    "sha256": "6f075db071c98522c85066b2b8ed3ab8e4edc8144e417868313bc9633b3671a4",
+    "title": "Sleep_staging_review",
+    "doi": "10.1016/j.smrv.2024.101897",
+    "priority": "high",
+    "summary": "Books/summaries/P03_Sleep_staging_review.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P04",
+    "path": "Books\\papers\\10.1088_1741-2552_ae1f3c_fty8.pdf",
+    "pages": 19,
+    "sha256": "0bd49a58c6a5a1fdbff8b383216aa5ad180762cb4dda6506ba11963a089dce51",
+    "title": "Hybrid_dataset_distillation",
+    "doi": "10.1088/1741-2552/ae1f3c",
+    "priority": "low",
+    "summary": "Books/summaries/P04_Hybrid_dataset_distillation.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P05",
+    "path": "Books\\papers\\10.1109_jbhi.2025.3599874_fy9a.pdf",
+    "pages": 14,
+    "sha256": "57f90c4f36d0e5dc1a66bc248041b05f9a51b917cc94de20644b3eaaaa65df4d",
+    "title": "Ear_EEG_probabilistic_ensemble",
+    "doi": "10.1109/JBHI.2025.3599874",
+    "priority": "highest",
+    "summary": "Books/summaries/P05_Ear_EEG_probabilistic_ensemble.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P06",
+    "path": "Books\\papers\\10.1109_tnnls.2022.3210384_6xr8.pdf",
+    "pages": 15,
+    "sha256": "2f346b736aaaa3046c1ffb2a3b17e2b9df3bbe90e58afa1d4746ae4819875d16",
+    "title": "Amplitude_time_dual_view",
+    "doi": "10.1109/TNNLS.2022.3210384",
+    "priority": "medium",
+    "summary": "Books/summaries/P06_Amplitude_time_dual_view.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P07",
+    "path": "Books\\papers\\10.1109_tnsre.2025.3606128_96a4.pdf",
+    "pages": 12,
+    "sha256": "f2ce696364054eb2a41408d1a416128465e21c840d37172d9e2da8f80e8a1f01",
+    "title": "KAleep_Net",
+    "doi": "10.1109/TNSRE.2025.3606128",
+    "priority": "medium",
+    "summary": "Books/summaries/P07_KAleep_Net.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P08",
+    "path": "Books\\papers\\10.1111_jsr.14368_qbqm.pdf",
+    "pages": 19,
+    "sha256": "8b8df2eaee18f99d835d1fc1bc0db210b4da9aece62133270cdeb38777ba86ac",
+    "title": "Custom_ear_sensor_validation",
+    "doi": "10.1111/jsr.14368",
+    "priority": "highest",
+    "summary": "Books/summaries/P08_Custom_ear_sensor_validation.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P09",
+    "path": "Books\\papers\\An_Attention-Based_Deep_Learning_Approach_for_Sleep_Stage_Classification_With_Single-Channel_EEG.pdf",
+    "pages": 10,
+    "sha256": "5639c725cd12a1505987e6145f56168dc58cad659c49395d949cab58fd5b9473",
+    "title": "AttnSleep",
+    "doi": "10.1109/TNSRE.2021.3076234",
+    "priority": "high",
+    "summary": "Books/summaries/P09_AttnSleep.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P10",
+    "path": "Books\\papers\\s42234-026-00207-x.pdf",
+    "pages": 27,
+    "sha256": "34765e67f150ff8dc8bf7250c52f5b4536f74a50c69328da016bba1fdc32c49d",
+    "title": "NextSense_in_ear_validation",
+    "doi": "10.1186/s42234-026-00207-x",
+    "priority": "highest",
+    "summary": "Books/summaries/P10_NextSense_in_ear_validation.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P11",
+    "path": "Books\\papers\\Single-Channel_Ear-EEG_Automatic_Sleep_Staging_With_a_Deep_Transfer_Learning_Approach.pdf",
+    "pages": 15,
+    "sha256": "b3c631ea3e94e6ae79eee9c78d5403b6c43c51dba8f995d5aa8b967fb7e79e88",
+    "title": "MFAttSleepNet_transfer",
+    "doi": "10.1109/ACCESS.2026.3656963",
+    "priority": "highest",
+    "summary": "Books/summaries/P11_MFAttSleepNet_transfer.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P12",
+    "path": "Books/additional/P12_Mikkelsen_2025_fulltext.xml",
+    "pages": null,
+    "sha256": "5c9f6b3bae8eb326703989e6c8a2526d992c7a178d3109f4919205613debf05a",
+    "title": "Ear_EEG_open_datasets",
+    "doi": "10.1038/s41597-025-04579-8",
+    "priority": "highest",
+    "summary": "Books/summaries/P12_Ear_EEG_open_datasets.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P13",
+    "path": "Books/additional/P13_Liu_2020_Random_Forest_HMM.pdf",
+    "pages": 26,
+    "sha256": "8f26f951b99429a84b0ed26fdaf9c3cba98b1d6fb261a7216ec7cf9ab86ae4fb",
+    "title": "Weighted_RF_HMM",
+    "doi": "10.32604/cmes.2020.08731",
+    "priority": "high",
+    "summary": "Books/summaries/P13_Weighted_RF_HMM.md",
+    "review": "body, methods, results and limitations reviewed; key raster tables checked where needed"
+  },
+  {
+    "id": "P14",
+    "path": "Books/additional/P14_Ludlam_2012_visual_attention_publisher_page.html",
+    "pages": null,
+    "sha256": "3bddda089ce6ab7001955827710d432affbdb2140e8650ca19be7a66d7d7fc92",
+    "title": "Objective_visual_attention_alpha",
+    "doi": "10.1007/s10633-012-9357-7",
+    "priority": "high",
+    "summary": "Books/summaries/P14_Objective_visual_attention_alpha.md",
+    "review": "reviewed source methods, findings and limitations; P14 publisher landing page supplemented by accessible indexed full-text excerpts"
+  },
+  {
+    "id": "P15",
+    "path": "Books/additional/P15_Mikkelsen_2015_EEG_Recorded_from_Ear.pdf",
+    "pages": 8,
+    "sha256": "06de0070ae8226fe6b9594542799aad26c1305c3d759b88fa850a0fe3a97a19f",
+    "title": "Ear_EEG_alpha_reactivity",
+    "doi": "10.3389/fnins.2015.00438",
+    "priority": "highest",
+    "summary": "Books/summaries/P15_Ear_EEG_alpha_reactivity.md",
+    "review": "reviewed paper methods, findings and limitations"
+  },
+  {
+    "id": "P16",
+    "path": "Books/additional/P16_Hartoyo_2020_alpha_blocking_model.pdf",
+    "pages": 19,
+    "sha256": "2992bcc7a4e96a82688372ee05706be45a99560a1ac510cc0db93615c2e29eab",
+    "title": "Individual_alpha_blocking",
+    "doi": "10.1371/journal.pcbi.1007662",
+    "priority": "high",
+    "summary": "Books/summaries/P16_Individual_alpha_blocking.md",
+    "review": "reviewed paper methods, findings and limitations"
+  }
+]

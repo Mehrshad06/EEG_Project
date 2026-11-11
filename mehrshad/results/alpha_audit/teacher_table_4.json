@@ -1,0 +1,18 @@
+[
+  {
+    "Segment":"Eyes Closed 1",
+    "Mean smoothed relative alpha":0.3977
+  },
+  {
+    "Segment":"Eyes Open 1",
+    "Mean smoothed relative alpha":0.1937
+  },
+  {
+    "Segment":"Eyes Closed 2",
+    "Mean smoothed relative alpha":0.358
+  },
+  {
+    "Segment":"Eyes Open 2",
+    "Mean smoothed relative alpha":0.1882
+  }
+]

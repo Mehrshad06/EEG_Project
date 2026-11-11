@@ -1,0 +1,512 @@
+{
+  "fs_assumed": 500,
+  "samples": 84024,
+  "duration_seconds": 168.048,
+  "units": "unknown file units",
+  "condition_labels": "assumed from notebook, unverified by user",
+  "all_peaks": [
+    14966,
+    32128,
+    47287,
+    63359,
+    78438
+  ],
+  "selected_peaks": [
+    32128,
+    47287,
+    63359,
+    78438
+  ],
+  "peak_heights": [
+    8.22,
+    5.41,
+    5.41,
+    5.41,
+    5.41
+  ],
+  "peak_prominences": [
+    13.64,
+    9.84,
+    9.84,
+    9.84,
+    9.84
+  ],
+  "peak_spacing_seconds": [
+    34.324,
+    30.318,
+    32.144,
+    30.158
+  ],
+  "intervals_inclusive": [
+    [
+      17129,
+      32128
+    ],
+    [
+      32288,
+      47287
+    ],
+    [
+      48360,
+      63359
+    ],
+    [
+      63439,
+      78438
+    ]
+  ],
+  "channels_summary": [
+    {
+      "channel": "EARR",
+      "mode": "raw",
+      "assumed_EC_over_EO_alpha": 1.2448133871814917,
+      "difference_db": 0.9510425023348898
+    },
+    {
+      "channel": "EARR",
+      "mode": "cleaned",
+      "assumed_EC_over_EO_alpha": 1.5330110354099555,
+      "difference_db": 1.855452811429592
+    },
+    {
+      "channel": "EARL",
+      "mode": "raw",
+      "assumed_EC_over_EO_alpha": 2.576465724232996,
+      "difference_db": 4.1102436924014105
+    },
+    {
+      "channel": "EARL",
+      "mode": "cleaned",
+      "assumed_EC_over_EO_alpha": 3.3147755835777835,
+      "difference_db": 5.204541311984244
+    },
+    {
+      "channel": "T8",
+      "mode": "raw",
+      "assumed_EC_over_EO_alpha": 1.8570392925034254,
+      "difference_db": 2.6882109293573366
+    },
+    {
+      "channel": "T8",
+      "mode": "cleaned",
+      "assumed_EC_over_EO_alpha": 2.4557333239357217,
+      "difference_db": 3.9018120358014023
+    },
+    {
+      "channel": "T7",
+      "mode": "raw",
+      "assumed_EC_over_EO_alpha": 3.0133203572352354,
+      "difference_db": 4.790453055809439
+    },
+    {
+      "channel": "T7",
+      "mode": "cleaned",
+      "assumed_EC_over_EO_alpha": 3.4632847644049556,
+      "difference_db": 5.394882023566225
+    }
+  ],
+  "trial_results": [
+    {
+      "channel": "EARR",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 39.13532156691922,
+      "relative_alpha": 0.25738109220555255,
+      "alpha_band_max_hz": 8.636474609375
+    },
+    {
+      "channel": "EARR",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "cleaned",
+      "replaced_samples": 373,
+      "alpha_power": 24.409229653130687,
+      "relative_alpha": 0.27229336918354,
+      "alpha_band_max_hz": 8.72802734375
+    },
+    {
+      "channel": "EARR",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 31.645123351630744,
+      "relative_alpha": 0.2119932237928447,
+      "alpha_band_max_hz": 8.209228515625
+    },
+    {
+      "channel": "EARR",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "cleaned",
+      "replaced_samples": 379,
+      "alpha_power": 15.232648545997616,
+      "relative_alpha": 0.19337047398924234,
+      "alpha_band_max_hz": 8.1787109375
+    },
+    {
+      "channel": "EARR",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 38.37331568529042,
+      "relative_alpha": 0.2348553417926858,
+      "alpha_band_max_hz": 8.209228515625
+    },
+    {
+      "channel": "EARR",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "cleaned",
+      "replaced_samples": 393,
+      "alpha_power": 22.980271612058196,
+      "relative_alpha": 0.24039873137715928,
+      "alpha_band_max_hz": 8.087158203125
+    },
+    {
+      "channel": "EARR",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 30.620143113493647,
+      "relative_alpha": 0.1955671500658178,
+      "alpha_band_max_hz": 8.056640625
+    },
+    {
+      "channel": "EARR",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "cleaned",
+      "replaced_samples": 403,
+      "alpha_power": 15.680045603341014,
+      "relative_alpha": 0.17708320211868928,
+      "alpha_band_max_hz": 8.056640625
+    },
+    {
+      "channel": "EARL",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 36.52257013944664,
+      "relative_alpha": 0.4018939483038662,
+      "alpha_band_max_hz": 9.33837890625
+    },
+    {
+      "channel": "EARL",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "cleaned",
+      "replaced_samples": 292,
+      "alpha_power": 31.617733724492197,
+      "relative_alpha": 0.42302259415424903,
+      "alpha_band_max_hz": 9.33837890625
+    },
+    {
+      "channel": "EARL",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 13.458810582662899,
+      "relative_alpha": 0.19969055842722352,
+      "alpha_band_max_hz": 8.23974609375
+    },
+    {
+      "channel": "EARL",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "cleaned",
+      "replaced_samples": 353,
+      "alpha_power": 8.502555059329058,
+      "relative_alpha": 0.1844901952136403,
+      "alpha_band_max_hz": 8.23974609375
+    },
+    {
+      "channel": "EARL",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 33.53281550077015,
+      "relative_alpha": 0.36946948769928273,
+      "alpha_band_max_hz": 9.674072265625
+    },
+    {
+      "channel": "EARL",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "cleaned",
+      "replaced_samples": 288,
+      "alpha_power": 29.6880377483593,
+      "relative_alpha": 0.385615147768389,
+      "alpha_band_max_hz": 9.674072265625
+    },
+    {
+      "channel": "EARL",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 13.731687230410866,
+      "relative_alpha": 0.17953938602555178,
+      "alpha_band_max_hz": 8.11767578125
+    },
+    {
+      "channel": "EARL",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "cleaned",
+      "replaced_samples": 340,
+      "alpha_power": 9.992142372550022,
+      "relative_alpha": 0.17126098139661194,
+      "alpha_band_max_hz": 8.148193359375
+    },
+    {
+      "channel": "T8",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 43.83538642476917,
+      "relative_alpha": 0.3439327637703447,
+      "alpha_band_max_hz": 8.880615234375
+    },
+    {
+      "channel": "T8",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "cleaned",
+      "replaced_samples": 326,
+      "alpha_power": 36.18914637566446,
+      "relative_alpha": 0.3740198846270183,
+      "alpha_band_max_hz": 8.9111328125
+    },
+    {
+      "channel": "T8",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 23.094443233257124,
+      "relative_alpha": 0.20659277423088612,
+      "alpha_band_max_hz": 8.209228515625
+    },
+    {
+      "channel": "T8",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "cleaned",
+      "replaced_samples": 361,
+      "alpha_power": 13.451805291684114,
+      "relative_alpha": 0.1933438102643916,
+      "alpha_band_max_hz": 8.209228515625
+    },
+    {
+      "channel": "T8",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 44.630676532991444,
+      "relative_alpha": 0.3235324573410137,
+      "alpha_band_max_hz": 9.674072265625
+    },
+    {
+      "channel": "T8",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "cleaned",
+      "replaced_samples": 341,
+      "alpha_power": 36.125823184834715,
+      "relative_alpha": 0.34614076095251783,
+      "alpha_band_max_hz": 9.674072265625
+    },
+    {
+      "channel": "T8",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 24.54378570184627,
+      "relative_alpha": 0.21238462239228012,
+      "alpha_band_max_hz": 8.1787109375
+    },
+    {
+      "channel": "T8",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "cleaned",
+      "replaced_samples": 373,
+      "alpha_power": 15.99559799744925,
+      "relative_alpha": 0.2089647709685084,
+      "alpha_band_max_hz": 8.148193359375
+    },
+    {
+      "channel": "T7",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 41.79333204448433,
+      "relative_alpha": 0.4213712034011678,
+      "alpha_band_max_hz": 9.307861328125
+    },
+    {
+      "channel": "T7",
+      "trial": 1,
+      "label_assumed": "Eyes Closed 1",
+      "start_sample": 17129,
+      "end_sample_inclusive": 32128,
+      "mode": "cleaned",
+      "replaced_samples": 201,
+      "alpha_power": 38.451750487455456,
+      "relative_alpha": 0.43122721638635075,
+      "alpha_band_max_hz": 9.307861328125
+    },
+    {
+      "channel": "T7",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 13.108653977458317,
+      "relative_alpha": 0.19361541858604722,
+      "alpha_band_max_hz": 11.65771484375
+    },
+    {
+      "channel": "T7",
+      "trial": 2,
+      "label_assumed": "Eyes Open 1",
+      "start_sample": 32288,
+      "end_sample_inclusive": 47287,
+      "mode": "cleaned",
+      "replaced_samples": 282,
+      "alpha_power": 10.48358985822743,
+      "relative_alpha": 0.18826761475066703,
+      "alpha_band_max_hz": 11.627197265625
+    },
+    {
+      "channel": "T7",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 37.721552258487726,
+      "relative_alpha": 0.39684271353862016,
+      "alpha_band_max_hz": 9.70458984375
+    },
+    {
+      "channel": "T7",
+      "trial": 3,
+      "label_assumed": "Eyes Closed 2",
+      "start_sample": 48360,
+      "end_sample_inclusive": 63359,
+      "mode": "cleaned",
+      "replaced_samples": 224,
+      "alpha_power": 35.199195748210826,
+      "relative_alpha": 0.4069701356830148,
+      "alpha_band_max_hz": 9.674072265625
+    },
+    {
+      "channel": "T7",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "raw",
+      "replaced_samples": 0,
+      "alpha_power": 13.279142498296451,
+      "relative_alpha": 0.2101908350647808,
+      "alpha_band_max_hz": 9.185791015625
+    },
+    {
+      "channel": "T7",
+      "trial": 4,
+      "label_assumed": "Eyes Open 2",
+      "start_sample": 63439,
+      "end_sample_inclusive": 78438,
+      "mode": "cleaned",
+      "replaced_samples": 291,
+      "alpha_power": 10.782621627653837,
+      "relative_alpha": 0.20739461304646772,
+      "alpha_band_max_hz": 9.185791015625
+    }
+  ],
+  "source_sha256": {
+    "EOEC_EEG_Analysis.ipynb": "38592db7b832a8e77d0d9bad2bca375ae91794dc97e159bebd5ba755d0a595ee",
+    "Raw EEG Data.txt": "940751bd6c0fa3a7c079d54195fcad7e2f2ebbfb2da1ee37d097590888e37a20"
+  },
+  "checks": {
+    "finite_input": true,
+    "nonoverlapping_trials": true,
+    "teacher_reproduced": true,
+    "synthetic_10Hz": true,
+    "source_hashes_unchanged": true
+  },
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.1"
+  }
+}

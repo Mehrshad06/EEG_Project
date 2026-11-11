@@ -1,0 +1,20 @@
+# Suggested root ignore file; copy only when choosing repository contents.
+**/__pycache__/
+**/*.py[cod]
+**/.ipynb_checkpoints/
+**/.venv/
+**/venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+# Future datasets and training artifacts stay local by default.
+mehrshad/data/
+mehrshad/checkpoints/
+mehrshad/runs/
+# Existing papers and teacher inputs are NOT silently excluded here.
+# For a public code-only repository, consider these explicit exclusions:
+# Books/**/*.pdf
+# Books/additional/*.xml
+# Ostad/

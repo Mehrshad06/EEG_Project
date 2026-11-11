@@ -1,0 +1,27 @@
+{
+  "train_subjects": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "validation_subjects": [
+    4
+  ],
+  "test_subjects": [
+    5
+  ],
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "samples": {
+    "0": 841,
+    "1": 1103,
+    "2": 1025,
+    "3": 952,
+    "4": 1236,
+    "5": 672
+  },
+  "alpha_normalization_train_mean": -1.6718047857284546,
+  "alpha_normalization_train_std": 0.3474974036216736,
+  "notes": "Pilot reimplementation, ordinary LSTM without peepholes; six subjects one night each, not original paper protocol. Stage labels only, no eye ground truth. Padding ignored in loss. 8 epochs, one seed."
+}

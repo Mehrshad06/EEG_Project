@@ -1,0 +1,34 @@
+[
+  {
+    "Segment":"Eyes Closed 1",
+    "Samples":15000,
+    "Outliers replaced":292,
+    "Outliers (%)":1.947,
+    "Original SD":9.713,
+    "Cleaned SD":8.85
+  },
+  {
+    "Segment":"Eyes Open 1",
+    "Samples":15000,
+    "Outliers replaced":353,
+    "Outliers (%)":2.353,
+    "Original SD":8.247,
+    "Cleaned SD":6.87
+  },
+  {
+    "Segment":"Eyes Closed 2",
+    "Samples":15000,
+    "Outliers replaced":288,
+    "Outliers (%)":1.92,
+    "Original SD":9.818,
+    "Cleaned SD":9.068
+  },
+  {
+    "Segment":"Eyes Open 2",
+    "Samples":15000,
+    "Outliers replaced":340,
+    "Outliers (%)":2.267,
+    "Original SD":9.271,
+    "Cleaned SD":8.15
+  }
+]

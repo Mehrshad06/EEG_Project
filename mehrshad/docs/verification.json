@@ -1,0 +1,12 @@
+{
+  "ostad_unchanged": true,
+  "original_11_pdfs_unchanged": true,
+  "checks": {
+    "finite_input": true,
+    "nonoverlapping_trials": true,
+    "teacher_reproduced": true,
+    "synthetic_10Hz": true,
+    "source_hashes_unchanged": true
+  },
+  "date": "2026-11-11"
+}
