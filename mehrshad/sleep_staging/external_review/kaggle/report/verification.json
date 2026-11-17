@@ -1,0 +1,12 @@
+{
+  "subjects": {
+    "train": 64,
+    "val": 16,
+    "test": 20
+  },
+  "validation_epochs": 40926,
+  "validation_order_matches": true,
+  "no_test_feature_cache": true,
+  "viterbi_matches_bruteforce": true,
+  "gap_resets_start_prior": true
+}

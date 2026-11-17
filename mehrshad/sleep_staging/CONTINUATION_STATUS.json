@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-16",
+  "completed": [
+    "12 full neural variants",
+    "seed42/43/44 Tiny and own families",
+    "36 feature/selection/classifier combinations",
+    "4 frozen encoder neural refinements",
+    "conditional head seed repetitions",
+    "same-base raw,NN-HMM,simple smoothing,entropy blend,causal smoothing",
+    "66-row retrospective comparison,notebook,CSV,source and weight package",
+    "20-paper literature index; P17–P20 additions",
+    "Ostad hashes unchanged"
+  ],
+  "selected_by_validation": "boundary_gru20",
+  "test_is_fresh": false,
+  "output": "C:\\Users\\User\\Documents\\Codex\\2026-11-11\\c-me-eeg-project\\outputs\\sleep_staging_complete",
+  "archive": "C:\\Users\\User\\Documents\\Codex\\2026-11-11\\c-me-eeg-project\\outputs\\Sleep_Staging_Complete_20261116.zip"
+}

@@ -1,0 +1,14 @@
+{
+  "assumed_fs": 500,
+  "channel": "EARL",
+  "labels": "EC/EO/EC/EO assumed, unverified",
+  "alpha_power": [
+    36.487876395195556,
+    13.516676927708026,
+    33.67546137474926,
+    13.802635404015732
+  ],
+  "ratio_odd_even": 2.56826880991692,
+  "source_sha256": "940751bd6c0fa3a7c079d54195fcad7e2f2ebbfb2da1ee37d097590888e37a20",
+  "purpose": "Acquisition alpha diagnostic only. No sleep labels, no model training."
+}

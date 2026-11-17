@@ -1,0 +1,9 @@
+{
+  "rows": 66,
+  "same_test_epochs": 46211,
+  "same_test_subjects": 20,
+  "feature_runs": 36,
+  "fusion_runs": 4,
+  "temporal_same_base": "boundary_gru20",
+  "test_is_fresh": false
+}

@@ -1,0 +1,13 @@
+{
+  "runs": 12,
+  "families": [
+    "tiny_code",
+    "ours"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_access": false
+}

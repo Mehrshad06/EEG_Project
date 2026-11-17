@@ -1,0 +1,60 @@
+{
+  "source": "Books/10.1109_embc44109.2020.9176741_w7u2.pdf page4 TableII",
+  "results": {
+    "Sleep-EDF-v1": {
+      "IITNet": {
+        "accuracy": 84.0,
+        "macro_f1": 77.7,
+        "kappa": 0.78
+      },
+      "SeqSleepNet+ (FT)": {
+        "accuracy": 85.2,
+        "macro_f1": 79.6,
+        "kappa": 0.79
+      },
+      "SleepEEGNet": {
+        "accuracy": 84.3,
+        "macro_f1": 79.7,
+        "kappa": 0.79
+      },
+      "DeepSleepNet": {
+        "accuracy": 82.0,
+        "macro_f1": 76.9,
+        "kappa": 0.76
+      },
+      "TinySleepNet": {
+        "accuracy": 85.4,
+        "macro_f1": 80.5,
+        "kappa": 0.8
+      }
+    },
+    "Sleep-EDF78": {
+      "SleepEEGNet": {
+        "accuracy": 80.0,
+        "macro_f1": 73.6,
+        "kappa": 0.73
+      },
+      "TinySleepNet": {
+        "accuracy": 83.1,
+        "macro_f1": 78.1,
+        "kappa": 0.77
+      }
+    }
+  },
+  "comparable_to_local_runs": false,
+  "reason": "Different cohort, split, preprocessing, budgets, and implementation; local train includes ST while paper EDF benchmark is SC only.",
+  "reference_repositories": {
+    "IITNet": {
+      "commit": "4b863ce75b966cbf444d86a2905ce3b3d4e1055d",
+      "role": "Source review; no third-party predictions/labels/weights used"
+    },
+    "SleepEEGNet": {
+      "commit": "288ee50700ef34780c6e056a884cf22308aa6de2",
+      "role": "Source review; no third-party predictions/labels/weights used"
+    },
+    "DeepSleepNet": {
+      "commit": "eb72f9b27af54e6caa1f1bd89a285c58ebfe7779",
+      "role": "Source review; no third-party predictions/labels/weights used"
+    }
+  }
+}

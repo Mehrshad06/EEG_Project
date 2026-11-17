@@ -1,0 +1,42 @@
+{
+  "base_raw": {
+    "subject_mean_delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "note": "descriptive, unadjusted; reused holdout"
+  },
+  "base_HMM": {
+    "subject_mean_delta": -0.006984185848744673,
+    "ci95": [
+      -0.01104928746097898,
+      -0.0033239311840287775
+    ],
+    "note": "descriptive, unadjusted; reused holdout"
+  },
+  "base_mean": {
+    "subject_mean_delta": -0.010925035214157702,
+    "ci95": [
+      -0.015067431194636221,
+      -0.00705790257659622
+    ],
+    "note": "descriptive, unadjusted; reused holdout"
+  },
+  "base_entropy_blend": {
+    "subject_mean_delta": -0.0029418819963135667,
+    "ci95": [
+      -0.005440773150060354,
+      -0.0005834815449088833
+    ],
+    "note": "descriptive, unadjusted; reused holdout"
+  },
+  "base_causal_mean": {
+    "subject_mean_delta": -0.020048125407845764,
+    "ci95": [
+      -0.026886505817208164,
+      -0.013832243849848864
+    ],
+    "note": "descriptive, unadjusted; reused holdout"
+  }
+}

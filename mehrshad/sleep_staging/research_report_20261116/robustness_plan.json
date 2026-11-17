@@ -1,0 +1,14 @@
+{
+  "families": [
+    "tiny_code",
+    "ours"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "selection": "Tiny and ours prespecified; additional best validation family if distinct",
+  "test_access": false,
+  "execution": "2 independent seed workers,2 CPU threads each; CUDA allocator cap38% each; identical batch/loss/epoch budgets"
+}

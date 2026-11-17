@@ -174,5 +174,49 @@
     "priority": "high",
     "summary": "Books/summaries/P16_Individual_alpha_blocking.md",
     "review": "reviewed paper methods, findings and limitations"
+  },
+  {
+    "id": "P17",
+    "path": "Books/additional/P17_Memory_transition_2025.xml",
+    "pages": null,
+    "sha256": "2b7a6eb4781991cf0024e598f9d18a0ff822fb0c6a18440dc69de344bad7b857",
+    "title": "Memory_transition_2025",
+    "doi": "10.3390/brainsci15080789",
+    "priority": "high",
+    "summary": "Books/summaries/P17_Memory_transition_2025.md",
+    "review": "Methods/results/limitations reviewed; PDF evidence tables rendered where relevant; source version noted"
+  },
+  {
+    "id": "P18",
+    "path": "Books/additional/P18_SleepLT_2026.pdf",
+    "pages": 19,
+    "sha256": "c1b443ecb9567ca0d9ffc18368af44fdd4ac539ccded8a797acfef35aea1ce34",
+    "title": "SleepLT_2026",
+    "doi": "10.3390/app16094092",
+    "priority": "high",
+    "summary": "Books/summaries/P18_SleepLT_2026.md",
+    "review": "Methods/results/limitations reviewed; PDF evidence tables rendered where relevant; source version noted"
+  },
+  {
+    "id": "P19",
+    "path": "Books/additional/P19_Physiology_confidence_2026.html",
+    "pages": null,
+    "sha256": "1a5b7f3383fe0dd797a3eafdc6b7850f73bc845e77ada19a15fbd8fccfe85337",
+    "title": "Physiology_confidence_2026",
+    "doi": "10.3389/frsip.2026.1956948",
+    "priority": "high",
+    "summary": "Books/summaries/P19_Physiology_confidence_2026.md",
+    "review": "Methods/results/limitations reviewed; PDF evidence tables rendered where relevant; source version noted"
+  },
+  {
+    "id": "P20",
+    "path": "Books/additional/P20_DistillSleep_2025.pdf",
+    "pages": 30,
+    "sha256": "cd718876254a39ea75320314d7797db33e7e72e69ba364f84bb9067f9dea267f",
+    "title": "DistillSleep_2025",
+    "doi": "10.1093/sleep/zsaf240",
+    "priority": "high",
+    "summary": "Books/summaries/P20_DistillSleep_2025.md",
+    "review": "Methods/results/limitations reviewed; PDF evidence tables rendered where relevant; source version noted"
   }
 ]

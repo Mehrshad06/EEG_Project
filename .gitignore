@@ -1,0 +1,15 @@
+﻿*.edf
+*.mat
+*.fif
+*.set
+*.csv
+*.h5
+*.pt
+*.pth
+*.pkl
+*.zip
+data/
+datasets/
+venv/
+.venv/
+__pycache__/

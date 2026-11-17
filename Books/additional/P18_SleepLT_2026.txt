@@ -1,0 +1,1709 @@
+
+=== PAGE 1 ===
+Academic Editor: Cosimo Nardi
+Received: 18 March 2026
+Revised: 15 April 2026
+Accepted: 18 April 2026
+Published: 22 April 2026
+Copyright: © 2026 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license.
+Article
+Automatic Sleep Staging with Long-Term Temporal Modeling
+Using Single-Channel EEG
+Qiyu Yang 1
+, Dejun Zhang 1
+and Yi Huang 2,*
+1
+School of Automation, Guangdong University of Technology, Guangzhou 510006, China;
+yangqiyu@gdut.edu.cn (Q.Y.); 2112304095@mail2.gdut.edu.cn (D.Z.)
+2
+School of Physical Education, Guangdong University of Technology, Guangzhou 510006, China
+*
+Correspondence: huangyi@gdut.edu.cn
+Abstract
+With the increasing demand for sleep health monitoring, automatic sleep staging using
+single-channel electroencephalogram (EEG) signals has become increasingly prominent due
+to its clinical practicality. Existing methods have achieved notable progress, but they often
+fail to adequately capture long-term temporal dependencies and struggle to characterize
+transition phases. We propose SleepLT, an automated sleep staging framework that inte-
+grates multi-scale wavelet decomposition (MWD) and multi-head latent Fourier attention
+(MLFA). The MLFA module incorporates Fourier analysis into self-attention mechanisms
+and employs a partially weight-sharing bottleneck to optimize Key/Value generation,
+effectively capturing sleep rhythms. Extensive experiments on SleepEDF-78 and SHHS
+datasets demonstrate strong and consistent performance, with Macro F1 improvements
+of 2.1–3.2% over the compared baselines. Visualizations confirm that SleepLT enhances
+inter-class discriminability between sleep stages, robustly detects salient waveforms, and
+effectively captures transitions through long-sequence modeling. These results indicate
+that SleepLT is effective for automatic sleep staging from single-channel EEG, particularly
+in improving the recognition of ambiguous transitional stages such as N1 and REM.
+Keywords: long-term temporal modeling; multi-scale wavelet decomposition; sleep staging;
+single-channel EEG
+1. Introduction
+Sleep is a fundamental physiological process that regulates neurophysiological func-
+tions and profoundly influences cognitive performance, metabolic homeostasis, and im-
+mune system function [1,2]. Consequently, accurate sleep stage classification plays a pivotal
+role in diagnosing sleep disorders. Pan et al. [3] noted that traditional methods have limited
+clinical applicability in specific patient populations, particularly those with disorders of
+consciousness, highlighting the need for more robust models in complex clinical settings.
+Manual sleep staging via polysomnography (PSG) remains the gold standard, in
+which clinicians analyze 30 s epochs by integrating multimodal physiological signals, such
+as electroencephalogram (EEG), electrooculogram (EOG), electrocardiogram (ECG), and
+respiratory effort according to standardized scoring criteria. The predominant scoring
+systems, namely the Rechtschaffen and Kales (R&K) [4] and the American Academy of
+Sleep Medicine (AASM) [5] guidelines, classify sleep into wake, rapid eye movement
+(REM), and non-rapid eye movement (NREM) stages, with NREM subdivided into N1–N3.
+Both systems rely on characteristic EEG waveforms to classify sleep stages. However, PSG
+Appl. Sci. 2026, 16, 4092
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 2 ===
+Appl. Sci. 2026, 16, 4092
+2 of 19
+presents inherent limitations including technical complexity, time-consuming procedures,
+and potential disruption of natural sleep patterns [6], thereby restricting its widespread
+clinical adoption. Therefore, the development of automated sleep staging systems that are
+user-friendly, efficient, and minimally intrusive has emerged as a crucial objective in both
+clinical research and practice.
+Among physiological signals, EEG is particularly informative for sleep staging be-
+cause different sleep stages exhibit distinct neurophysiological patterns in both temporal
+and spectral domains. For instance, the wake stage is predominantly characterized by
+β (13–30 Hz) and α (8–13 Hz) waves, whereas the N3 stage is marked by high-amplitude
+δ waves (0.5–4 Hz) associated with deep slow-wave sleep [7]. Nevertheless, automatic sleep
+staging from single-channel EEG remains challenging for two main reasons. First, EEG is a
+typical non-stationary signal, and transitional epochs often contain mixed characteristics
+from adjacent stages, making robust epoch-level representation difficult. Second, sleep
+follows cyclic temporal structures across the night, and accurate staging requires effective
+modeling of long-range contextual dependencies among consecutive epochs. In addition,
+noisy or artifact-contaminated recordings further degrade model robustness, especially in
+real-world clinical and home-monitoring scenarios.
+To address these challenges, we propose SleepLT, a novel framework for automatic
+sleep staging using single-channel EEG. SleepLT is designed with two complementary
+components to model sleep signals at different levels. At the epoch level, the multi-scale
+wavelet decomposition (MWD) module captures the non-stationary characteristics of
+EEG through multi-scale temporal and time-frequency analysis. At the sequence level,
+the multi-head latent Fourier attention (MLFA) module models long-range contextual
+dependencies and rhythmic transition patterns across consecutive epochs. Rather than
+treating wavelet decomposition and attention as independently stacked modules, SleepLT
+assigns them complementary roles at different levels of the task. MWD focuses on non-
+stationary multi-scale modeling within individual EEG epochs, whereas MLFA focuses on
+long-range contextual dependency and rhythmic transition modeling across epochs. This
+design reflects the characteristics of sleep staging itself: reliable classification requires both
+discriminative representation within each epoch and effective temporal reasoning across
+sleep cycles. By jointly addressing these two aspects, SleepLT improves the recognition of
+ambiguous transitional stages such as N1 and REM.
+The main contributions of this study are summarized as follows:
+•
+We propose SleepLT, a novel deep learning framework that integrates epoch-level and
+sequence-level modeling for automatic sleep staging using single-channel EEG.
+•
+We develop an epoch-level encoder based on multi-scale wavelet decomposition
+(MWD), which combines multi-kernel convolution fusion and wavelet-based analysis
+to enhance the representation of non-stationary EEG and improve the extraction of
+stage-related waveform patterns.
+•
+We develop a sequence-level temporal encoder based on multi-head latent Fourier
+attention (MLFA), which combines latent-space attention with explicit periodicity
+modeling to capture long-range contextual dependencies and rhythmic transition
+patterns across sleep cycles.
+•
+Extensive experiments on two public datasets demonstrate that SleepLT achieves
+strong and consistent performance, with clear advantages in challenging transitional
+stages such as N1 and REM.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 3 ===
+Appl. Sci. 2026, 16, 4092
+3 of 19
+2. Related Work
+2.1. Automatic Sleep Staging Based on Single-Channel EEG
+In recent years, substantial progress has been achieved in automatic sleep staging from
+single-channel EEG, propelled by advancements in deep learning methodologies. Existing
+studies mainly focus on learning discriminative representations either directly from raw
+EEG signals or from time-frequency representations derived from signal transformation
+techniques such as the Short-Time Fourier Transform (STFT). More broadly, recent advances
+in deep representation learning and conditional generative modeling have also underscored
+the importance of structured priors, hierarchical feature decomposition, and condition-
+aware representation learning across different domains [8–10].
+Convolutional neural networks (CNNs) have been widely adopted for epoch-level
+feature extraction due to their capability to capture local waveform patterns [11,12]. Deep-
+SleepNet [13] and AttnSleep [14] utilize dual-path CNN architectures with differentiated
+kernels to capture low- and high-frequency features, though they may potentially neglect
+intermediate frequency bands. To better exploit spectral information, XSleepNet [15],
+FFTCN [16], and MixSleepNet [17] incorporate time-frequency analysis into the stag-
+ing framework, improving classification performance by jointly modeling temporal and
+spectral characteristics. MMS-SleepNet [18] introduces an expert-knowledge-guided multi-
+branch structure that combines variable convolution kernel scales and STFT for multi-scale
+analysis, although it requires supplementary data augmentation to alleviate performance
+constraints. HybridDomainSleepNet [19] adopts a triple-branch architecture to separately
+learn temporal, spatial, and spectral features, but relies on a computationally intensive
+preprocessing pipeline requiring expert-guided time-window segmentation. In addition,
+SleePyCo [20] leverages feature pyramids and supervised contrastive learning for continu-
+ous EEG processing, while Chen et al. [21] further enhance multi-scale feature extraction
+through dilated convolution networks.
+Despite their success, these methods still face several limitations. Most existing
+approaches rely on convolution-based local receptive fields, which may restrict their ability
+to capture comprehensive EEG patterns across multiple temporal and spectral scales.
+Moreover, their robustness often degrades substantially in the presence of noise or motion
+artifacts, limiting applicability in real-world clinical environments.
+2.2. Sequence Modeling for Sleep Stage Classification
+Beyond epoch-level feature extraction, modeling long-term dependencies is crucial
+for improving sleep staging performance. Human nocturnal sleep typically consists of
+multiple cycles, each lasting approximately 90 min and involving transitions among light
+sleep, deep sleep, and REM stages [22,23]. Sleep apnea can further increase the frequency of
+such transitions [24]. Due to the complexity of neural activity, EEG waveforms during tran-
+sitional periods may exhibit cross-stage similarities, making them difficult to distinguish
+using only isolated epoch-level information [24]. Therefore, incorporating sequence-level
+contextual information has become an important direction for enhancing automatic sleep
+staging [25].
+A variety of temporal modeling strategies have been explored. Zhao et al. [26] em-
+ployed a multi-task deep learning framework to strengthen temporal context awareness
+during sequence reconstruction. NAMRTNet [27] adopted temporal convolutional net-
+works (TCNs) to model causal dependencies across sequences. SeqSleepNet [28], SleepCon-
+textNet [25], IITNet [29], and SleepCapsNet [30] employed LSTM-based architectures to cap-
+ture both short- and long-term contextual relationships. More recently, Transformer-based
+models [27,31,32] have been introduced as sequence encoders to model both epoch-level
+and sequence-level dependencies while improving interpretability.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 4 ===
+Appl. Sci. 2026, 16, 4092
+4 of 19
+However, existing sequence modeling approaches also have notable drawbacks. RNN-
+based models tend to forget early information when processing long sequences, which
+may weaken their ability to capture full-night sleep dynamics. Transformer-based methods,
+although effective in modeling global dependencies, often suffer from high computational
+cost due to quadratic complexity with respect to sequence length and may be prone to
+overfitting when applied to long EEG sequences. These limitations motivate the develop-
+ment of more efficient and robust sequence encoders that can explicitly exploit the periodic
+nature of sleep while maintaining manageable computational complexity.
+3. Methods
+3.1. Problem Statement
+Given a dataset of single-channel EEG signals {Di}I
+i=1 from I subjects. Each subject’s
+PSG data is divided into non-overlapping 30 s epochs, forming the sample set:
+Di = {Si,j}Ji
+j=1,
+(1)
+where Ji is the total number of available epochs, and j ∈[1, Ji] denotes the epoch index.
+Each epoch Si,j has a sleep stage label Li,j ∈{Wake, N1, N2, N3, REM}, annotated following
+AASM standards [5]. Given a sequence of N continuous 30-s EEG epochs X = {x1,x2,...,xN},
+where each xi ∈R30· fs represents an epoch sampled at rate fs. The task is to predict the
+sequence of sleep stage labels Y = {y1, y2, ..., yN}. A deep neural network fθ maps the
+input sequence X to a sequence of predicted probability distributions fθ(X). And the model
+is trained to minimize the discrepancy between predicted outputs and expert-annotated
+labels through an objective function:
+arg min
+θ
+L( fθ(X), Y).
+(2)
+3.2. Proposed Network
+We introduce SleepLT, a deep learning framework for automatic sleep staging, as
+illustrated in Figure 1. It consists of three components: an epoch-level feature encoder, a
+sequence-level temporal encoder, and a classification head. In brief, SleepLT first extracts
+discriminative features from each 30-second epoch, then reconstructs them into a sequence
+representation, and finally models long-range temporal dependencies across consecutive
+epochs for sleep-stage prediction. The input EEG sequence is represented as a 4-D tensor
+X ∈RB×N×1×3000, where B denotes the batch size and N denotes the sequence length.
+ReShape
+ReShape
+Classifier
+Epoch-level
+Encoder
+Seq-level
+Encoder
+EEG
+×4
+DWT
+DWConv
+7
+DWConv
+3
+C
+IDWT
+Conv
+Channel 
+Attention
+Norm&Add
+Multi-head Latent 
+Fourier Attention 
+Position 
+Encoding
+Conv 
+DWConv 
+5 DWConv 
+7
+DWConv 
+9
+DWConv 
+11
+PConv 
+GAP
+MCFBlock
+WaveletBlock
+Maxpool
+(5,5)
+(B, N, T)
+(B*N, 1, T)
+(B*N, D)
+(B, N, D)
+(B, N, D)
+C
+Concatenate
+along channel
+Element-wise
+summation
+Element-wise
+multiplication
+Module Training
+Module Freeze
+(B, N, 5)
+DWT: Discrete Wavelet 
+Transform
+IDWT: Inverse Discrete 
+Wavelet Transform
+MCF: Multi-convolution 
+Fusion
+DWConv(k): Depth-wise 
+Convolution with kernel size k
+PConv: Point-wise 
+Convolution
+GAP: Global Average Pooling
+Figure 1. Architecture of proposed SleepLT. The input EEG sequence, with time information removed,
+is fed into an epoch-level encoder to extract stage-related features. These features are then used
+to restore temporal dependencies and passed to a sequence-level encoder for long-term temporal
+modeling, capturing sleep transition patterns and rhythms.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 5 ===
+Appl. Sci. 2026, 16, 4092
+5 of 19
+First, X is reshaped into an epoch-level representation Xepoch ∈R(B·N)×1×3000 for fea-
+ture extraction. The epoch-level encoder processes Xepoch and produces fepoch ∈R(B·N)×128.
+Next, fepoch is reconstructed into sequence-level features fseq ∈RB×N×128. These sequence-
+level features are then fed into the sequence-level encoder to model long-range dependen-
+cies. Finally, a fully connected layer maps the encoded features to sleep stage probabilities
+ˆY ∈RB×N×5. In our training strategy, the epoch-level encoder is first trained with N = 1
+and then reused as a fixed feature extractor during long-sequence modeling. The pre-
+trained weights are loaded and frozen in the subsequent sequence-level training stage,
+which reduces the number of trainable parameters and improves generalization.
+3.3. Epoch-Level Feature Encoder
+Epoch-level encoding forms the foundation of sleep staging. We propose a lightweight
+encoder that integrates multi-scale convolutions with learnable discrete wavelet decom-
+position, capturing multi-scale temporal and time–frequency features of EEG signals and
+generating compact, robust representations for downstream long-term modeling.
+EEG signals exhibit distinct wave patterns across sleep stages, and multiscale convolu-
+tion has demonstrated effectiveness in extracting such features [13,14,22]. We employ a
+parallel multi-branch convolutional architecture: a standard 1 × 3 convolution captures
+base-level features, while parallel depth-wise separable convolutional branches extract
+temporal features at multiple scales.
+Given input Xepoch, the MCF module outputs fMCF ∈R(B·N)×32×3000. First, a 1-D
+convolution processes the input:
+f1 = SiLU(BN(Conv1(Xepoch))) ∈R(B·N)×32×3000,
+(3)
+where Conv1, BN, and SiLU denote convolution, batch normalization, and SiLU activation
+respectively. Then four parallel depth-wise separable convolutions DWConvi with different
+kernel sizes process f1 to capture multi-scale patterns:
+f2,i = DWConvi( f1),
+i = 1, 2, 3, 4.
+(4)
+Multi-scale features are fused by summation and recalibrated via pointwise convolution:
+fMCF = PWConv( f1 +
+4
+∑
+i=1
+f2,i).
+(5)
+EEG signals are inherently nonstationary, and sleep recordings are particularly sus-
+ceptible to noise and motion artifacts. Previous approaches typically employ wavelet [16]
+or STFT-based [18] preprocessing to obtain time–frequency features, but they rely heavily
+on expert-defined parameters. To address this, we propose a trainable DWT layer to adap-
+tively refine wavelet-domain representations and improve feature separability. This design
+enhances robustness in sleep staging under real-world noise while avoiding cumbersome
+prior configurations. A wavelet family is generated by dilating and translating a mother
+wavelet ψ(x):
+ψa,b(x) =
+1
+|a|1/2 ψ( x −b
+a
+), a, b ∈R, a̸ = 0,
+(6)
+where a and b denote dilation and translation factors. We implement single-level DWT
+with the Haar basis [33].
+Wavelet transform is well suited for non-stationary EEG
+analysis [34]. The Haar wavelet is adopted here because its compact support and simple
+filter structure are effective for capturing transient waveform changes while introducing
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 6 ===
+Appl. Sci. 2026, 16, 4092
+6 of 19
+only limited computational overhead, which is desirable for robust and efficient sleep EEG
+representation learning:
+fL, fH = DWT( fMCF, ψ(x), 1) ∈R(B×N)×C×L/2,
+(7)
+where fL and fH denote low- and high-frequency subbands, respectively. Each subband is
+processed with depth-wise convolution: fL employs 1 × 7 DWConvL(·) to capture slow-
+wave patterns, while fH uses 1 × 3 DWConvH(·) to improve temporal localization of
+transient features:
+f ∗
+L = DWConvL( fL),
+f ∗
+H = DWConvH( fH).
+(8)
+The processed subbands are concatenated and reconstructed through inverse discrete
+wavelet transform (IDWT):
+fwave = IDWT(( f ∗
+L ⊕f ∗
+H), 1) ∈RB×C×L,
+(9)
+where ⊕denotes concatenation along the channel dimension. To emphasize informative
+channels, we incorporate a channel attention mechanism [35]:
+fepoch = fwave · σ2(Linear2(σ1(Linear1(GAP( fwave))))),
+(10)
+where σ1 and σ2 denote ReLU and Sigmoid functions respectively.
+3.4. Sequence-Level Temporal Encoder
+Previous studies have shown that sequence-level temporal modeling can further im-
+prove sleep staging performance [22,28,29]. By modeling contextual dependencies among
+adjacent epochs, sequence encoders help capture sleep-stage continuity and transition
+dynamics that cannot be inferred from isolated epochs alone. In principle, longer input
+sequences provide richer temporal context, including preceding stage patterns and transi-
+tion history, which can be beneficial for sleep staging. However, modeling very long sleep
+sequences remains challenging, as existing methods may show limited gains, performance
+saturation, or even degradation as the sequence length increases [29,36].
+Existing sequence modeling approaches still have notable limitations in this setting.
+Traditional RNN-based models suffer from information dilution and limited computational
+efficiency due to their inherently sequential processing mechanism. Transformer-based
+models (Figure 2a) [37], although effective at capturing global context, incur high projec-
+tion and attention cost as the sequence length increases and may overfit by amplifying
+irrelevant features in ultra-long EEG sequences. Moreover, standard attention mechanisms
+mainly learn temporal dependencies implicitly from data, without explicitly modeling the
+rhythmic regularity of sleep cycles. Recent advances such as Fourier Analysis Networks
+(FAN; Figure 2b) [38] improve sensitivity to periodic patterns through Fourier-inspired
+transformations, whereas Multi-head Latent Attention (MLA; Figure 2c) [39] improves
+efficiency through low-rank latent-space compression.
+Building on these advances, we propose multi-head latent Fourier attention (MLFA;
+Figure 2d), which combines the strengths of FAN and MLA for long-sequence sleep staging.
+Compared with standard self-attention, MLFA offers two advantages. First, it introduces a
+latent bottleneck before attention projection, which reduces parameter redundancy and
+projection cost, thereby improving practical scalability for long EEG sequences. Second, it
+incorporates Fourier-inspired transformations to explicitly enhance sensitivity to rhythmic
+and periodic temporal patterns, which are highly relevant to sleep staging. This design
+is particularly beneficial for distinguishing ambiguous transitional stages such as N1 and
+REM, where both long-range context and cycle-related temporal regularity are important.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 7 ===
+Appl. Sci. 2026, 16, 4092
+7 of 19
+Therefore, the contribution of SleepLT lies not in simply combining wavelet decomposition
+with attention, but in coupling epoch-level non-stationary representation learning with
+sequence-level periodicity-aware temporal modeling.
+Linear
+Linear
+Linear
+Softmax
+Linear
+(a) MHSA (Full attention)
+…
+…
+Cosine
+Sine
+Activation Function
+(b) FAN (Periodic transform)
+DLinear
+DLinear
+C
+ULinear
+ULinear
+C
+Linear
+RoPE
+ULinear
+Multi-head Attention
+(c) MLA (Latent compression)
+RoPE
+DFAN
+DFAN
+UFAN
+UFAN
+FAN
+RoPE
+UFAN
+Multi-head Attention
+(d) MLFA (Ours, latent + periodic)
+RoPE
+C
+C
+RoPE: Rotary Positional Embedding         D-: Down-sampling         U-: Up-sampling
+Figure 2. Comparison of representative sequence modeling architectures. (a) Multi-head self-attention
+directly models pairwise interactions across the full sequence but becomes costly for long inputs.
+(b) Fourier Analysis Network (FAN) enhances periodic pattern modeling through Fourier-inspired
+transformations. (c) Multi-head latent attention (MLA) improves efficiency by performing attention
+in a compressed latent space. (d) The proposed multi-head latent Fourier attention (MLFA) combines
+latent-space compression with Fourier-inspired transformations. Therefore, MLFA combines latent-
+space compression with explicit periodicity modeling.
+For sequence-level features fseq ∈RB×N×128, the query, key, and value are first com-
+puted using down-sampled FAN (DFAN) modules:
+DKV = DFANKV( fseq) ∈RB×N×32,
+(11)
+DQ = DFANQ( fseq) ∈RB×N×32.
+(12)
+Here, latent-space compression reduces the cost of feature projection while retaining
+essential temporal structure for subsequent attention computation. The latent transfor-
+mation is implemented using a FAN-based formulation, which enhances sensitivity to
+rhythmic patterns through Fourier-inspired activations:
+FAN(z) = [cos(Wpz) ⊕sin(Wpz) ⊕σ1(B ¯p + W¯pz)],
+(13)
+where ⊕denotes feature concatenation, and Wp and B ¯p are learnable parameters. The
+sine and cosine activations explicitly encode periodic dependencies, thereby improving
+sensitivity to rhythmic structures commonly present in sleep EEG data.
+Subsequently, Rotary Position Embedding (RoPE) is applied to inject precise positional
+information into DKV, and DQ, and through up-sampled FAN (UFAN) to generate Q, K, V:
+Q = UFANQ(DQ ⊕RoPE(DQ)) ∈RB×N×128,
+(14)
+K = UFANK( fseq ⊕RoPE(DKV)) ∈RB×N×128,
+(15)
+V = UFANV(DKV) ∈RB×N×128.
+(16)
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 8 ===
+Appl. Sci. 2026, 16, 4092
+8 of 19
+This ensures that both content and relative position information are preserved during
+attention computation. The resulting Q, K, V tensors are then split across H parallel
+attention heads:
+Q = {Q1, · · · , QH}, Qh ∈RB×N× 128
+H , 1 ≤h ≤H,
+(17)
+K = {K1, · · · , KH}, Kh ∈RB×N× 128
+H , 1 ≤h ≤H,
+(18)
+V = {V1, · · · , VH}, Vh ∈RB×N× 128
+H , 1 ≤h ≤H.
+(19)
+Each head computes scaled dot-product attention independently:
+Ah = Softmax
+ 
+QhK⊤
+h
+√dh
+!
+Vh,
+(20)
+where dh = 128/H is the per-head dimension. The outputs from all heads are concatenated
+and transformed back through another FAN layer to produce the final output:
+fseq = FAN(Concat(A1, . . . , AH)) ∈RB×N×128.
+(21)
+This final FAN application serves not only as a projection layer but also reinforces
+periodic pattern learning at the output stage, ensuring consistency in temporal modeling
+throughout the module.
+3.5. Objective Function
+Sleep stages exhibit varying durations, leading to class imbalance, especially on the
+SHHS dataset. This imbalance can cause predictive bias, which conventional cross-entropy
+loss cannot effectively address. To mitigate this bias, we employ Weighted Cross-Entropy
+Loss [14] with frequency-based weights to balance class representation:
+LwCE = −
+N
+∑
+i=1
+wkyi log( ˆyi),
+(22)
+wk = µk · max(1, log(µkM/Mk)).
+(23)
+where wk denotes the frequency-adaptive weight assigned to class k, µk represents a tunable
+hyperparameter, and Mk indicates the sample count of class k.
+4. Experiments and Analysis
+4.1. Datasets and Implementation Details
+This study utilized the SleepEDF-78 and SHHS datasets for experimental validation.
+Both datasets provide PSG recordings with expert-annotated sleep stages. Table 1 summa-
+rizes the number of subjects, EEG channels, and class distributions in the two datasets.
+Table 1. Details and class distribution of the SleepEDF-78 and SHHS datasets. Percentages indicate
+the proportion of each sleep stage in the corresponding dataset.
+Dataset
+Subjects (n)
+EEG Channel
+Wake
+N1
+N2
+N3
+REM
+SleepEDF-78
+78
+Fpz-Cz
+48,120
+27.0%
+11,760
+6.6%
+63,400
+35.6%
+23,500
+13.2%
+31,420
+17.6%
+SHHS
+329
+C4-A1
+42,014
+13.7%
+10,560
+3.4%
+136,531
+44.6%
+55,209
+18.0%
+62,068
+20.3%
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 9 ===
+Appl. Sci. 2026, 16, 4092
+9 of 19
+4.1.1. SleepEDF-78
+The SleepEDF-78 dataset (2013 expanded version) [40,41] contains PSG recordings
+from 78 healthy subjects aged 25–101 years. Each recording includes two EEG channels,
+one EOG channel, and one chin electromyography (EMG) channel, all sampled at 100 Hz.
+In this study, we used the Fpz-Cz EEG channel following prior work [29]. Sleep stages
+were originally annotated according to the R&K criteria [4], including Wake, REM, N1, N2,
+N3, N4, Movement, and Undefined. For consistency with the five-class setting adopted
+in this work, N3 and N4 were merged into a unified N3 category, while epochs labeled as
+Movement or Undefined were excluded from training and evaluation.
+4.1.2. SHHS
+The SHHS dataset [42,43] is a multi-center cohort study designed to investigate the
+relationship between sleep disorders and cardiovascular diseases. Following [14], we
+selected 329 PSG recordings from SHHS-v1 and used the C4-A1 EEG channel for analysis.
+The original sampling rate of the selected EEG channel is 125 Hz; therefore, the SHHS
+recordings were resampled to 100 Hz to match the SleepEDF-78 setting.
+4.1.3. Preprocessing and Label Harmonization
+For both datasets, EEG signals were band-pass filtered at 0.3–45 Hz and segmented
+into non-overlapping 30-second epochs. In SleepEDF-78, epochs labeled as Movement
+or Undefined were excluded, and N3/N4 were merged into N3. For SHHS, non-sleep
+segments were removed, and only 30-minute wake periods before sleep onset and after
+sleep termination were retained. Thus, both datasets were evaluated under the same
+five-class setting {Wake, N1, N2, N3, REM}. This unified label space ensured a consistent
+comparison between SleepEDF-78 and SHHS.
+4.1.4. Implementation Details
+To evaluate the effectiveness of SleepLT, experiments were conducted on the two
+aforementioned datasets using a weighted cross-entropy loss, where class weights were
+computed from the training-set distribution. Optimization was performed with AdamW,
+using an initial learning rate of 1 × 10−3 and a weight decay coefficient of 1 × 10−3. The
+learning rate was scheduled by cosine annealing with warm-up.
+For both datasets, we adopted subject-level five-fold cross-validation. All subjects
+were partitioned into five mutually exclusive folds, and no subject appeared in more than
+one fold. In each round, one fold was used for testing, while the remaining four folds were
+used for model development. A validation set was further split from the development
+portion at the subject level, resulting in an approximate train/validation/test ratio of 7:1:2.
+This protocol ensured that all epochs from the same subject remained in the same split
+throughout the procedure, thereby preventing subject-level data leakage.
+Importantly, the same partition protocol was applied to both single-epoch training and
+long-sequence training. The epoch-level encoder was first trained under the N = 1 setting
+using only the training subjects of the current fold. Its pre-trained weights were then loaded
+and frozen for long-sequence modeling within the same fold. Validation subjects were
+used only for model selection and early stopping, while test subjects remained completely
+unseen until final evaluation. Therefore, no information from the validation or test sets was
+used during feature learning or model optimization.
+To mitigate overfitting, training was limited to 300 epochs with early stopping (pa-
+tience = 30 epochs), and the best-performing model on the validation set was retained for
+final evaluation. Experiments were conducted on a workstation equipped with an Intel
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 10 ===
+Appl. Sci. 2026, 16, 4092
+10 of 19
+Xeon E3-8259CL CPU (2.5 GHz), Ubuntu 20.04 LTS (Canonical Ltd., London, UK), and an
+NVIDIA GeForce RTX 3080 GPU.
+4.2. Comparison with State-of-the-Art Methods
+As shown in Tables 2 and 3, SleepLT achieves strong and consistent performance on
+both SleepEDF-78 and SHHS. Performance was evaluated using accuracy (ACC), macro-F1
+(MF1), and per-stage F1 scores. On the SleepEDF-78 dataset with 200-epoch sequences,
+SleepLT achieves the highest ACC of 0.884 and MF1 of 0.838, surpassing the best reported
+baseline by 0.021 and 0.021, respectively. SleepLT also shows clear advantages in difficult
+transitional stages, particularly N1 and REM, which supports the effectiveness of combin-
+ing the MWD-based epoch-level encoder with the MLFA-based sequence-level temporal
+encoder. For SleepEDF-78, most baseline results were taken directly from the corresponding
+original publications, whereas for SHHS the baseline methods were re-evaluated under
+a consistent data partition protocol with hyperparameter tuning when implementation
+details were available.
+On SHHS, SleepLT also maintains clear advantages over the compared methods.
+Specifically, ACC improves from 0.837 to 0.872 and MF1 from 0.781 to 0.813 under the 100-
+epoch setting. In the stage-wise results, the most notable gains are observed in N1 and REM,
+where the F1 scores increase from 0.463 to 0.521 and from 0.845 to 0.909, respectively. These
+improvements indicate that SleepLT is particularly effective in handling difficult transitional
+stages, which often require both robust epoch-level representation and informative long-
+range temporal context.
+Overall, these results show that SleepLT benefits from combining discriminative epoch-
+level representation with long-range temporal modeling. The consistent improvements in
+N1 and REM suggest that the proposed framework is particularly effective for stages that
+depend on both local waveform cues and broader temporal context.
+Table 2. Performance comparison with existing methods on the SleepEDF-78 dataset. Unless other-
+wise specified, the baseline results are taken directly from the corresponding original publications,
+where standard deviations are generally unavailable.
+Model (Year)
+Seq.
+Length
+Acc
+MF1
+F1 Score per Class
+Wake
+N1
+N2
+N3
+REM
+IITNet (2020) [29]
+10
+0.839
+0.776
+0.877
+0.434
+0.877
+0.867
+0.825
+AttnSleep (2021) [14]
+1
+0.813
+0.751
+0.920
+0.420
+0.850
+0.821
+0.742
+SleepContextNet (2022) [25]
+20
+0.828
+0.766
+0.928
+0.490
+0.848
+0.806
+0.789
+TransSleep (2022) [22]
+35
+0.861
+0.817
+0.900
+0.555
+0.878
+0.887
+0.863
+L-SeqSleepNet (2023) [36]
+200
+0.863
+0.793
+0.916
+0.453
+0.885
+0.862
+0.852
+SleepCapsNet (2023) [30]
+15
+0.858
+–
+0.922
+0.471
+0.882
+0.887
+0.838
+SleePyCo (2024) [20]
+10
+0.846
+0.790
+0.935
+0.504
+0.865
+0.805
+0.842
+CareSleepNet (2024) [44]
+20
+0.851
+0.804
+–
+–
+–
+–
+–
+FFTCN (2024) [16]
+50
+0.826
+0.771
+0.922
+0.473
+0.848
+0.800
+0.810
+MIASS (2025) [45]
+50
+0.851
+0.786
+–
+–
+–
+–
+–
+Our SleepLT
+1
+0.845
+0.781
+0.921
+0.388
+0.896
+0.918
+0.783
+20
+0.864
+0.814
+0.935
+0.481
+0.899
+0.912
+0.844
+100
+0.877
+0.828
+0.939
+0.505
+0.902
+0.929
+0.864
+200
+0.884
+0.838
+0.940
+0.522
+0.909
+0.937
+0.885
+Note: “–” indicates that the corresponding metric was not reported in the source paper. Bold indicates the
+best result, and underlined text indicates the second-best result. Standard deviations are not included because
+many baseline results are taken from original publications or heterogeneous reproductions for which comparable
+run-level statistics are unavailable.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 11 ===
+Appl. Sci. 2026, 16, 4092
+11 of 19
+Table 3. Performance comparison with existing methods on the SHHS dataset. Baseline methods
+were re-evaluated under a consistent data partition protocol, with hyperparameter tuning performed
+according to the corresponding implementation or publication settings when available.
+Model (Year)
+Seq.
+Length
+Acc
+MF1
+F1 Score per Class
+Wake
+N1
+N2
+N3
+REM
+IITNet (2020) [29]
+10
+0.834
+0.750
+0.867
+0.342
+0.864
+0.854
+0.824
+AttnSleep (2021) [14]
+1
+0.826
+0.740
+0.866
+0.326
+0.859
+0.846
+0.803
+SleePyCo (2024) [20]
+10
+0.832
+0.763
+0.873
+0.436
+0.857
+0.838
+0.809
+FFTCN (2024) [16]
+20
+0.837
+0.781
+0.871
+0.463
+0.850
+0.877
+0.845
+Our SleepLT
+1
+0.831
+0.741
+0.866
+0.306
+0.863
+0.848
+0.826
+20
+0.853
+0.791
+0.866
+0.480
+0.876
+0.860
+0.872
+100
+0.872
+0.813
+0.895
+0.521
+0.886
+0.856
+0.909
+200
+0.853
+0.803
+0.886
+0.498
+0.867
+0.888
+0.878
+Note: “–” indicates that the corresponding metric was not reported in the source paper. Bold indicates the
+best result, and underlined text indicates the second-best result. Standard deviations are not included because
+many baseline results are taken from original publications or heterogeneous reproductions for which comparable
+run-level statistics are unavailable.
+4.3. Comparison of Long Sequence Modeling Methods
+We systematically evaluated the long-term sleep staging modeling capabilities of
+MLFA against four representative sequence modeling approaches: Bidirectional Long
+Short-Term Memory (BiLSTM), Multi-head Self-attention (MHSA) [37], Multi-head La-
+tent Attention (MLA) [39] and FANFormer [38]. Although these methods are theoreti-
+cally significant for temporal modeling, our experimental results demonstrate that MLFA
+achieves superior performance in capturing ultra-long-range dependencies spanning over
+100 epochs.
+As illustrated in Figure 3, all methods initially exhibit performance improvements
+as the EEG sequence length increases. When the number of input epochs is below 20,
+performance rises rapidly across all approaches. Notably, beyond 50 epochs, MHSA-based
+methods (Transformer and FANFormer) experience a decline in MF1 due to overfitting,
+whereas BiLSTM performance tends to plateau because of the vanishing gradient problem.
+In contrast, MLFA maintains robust performance and surpasses the second-best method
+by 2.5% and 1.9% in MF1 on SleepEDF-78 and SHHS, respectively. These quantitative
+advantages are further corroborated by the confusion matrices (Figure 4), which reveal
+MLFA’s superior capability in disambiguating transitional sleep stages. Specifically, MLFA
+significantly reduces misclassification rates in critical transition stages such as Wake-N1 and
+N2-REM. On the SleepEDF-78 and SHHS datasets, the misclassification of N1 as Wake or N2
+is markedly reduced. This further underscores the effectiveness of MLFA in differentiating
+ambiguous transitional sleep stages by leveraging long-term contextual information. The
+results indicate that our sequence-level encoder, MLFA, successfully captures sleep cycle
+transition patterns by integrating long-term context with periodic constraints.
+4.4. Visualization of Epoch-Level Encoder
+The epoch-level encoder extracts fine-grained EEG features through multi-scale con-
+volutional fusion and wavelet decomposition, effectively capturing characteristic neural
+waveforms. As illustrated by Grad-CAM visualization [46] (Figure 5), the encoder en-
+hances focus on V-waves during the N1 stage, contributing to improved sleep staging
+accuracy. Concurrently, it adaptively learns discriminative patterns associated with other
+sleep stages, such as eyeblink-related activity (Wake), sleep spindle and K-complexes
+(N2), slow-waves activity (N3), and sustained low-amplitude mixed-frequency oscillations
+(REM). Experimental results show that the proposed encoder effectively identifies salient
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 12 ===
+Appl. Sci. 2026, 16, 4092
+12 of 19
+EEG features, enables efficient feature extraction, and supports downstream long-term
+temporal modeling.
+1
+2 0
+5 0
+1 0 0
+2 0 0
+0 . 7 4
+0 . 7 6
+0 . 7 8
+0 . 8 0
+0 . 8 2
+0 . 8 4
+M
+F 1
+S e q u e n c e L e n g t h
+ B i L S T M
+ 
+ T r a n s f o r m e r 
+ F A N F o r m e r 
+ M
+L A 
+ M
+L F A
+(a)
+1
+2 0
+5 0
+1 0 0
+2 0 0
+0 . 7 4
+0 . 7 6
+0 . 7 8
+0 . 8 0
+0 . 8 2
+M
+F 1
+S e q u e n c e L e n g t h
+ B i L S T M
+ 
+ T r a n s f o r m e r 
+ F A N F o r m e r 
+ M
+L A 
+ M
+L F A
+(b)
+Figure 3.
+Comparison of MF1 for different sequence modeling methods under increasing in-
+put sequence lengths on (a) SleepEDF-78 and (b) SHHS. Results are aggregated over the cross-
+validation folds. The curves show that MLFA maintains relatively stable performance as the sequence
+length increases.
+Wake
+N1
+N2
+N3
+REM
+Predicted label
+Wake
+N1
+N2
+N3
+REM
+True label
+9171
+(85%)
+1462
+(14%)
+72
+(1%)
+4
+(0%)
+117
+(1%)
+117
+(4%)
+1300
+(49%)
+720
+(27%)
+0
+(0%)
+508
+(19%)
+27
+(0%)
+360
+(3%)
+13,342
+(94%)
+175
+(1%)
+360
+(3%)
+18
+(0%)
+4
+(0%)
+580
+(11%)
+4684
+(89%)
+0
+(0%)
+40
+(1%)
+765
+(11%)
+661
+(9%)
+0
+(0%)
+5602
+(79%)
+Sleep-EDF (Sequence Length = 1)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(a) SleepEDF-78, sequence length = 1
+Wake
+N1
+N2
+N3
+REM
+Predicted label
+Wake
+N1
+N2
+N3
+REM
+True label
+9823
+(89%)
+1170
+(11%)
+67
+(1%)
+18
+(0%)
+13
+(0%)
+153
+(6%)
+1620
+(60%)
+724
+(27%)
+0
+(0%)
+207
+(8%)
+0
+(0%)
+459
+(3%)
+13,239
+(92%)
+450
+(3%)
+198
+(1%)
+0
+(0%)
+13
+(0%)
+171
+(3%)
+5103
+(97%)
+0
+(0%)
+27
+(0%)
+486
+(7%)
+540
+(8%)
+0
+(0%)
+6016
+(85%)
+Sleep-EDF (Sequence Length = 100)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(b) SleepEDF-78, sequence length = 100
+Wake
+N1
+N2
+N3
+REM
+Predicted label
+Wake
+N1
+N2
+N3
+REM
+True label
+34,755
+(84%)
+2880
+(7%)
+2200
+(5%)
+235
+(1%)
+1130
+(3%)
+1190
+(13%)
+3530
+(39%)
+1740
+(19%)
+0
+(0%)
+2630
+(29%)
+1165
+(1%)
+3585
+(3%)
+113,025
+(87%)
+5325
+(4%)
+6875
+(5%)
+370
+(1%)
+5
+(0%)
+10,055
+(18%)
+44,685
+(81%)
+0
+(0%)
+1540
+(3%)
+3960
+(6%)
+5055
+(8%)
+80
+(0%)
+50,355
+(83%)
+SHHS (Sequence Length = 1)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(c) SHHS, sequence length = 1
+Wake
+N1
+N2
+N3
+REM
+Predicted label
+Wake
+N1
+N2
+N3
+REM
+True label
+37,730
+(85%)
+3235
+(7%)
+1595
+(4%)
+250
+(1%)
+1405
+(3%)
+615
+(6%)
+6450
+(65%)
+1465
+(15%)
+0
+(0%)
+1345
+(14%)
+860
+(1%)
+3685
+(3%)
+118,620
+(86%)
+8765
+(6%)
+5220
+(4%)
+415
+(1%)
+0
+(0%)
+6855
+(12%)
+48,695
+(87%)
+20
+(0%)
+485
+(1%)
+1505
+(2%)
+2135
+(3%)
+65
+(0%)
+61,085
+(94%)
+SHHS (Sequence Length = 100)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+(d) SHHS, sequence length = 100
+Figure 4. Confusion matrices of SleepLT on SleepEDF-78 and SHHS under different input sequence
+lengths. All subfigures use the same color scale for direct visual comparison. With longer input
+sequences, the model shows clearer improvements in difficult transitional stages, especially in
+reducing confusion involving N1 and REM.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 13 ===
+Appl. Sci. 2026, 16, 4092
+13 of 19
+Blink signal
+Wake
+V wave
+N1
+REM
+Low-voltage mixed waves
+Slow waves
+N3
+K-complex 
+N2
+Spindles 
+N2
+Figure 5. Grad-CAM visualizations of the epoch-level encoder. Warmer colors indicate stronger
+contribution to the model prediction. The red dashed boxes and lines highlight representative
+waveform regions associated with stage-related EEG patterns. The highlighted regions correspond
+to stage-related EEG patterns, including blink-related activity in Wake, V-waves in N1, low-voltage
+mixed-frequency activity in REM, slow waves in N3, and K-complexes and spindles in N2. The
+two N2 examples illustrate different characteristic waveform patterns associated with the same
+sleep stage.
+4.5. Visualization of Sequence-Level Encoder
+As illustrated in Figure 6, UMAP [47] visualizations compare the input features from
+the epoch-level encoder with the output features after MLFA processing, revealing clearer
+clustering patterns across both datasets. In particular, the learned representations show
+enhanced intra-class aggregation and reduced inter-class overlap, especially for difficult
+stages such as N1 and REM. To complement the qualitative visualization, we further report
+three clustering metrics, namely Calinski–Harabasz (CH; higher is better) [48], Silhouette
+(SH; higher is better) [49], and Davies–Bouldin (DB; lower is better) [50]. The improved
+CH/SH scores together with reduced DB scores indicate that MLFA produces more compact
+and separable sleep-stage representations.
+Furthermore, the attention visualization in Figure 7 provides complementary evidence
+from the temporal perspective. The highlighted responses are more concentrated around
+transition-related temporal regions, which is consistent with the observed gains in difficult
+stages such as N1 and REM and with the reduced confusion in transition-related boundaries
+shown in Figure 4. Therefore, these visualization results are associated with measurable
+improvements in model behavior, although they should be interpreted as supportive
+evidence rather than a direct benchmark of clinical interpretability.
+4.6. Ablation Studies
+To validate the effectiveness of SleepLT in long-term sleep staging, we conducted
+ablation studies on 200 consecutive single-channel EEG epochs. These experiments system-
+atically evaluate the individual contributions of the epoch-level encoder and the sequence-
+level encoder by comparing five variant models with progressively enhanced components.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 14 ===
+Appl. Sci. 2026, 16, 4092
+14 of 19
+The results allow us to isolate the impact of each architectural design choice. Specifically,
+the ablation setup includes:
+•
+Case1: MCFonly; WDreplacedwithstandardconvolutionandsequence-levelencoderremoved;
+•
+Case2: WDonly; MCFreplacedwithstandardconvolutionandsequence-levelencoderremoved;
+•
+Case 3: Epoch-level encoder without sequence-level encoder;
+•
+Case 4: Epoch-level encoder and sequence-level encoder using MLA without FAN;
+•
+SleepLT: Full proposed model.
+As shown in Figure 8, the grouped bar charts provide a direct comparison of the
+contributions of different components in SleepLT. The full model achieves the strongest and
+most balanced performance across both the overall metrics and the stage-wise F1 scores,
+indicating that both the epoch-level and sequence-level designs are important for accurate
+sleep staging.
+(a) Input of MLFA (SleepEDF-78)
+(b) Output of MLFA (SleepEDF-78)
+(c) Input of MLFA (SHHS)
+(d) Output of MLFA (SHHS)
+Figure 6. UMAP visualizations of feature distributions before and after MLFA processing. (a) Input
+features from the epoch-level encoder on SleepEDF-78, (b) output features after MLFA on SleepEDF-
+78, (c) input features from the epoch-level encoder on SHHS, and (d) output features after MLFA on
+SHHS. The accompanying Calinski–Harabasz (CH), Silhouette (SH), and Davies–Bouldin (DB) scores
+quantify feature compactness and separability, showing that MLFA produces more discriminative
+sleep-stage representations.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 15 ===
+Appl. Sci. 2026, 16, 4092
+15 of 19
+(a) Sleep-EDF78 (seq-length = 40 epochs)
+(b) Sleep-EDF78 (seq-length = 200 epochs)
+(c) SHHS (seq-length = 40 epochs)
+(d) SHHS (seq-length = 200 epochs)
+Figure 7. Attention visualizations of MLFA under different sequence lengths. (a,b) correspond to
+SleepEDF-78 with 40 and 200 epochs, respectively, while (c,d) correspond to SHHS with 40 and
+200 epochs. The highlighted regions indicate that MLFA emphasizes informative temporal contexts
+around sleep-stage transitions. Compared with the shorter-sequence setting, the responses in the
+longer-sequence setting are more concentrated on transition-related regions, suggesting that MLFA
+makes more effective use of long-range dependencies to disambiguate difficult transitions such as
+Wake–N1 and N2–REM.
+Comparisons among Case 3, Case 4, and the full SleepLT highlight the contribution of
+MLFA to long-range temporal modeling. Replacing the sequence-level encoder with MLA
+(Case 4) already improves performance over using only the epoch-level encoder (Case 3),
+confirming the importance of sequence-level context. The further improvement from Case 4
+to the full SleepLT shows that the Fourier-inspired component in MLFA provides additional
+benefit beyond latent attention alone. In particular, ACC increases from 0.866 to 0.878, MF1
+from 0.800 to 0.823, and Kappa from 0.811 to 0.833. This advantage is especially evident in
+difficult transitional stages, where N1-F1 improves from 0.482 to 0.564 and REM-F1 from
+0.856 to 0.886. These results suggest that MLFA is more effective in modeling long-range
+and transition-related temporal dependencies.
+Furthermore, the effectiveness of the MWD-based epoch-level encoder can be observed
+by comparing Case 1, Case 2, and Case 3. Case 3 consistently outperforms the variants that
+use only one branch, indicating that the combination of MCF and WD is more effective than
+either component alone. For example, compared with Case 1 and Case 2, Case 3 achieves
+higher ACC (0.849 vs. 0.823/0.838) and MF1 (0.775 vs. 0.756/0.768). MCF enhances
+the extraction of diverse local and structural waveform patterns, while WD improves
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 16 ===
+Appl. Sci. 2026, 16, 4092
+16 of 19
+multi-resolution representation of sleep-related frequency components. Their combination
+provides a richer and more discriminative epoch-level feature representation, which serves
+as a stronger foundation for the subsequent sequence-level temporal modeling.
+ACC
+MF1
+Kappa
+0.700
+0.725
+0.750
+0.775
+0.800
+0.825
+0.850
+0.875
+0.900
+Score
+0.823
+0.756
+0.769
+0.838
+0.768
+0.774
+0.849
+0.775
+0.787
+0.866
+0.800
+0.811
+0.878
+0.823
+0.833
+CASE 1
+CASE 2
+CASE 3
+CASE 4
+SleepLT (Ours)
+(a) Overall metrics
+Wake-F1
+N1-F1
+N2-F1
+N3-F1
+REM-F1
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Score
+0.943
+0.417
+0.864
+0.816
+0.737
+0.947
+0.437
+0.875
+0.807
+0.771
+0.956
+0.461
+0.880
+0.814
+0.766
+0.955
+0.482
+0.883
+0.824
+0.856
+0.967
+0.564
+0.886
+0.811
+0.886
+CASE 1
+CASE 2
+CASE 3
+CASE 4
+SleepLT (Ours)
+(b) Stage-wise F1 scores
+Figure 8. Ablation results of different SleepLT variants shown as grouped bar charts. CASE 1 uses
+only MCF, CASE 2 uses only WD, CASE 3 uses the complete epoch-level encoder without sequence-
+level modeling, CASE 4 replaces MLFA with MLA, and SleepLT denotes the full proposed model.
+The numeric values are displayed above each bar for direct comparison.
+5. Discussion
+The experimental results show that SleepLT can effectively improve automatic sleep
+staging by combining discriminative epoch-level representation with long-range sequence-
+level temporal modeling. The MWD module enhances the modeling of non-stationary
+EEG within each epoch, while MLFA provides long-context dependency modeling together
+with explicit sensitivity to rhythmic temporal structure. This combination is particularly
+beneficial for difficult transitional stages such as N1 and REM, where reliable classification
+often depends on both local waveform cues and broader sleep-cycle context.
+At the same time, several limitations should be acknowledged. First, although SleepLT
+improves the classification of difficult stages, residual confusion remains, especially for N1
+and for transition-related boundaries such as Wake–N1 and N2–REM, as reflected in the
+confusion-matrix analysis. This is expected because such stages often exhibit mixed and
+ambiguous EEG characteristics. Second, the present study is limited to two public datasets
+and a single-channel EEG setting. Although the model shows consistent performance on
+SleepEDF-78 and SHHS, broader external validation is still needed to assess its stability un-
+der more diverse populations and recording conditions. In addition, sleep in OSA-related
+settings is often more fragmented and involves more frequent stage transitions [51], so
+architectures emphasizing long-range contextual dependency and transition modeling may
+be particularly relevant in such scenarios. However, the current study does not include
+a dedicated subgroup analysis for healthy subjects and subjects with OSA, so this poten-
+tial applicability should be interpreted cautiously and remains to be validated in future
+work. Third, the current work focuses mainly on performance comparison and feature
+visualization, and does not include dedicated robustness stress tests under controlled noise,
+artifact, or missing-signal conditions. Moreover, the current interpretability analysis re-
+mains indirect: Grad-CAM, UMAP, and attention visualizations provide useful evidence for
+understanding model behavior, but a more rigorous assessment of clinical interpretability
+would require expert-annotated waveform regions or clinician-involved evaluation.
+From a practical perspective, SleepLT has potential for efficient sleep monitoring
+because it operates on single-channel EEG and maintains a relatively lightweight design.
+However, real-world deployment still faces several challenges, including subject variability,
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 17 ===
+Appl. Sci. 2026, 16, 4092
+17 of 19
+signal-quality degradation in home environments, and the absence of auxiliary modalities
+such as EOG and EMG that are often useful in clinical scoring. Therefore, the current
+findings should be interpreted as evidence of practical potential rather than definitive
+proof of deployment readiness. Future work will focus on broader external validation,
+more systematic error analysis, robustness evaluation under realistic noise and artifact
+conditions, and extension to multimodal or cross-domain settings.
+6. Conclusions
+In this study, we propose SleepLT, a framework for automatic sleep staging that
+combines epoch-level non-stationary EEG representation learning with sequence-level
+long-term temporal modeling. By integrating multi-scale wavelet decomposition with
+multi-head latent Fourier attention (MLFA), SleepLT improves the modeling of transitional
+sleep stages and long-range contextual dependencies. Evaluations on SleepEDF-78 and
+SHHS demonstrate strong and consistent performance, with clear advantages in difficult
+stages such as N1 and REM. The results also show that MLFA provides an effective balance
+between long-context modeling and explicit sensitivity to rhythmic temporal structure.
+Future work will focus on broader external validation, robustness evaluation under more re-
+alistic noise and artifact conditions, and systematic investigation of multimodal extensions
+and different wavelet bases.
+Author Contributions: Conceptualization, D.Z., Y.H. and Q.Y.; methodology, D.Z. and Q.Y.; software,
+D.Z.; validation, D.Z.; formal analysis, D.Z.; investigation, Y.H.; resources, D.Z.; data curation, D.Z.;
+writing—original draft preparation, D.Z. and Q.Y.; writing—review and editing, D.Z., Y.H. and Q.Y.;
+visualization, D.Z.; supervision, D.Z.; and project administration, Y.H. and Q.Y. All authors have read
+and agreed to the published version of the manuscript.
+Funding: This research received no external funding.
+Institutional Review Board Statement: Not applicable.
+Informed Consent Statement: Not applicable.
+Data Availability Statement: The data used in this study are publicly available datasets. The
+SleepEDF-78 dataset is available from PhysioNet at https://physionet.org/content/sleep-edfx/1.0.0/
+(accessed on 1 May 2025), and the Sleep Heart Health Study (SHHS) is available from National Sleep
+Research Resource (NSRR) at https://sleepdata.org/datasets/shhs (accessed on 1 July 2025). No new
+public dataset was created in this study.
+Conflicts of Interest: The authors declare no conflicts of interest.
+References
+1.
+Ramar, K.; Malhotra, R.K.; Carden, K.A.; Martin, J.L.; Abbasi-Feinberg, F.; Aurora, R.N.; Kapur, V.K.; Olson, E.J.; Rosen, C.L.;
+Rowley, J.A.; et al. Sleep is essential to health: An American Academy of Sleep Medicine position statement. J. Clin. Sleep Med.
+2021, 17, 2115–2119. [CrossRef]
+2.
+Meltzer, L.J.; Ariel, A.W.; Jodi, A.M. Pediatric sleep health: It matters, and so does how we define it. Sleep Med. Rev. 2021,
+57, 101425. [CrossRef]
+3.
+Pan, J.; Yu, Y.; Li, M.; Wei, W.; Chen, S.; Zheng, H.; He, Y.; Li, Y. A multimodal consistency-based self-supervised contrastive
+learning framework for automated sleep staging in patients with disorders of consciousness. IEEE J. Biomed. Health Inform. 2024,
+29, 1320–1332. [CrossRef]
+4.
+Wolpert, E.A. A manual of standardized terminology, techniques and scoring system for sleep stages of human subjects. Arch.
+Gen. Psychiatry 1969, 20, 246–247. [CrossRef]
+5.
+Berry, R.B.; Brooks, R.; Gamaldo, C.E.; Harding, S.M.; Marcus, C.; Vaughn, B.V. The AASM manual for the scoring of sleep and
+associated events. In Rules, Terminology and Technical Specifications; American Academy of Sleep Medicine: Darien, IL, USA,
+2012; p. 7.
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 18 ===
+Appl. Sci. 2026, 16, 4092
+18 of 19
+6.
+Teixeira, R.C.P.; Cahali, M.B. In-laboratory polysomnography worsens obstructive sleep apnea by changing body position
+compared to home testing. Sensors 2024, 24, 2803. [CrossRef] [PubMed]
+7.
+Lu, J.; Xie, K.; Dennis, J.M. Adaptive spatio-temporal filtering for movement related potentials in EEG-based brain–computer
+interfaces. IEEE Trans. Neural Syst. Rehabil. Eng. 2014, 22, 847–857. [CrossRef] [PubMed]
+8.
+Shen, F.; Wang, C.; Gao, J.; Guo, Q.; Dang, J.; Tang, J.; Chua, T.-S. Long-Term TalkingFace Generation via Motion-Prior Conditional
+Diffusion Model. In Proceedings of the Forty-second International Conference on Machine Learning, Vancouver, BC, Canada,
+13–19 July 2025.
+9.
+Shen, F.; Tang, J. ImagPose: A Unified Conditional Framework for Pose-Guided Person Generation. Adv. Neural Inf. Process. Syst.
+2024, 37, 6246–6266.
+10.
+Shen, F.; Jiang, X.; He, X.; Ye, H.; Wang, C.; Du, X.; Li, Z.; Tang, J. IMAGDressing-v1: Customizable Virtual Dressing. Proc. AAAI
+Conf. Artif. Intell. 2025, 39, 6795–6804. [CrossRef]
+11.
+Supratak, A.; Guo, Y. TinySleepNet: An efficient deep learning model for sleep stage scoring based on raw single-channel EEG. In
+2020 42nd Annual International Conference of the IEEE Engineering in Medicine & Biology Society; IEEE: Piscataway, NJ, USA, 2020.
+12.
+Perslev, M.; Darkner, S.; Kempfner, L.; Nikolic, M.; Jennum, P.J.; Igel, C. U-Sleep: Resilient high-frequency sleep staging. NPJ
+Digit. Med. 2021, 4, 72. [CrossRef]
+13.
+Supratak, A.; Dong, H.; Wu, C.; Guo, Y. DeepSleepNet: A model for automatic sleep stage scoring based on raw single-channel
+EEG. IEEE Trans. Neural Syst. Rehabil. Eng. 2017, 25, 1998–2008. [CrossRef]
+14.
+Eldele, E.; Chen, Z.; Liu, C.; Wu, M.; Kwoh, C.-K.; Li, X.; Guan, C. An attention-based deep learning approach for sleep stage
+classification with single-channel EEG. IEEE Trans. Neural Syst. Rehabil. Eng. 2021, 29, 809–818. [CrossRef]
+15.
+Phan, H.; Chén, O.Y.; Tran, M.C.; Koch, P.; Mertins, A.; De Vos, M. XSleepNet: Multi-view sequential model for automatic sleep
+staging. IEEE Trans. Pattern Anal. Mach. Intell. 2021, 44, 5903–5915. [CrossRef]
+16.
+Bao, J.; Wang, G.; Wang, T.; Wu, N.; Hu, S.; Lee, W.H.; Lo, S.-L.; Yan, X.; Zheng, Y.; Wang, G. A feature fusion model based on
+temporal convolutional network for automatic sleep staging using single-channel EEG. IEEE J. Biomed. Health Inform. 2024, 28,
+6641–6652. [CrossRef]
+17.
+Ji, X.; Li, Y.; Wen, P.; Barua, P.; Acharya, U.R. MixSleepNet: A multi-type convolution combined sleep stage classification model.
+Comput. Methods Programs Biomed. 2024, 244, 107992. [CrossRef]
+18.
+Duan, L.; Ma, B.; Yin, Y.; Huang, Z.; Qiao, Y. MMS-SleepNet: A knowledge-based multimodal and multiscale network for sleep
+staging. Biomed. Signal Process. Control 2025, 103, 107370. [CrossRef]
+19.
+Ying, S.; Wang, L.; Zhang, L.; Xie, J.; Ren, J.; Qin, Y.; Liu, T. HybridDomainSleepNet: A hybrid common-private domain deep
+learning network for automatic sleep staging. Biomed. Signal Process. Control 2025, 103, 107436. [CrossRef]
+20.
+Lee, S.; Yu, Y.; Back, S.; Seo, H.; Lee, K. SleepyCo: Automatic sleep scoring with feature pyramid and contrastive learning. Expert
+Syst. Appl. 2024, 240, 122551. [CrossRef]
+21.
+Chen, Z.; Pan, X.; Xu, Z.; Li, K.; Lv, Y.; Zhang, Y.; Sun, H. A semi-supervised multi-scale arbitrary dilated convolution neural
+network for pediatric sleep staging. IEEE J. Biomed. Health Inform. 2023, 28, 1043–1053. [CrossRef]
+22.
+Phyo, J.; Ko, W.; Jeon, E.; Suk, H.-I. TransSleep: Transitioning-aware attention-based deep neural network for sleep staging. IEEE
+Trans. Cybern. 2022, 53, 4500–4510. [CrossRef] [PubMed]
+23.
+Patel, A.K.; Reddy, V.; Shumway, K.R.; Araujo, J.F. Physiology, sleep stages. In StatPearls; StatPearls Publishing: Treasure Island,
+FL, USA, 2022.
+24.
+Zhang, X.; Zhang, X.; Huang, Q.; Lv, Y.; Chen, F. A review of automated sleep stage based on EEG signals. Biocybern. Biomed. Eng.
+2024, 44, 651–673. [CrossRef]
+25.
+Zhao, C.; Li, J.; Guo, Y. SleepContextNet: A temporal context network for automatic sleep staging based single-channel EEG.
+Comput. Methods Programs Biomed. 2022, 220, 106806. [CrossRef]
+26.
+Zhao, C.; Li, J.; Guo, Y. Sequence signal reconstruction based multi-task deep learning for sleep staging on single-channel EEG.
+Biomed. Signal Process. Control 2024, 88, 105615. [CrossRef]
+27.
+Xu, X.; Chen, C.; Meng, K.; Lu, L.; Cheng, X.; Fan, H. NAMRTNet: Automatic classification of sleep stages based on improved
+ResNet-TCN network and attention mechanism. Appl. Sci. 2023, 13, 6788. [CrossRef]
+28.
+Phan, H.; Andreotti, F.; Cooray, N.; Chén, O.Y.; De Vos, M. SeqSleepNet: End-to-end hierarchical recurrent neural network for
+sequence-to-sequence automatic sleep staging. IEEE Trans. Neural Syst. Rehabil. Eng. 2019, 27, 400–410. [CrossRef]
+29.
+Seo, H.; Back, S.; Lee, S.; Park, D.; Kim, T.; Lee, K. Intra- and inter-epoch temporal context network (IITNet) using sub-epoch
+features for automatic sleep scoring on raw single-channel EEG. Biomed. Signal Process. Control 2020, 61, 102037. [CrossRef]
+30.
+Chen, J.; Han, Z.; Qiao, H.; Li, C.; Peng, H. EEG-based sleep staging via self-attention based capsule network with Bi-LSTM
+model. Biomed. Signal Process. Control 2023, 86, 105351. [CrossRef]
+31.
+Qu, W.; Wang, Z.; Hong, H.; Chi, Z.; Feng, D.D.; Grunstein, R.; Gordon, C. A residual based attention model for EEG based sleep
+staging. IEEE J. Biomed. Health Inform. 2020, 24, 2833–2843. [CrossRef] [PubMed]
+https://doi.org/10.3390/app16094092
+
+
+=== PAGE 19 ===
+Appl. Sci. 2026, 16, 4092
+19 of 19
+32.
+Phyo, J.; Ko, W.; Jeon, E.; Suk, H.-I. Enhancing contextual encoding with stage-confusion and stage-transition estimation for
+EEG-based sleep staging. In ICASSP 2022–2022 IEEE International Conference on Acoustics, Speech and Signal Processing; IEEE:
+Piscataway, NJ, USA, 2022.
+33.
+Cotter, F. Uses of Complex Wavelets in Deep Convolutional Neural Networks. Ph.D. Thesis, University of Cambridge, Cambridge,
+UK, 2019. [CrossRef]
+34.
+Prochazka, A.; Kukal, J.; Vysata, O. Wavelet transform use for feature extraction and EEG signal segments classification. In 2008
+3rd International Symposium on Communications, Control and Signal Processing; IEEE: Piscataway, NJ, USA, 2008.
+35.
+Hu, J.; Shen, L.; Sun, G. Squeeze-and-excitation networks. In Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition, Salt Lake City, UT, USA, 18–23 June 2018.
+36.
+Phan, H.; Lorenzen, K.P.; Heremans, E.; Chén, O.Y.; Tran, M.C.; Koch, P.; Mertins, A.; Baumert, M.; Mikkelsen, K.B.; De Vos,
+M. L-SeqSleepNet: Whole-cycle long sequence modeling for automatic sleep staging. IEEE J. Biomed. Health Inform. 2023, 27,
+4748–4757. [CrossRef]
+37.
+Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A.N.; Kaiser, L.; Polosukhin, I. Attention is all you need. In
+Proceedings of the Advances in Neural Information Processing Systems 30 (NIPS 2017), Long Beach, CA, USA, 4–9 December
+2017; Volume 30.
+38.
+Dong, Y.; Li, G.; Tao, Y.; Jiang, X.; Zhang, K.; Li, J.; Deng, J.; Su, J.; Zhang, J.; Xu, J. FAN: Fourier analysis networks. arXiv 2024,
+arXiv:2410.02675. [CrossRef]
+39.
+Liu, A.; Feng, B.; Wang, B.; Wang, B.; Liu, B.; Zhao, C.; Deng, C.; Ruan, C.; Dai, D.; Guo, D.; et al. DeepSeek-V2: A strong,
+economical, and efficient mixture-of-experts language model. arXiv 2024, arXiv:2405.04434.
+40.
+Goldberger, A.L.; Amaral, L.A.N.; Glass, L.; Hausdorff, J.M.; Ivanov, P.C.; Mark, R.G.; Mietus, J.E.; Moody, G.B.; Peng, C.-K.;
+Stanley, H.E. PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals.
+Circulation 2000, 101, e215–e220. [CrossRef]
+41.
+Kemp, B.; Zwinderman, A.H.; Tuk, B.; Kamphuisen, H.A.C.; Oberye, J.J.L. Analysis of a sleep-dependent neuronal feedback loop:
+The slow-wave microcontinuity of the EEG. IEEE Trans. Biomed. Eng. 2000, 47, 1185–1194. [CrossRef]
+42.
+Zhang, G.-Q.; Cui, L.; Mueller, R.; Tao, S.; Kim, M.; Rueschman, M.; Mariani, S.; Mobley, D.; Redline, S. The National Sleep
+Research Resource: Towards a sleep data commons. J. Am. Med. Inform. Assoc. 2018, 25, 1351–1358. [CrossRef]
+43.
+Quan, S.F.; Howard, B.V.; Iber, C.; Kiley, J.P.; Nieto, F.J.; O’Connor, G.T.; Rapoport, D.M.; Redline, S.; Robbins, J.; Samet, J.M.; et al.
+The sleep heart health study: Design, rationale, and methods. Sleep 1997, 20, 1077–1085. [CrossRef]
+44.
+Wang, J.; Zhao, S.; Jiang, H.; Zhou, Y.; Yu, Z.; Li, T.; Li, S.; Pan, G. CareSleepNet: A hybrid deep learning network for automatic
+sleep staging. IEEE J. Biomed. Health Inform. 2024, 28, 7392–7405. [CrossRef]
+45.
+Wang, X.; Zhu, Y.; Lai, W. MIASS: A multi-interactive attention model for sleep staging via EEG and EOG signals. Comput. Electr.
+Eng. 2025, 121, 109852. [CrossRef]
+46.
+Selvaraju, R.R.; Cogswell, M.; Das, A.; Vedantam, R.; Parikh, D.; Batra, D. Grad-CAM: Visual explanations from deep networks
+via gradient-based localization. In Proceedings of the IEEE International Conference on Computer Vision, Venice, Italy, 22–29
+October 2017.
+47.
+McInnes, L.; Healy, J.; Melville, J. UMAP: Uniform manifold approximation and projection for dimension reduction. arXiv 2018,
+arXiv:1802.03426.
+48.
+Cali´nski, T.; Harabasz, J. A dendrite method for cluster analysis. Commun. Stat. 1974, 3, 1–27. [CrossRef]
+49.
+Rousseeuw, P.J. Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. J. Comput. Appl. Math. 1987,
+20, 53–65. [CrossRef]
+50.
+Davies, D.L.; Bouldin, D.W. A cluster separation measure. IEEE Trans. Pattern Anal. Mach. Intell. 2009, 2, 224–227. [CrossRef]
+51.
+Korkalainen, H.; Aakko, J.; Nikkonen, S.; Kainulainen, S.; Leino, A.; Duce, B.; Afara, I.O.; Myllymaa, S.; Töyräs, J.; Leppänen,
+T. Accurate deep learning-based sleep staging in a clinical population with suspected obstructive sleep apnea. IEEE J. Biomed.
+Health Inform. 2019, 24, 2073–2081. [CrossRef] [PubMed]
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.
+https://doi.org/10.3390/app16094092

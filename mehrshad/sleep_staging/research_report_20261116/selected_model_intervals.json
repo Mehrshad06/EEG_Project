@@ -1,0 +1,29 @@
+{
+  "boundary_gru20_vs_ours_alpha": {
+    "pooled_delta": 0.010509046505775554,
+    "subject_mean_delta": 0.007791560171605006,
+    "ci95": [
+      -0.005920923441634146,
+      0.02192066467897829
+    ],
+    "note": "Descriptive paired subject bootstrap, unadjusted, previously exposed holdout; no model selection from this analysis"
+  },
+  "boundary_gru20_vs_tiny_code_noalpha": {
+    "pooled_delta": 0.05370764785911142,
+    "subject_mean_delta": 0.04286307043671396,
+    "ci95": [
+      0.026172628510776175,
+      0.05910767229106427
+    ],
+    "note": "Descriptive paired subject bootstrap, unadjusted, previously exposed holdout; no model selection from this analysis"
+  },
+  "embedding_gru20_vs_ours_alpha": {
+    "pooled_delta": 0.0076437329137337695,
+    "subject_mean_delta": 0.0064078510997298,
+    "ci95": [
+      -0.007385106058164367,
+      0.022618098117291197
+    ],
+    "note": "Descriptive paired subject bootstrap, unadjusted, previously exposed holdout; no model selection from this analysis"
+  }
+}

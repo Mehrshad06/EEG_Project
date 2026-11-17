@@ -1,0 +1,16 @@
+# Generated data, large model checkpoints, and local Python caches.
+cache_v1/
+runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Keep compact exported reports separately when publishing a repository.
+
+# Source-review clones; minimal required MIT source is preserved under vendor/.
+references/
+
+optional_deps/
+external_review/kaggle/*.json
+external_review/kaggle/*.ipynb
+external_review/kaggle/*_source.txt
+!external_review/kaggle/manifest.json

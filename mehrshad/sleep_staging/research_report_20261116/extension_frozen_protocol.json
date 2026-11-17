@@ -1,0 +1,943 @@
+{
+  "selected_base": "boundary_gru20",
+  "temporal_candidates": [
+    {
+      "config": {
+        "method": "raw"
+      },
+      "validation": {
+        "accuracy": 0.8604065874993891,
+        "macro_f1": 0.8107943928909742,
+        "kappa": 0.809329688711678,
+        "per_stage_f1": [
+          0.947503107406595,
+          0.5302215812245968,
+          0.8736746015027035,
+          0.8689149146324255,
+          0.8336577596885507
+        ],
+        "confusion": [
+          [
+            12959,
+            633,
+            55,
+            12,
+            183
+          ],
+          [
+            423,
+            2022,
+            710,
+            8,
+            429
+          ],
+          [
+            60,
+            1027,
+            12442,
+            476,
+            541
+          ],
+          [
+            7,
+            21,
+            401,
+            3079,
+            0
+          ],
+          [
+            63,
+            332,
+            328,
+            4,
+            4711
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "mean",
+        "window": 3
+      },
+      "validation": {
+        "accuracy": 0.8555930215510922,
+        "macro_f1": 0.8023384357623182,
+        "kappa": 0.8025069232699652,
+        "per_stage_f1": [
+          0.9442387359313708,
+          0.510190309083547,
+          0.8693165969316597,
+          0.8527546850782021,
+          0.8351918517868119
+        ],
+        "confusion": [
+          [
+            12878,
+            651,
+            101,
+            15,
+            197
+          ],
+          [
+            434,
+            1890,
+            792,
+            14,
+            462
+          ],
+          [
+            63,
+            951,
+            12466,
+            530,
+            536
+          ],
+          [
+            5,
+            20,
+            457,
+            3026,
+            0
+          ],
+          [
+            55,
+            305,
+            318,
+            4,
+            4756
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "mean",
+        "window": 5
+      },
+      "validation": {
+        "accuracy": 0.8540292234765186,
+        "macro_f1": 0.7991257280007945,
+        "kappa": 0.8001180710897013,
+        "per_stage_f1": [
+          0.9428256880733945,
+          0.4976538780016561,
+          0.8672191975586919,
+          0.8511719853148828,
+          0.8367578910553467
+        ],
+        "confusion": [
+          [
+            12846,
+            643,
+            128,
+            19,
+            206
+          ],
+          [
+            442,
+            1803,
+            861,
+            15,
+            471
+          ],
+          [
+            65,
+            917,
+            12504,
+            523,
+            537
+          ],
+          [
+            4,
+            13,
+            477,
+            3014,
+            0
+          ],
+          [
+            51,
+            278,
+            321,
+            3,
+            4785
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "entropy_blend",
+        "window": 3
+      },
+      "validation": {
+        "accuracy": 0.8596735571519327,
+        "macro_f1": 0.8079427308711523,
+        "kappa": 0.8080968263400483,
+        "per_stage_f1": [
+          0.9473260662813666,
+          0.5194735428417943,
+          0.8727946057366454,
+          0.8644378614755255,
+          0.8356815780204297
+        ],
+        "confusion": [
+          [
+            12949,
+            619,
+            75,
+            12,
+            187
+          ],
+          [
+            425,
+            1934,
+            768,
+            13,
+            452
+          ],
+          [
+            57,
+            976,
+            12491,
+            488,
+            534
+          ],
+          [
+            6,
+            17,
+            421,
+            3064,
+            0
+          ],
+          [
+            59,
+            308,
+            322,
+            4,
+            4745
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "causal_mean",
+        "window": 3
+      },
+      "validation": {
+        "accuracy": 0.8464301422078874,
+        "macro_f1": 0.7915136798505984,
+        "kappa": 0.7899786280766231,
+        "per_stage_f1": [
+          0.9390552277641367,
+          0.48659571601778256,
+          0.85852807813045,
+          0.8421498095641134,
+          0.8312395677765089
+        ],
+        "confusion": [
+          [
+            12812,
+            544,
+            203,
+            38,
+            245
+          ],
+          [
+            529,
+            1806,
+            748,
+            23,
+            486
+          ],
+          [
+            52,
+            1175,
+            12307,
+            529,
+            483
+          ],
+          [
+            2,
+            7,
+            514,
+            2985,
+            0
+          ],
+          [
+            50,
+            299,
+            352,
+            6,
+            4731
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.25,
+        "prior_correction": 0
+      },
+      "validation": {
+        "accuracy": 0.8604065874993891,
+        "macro_f1": 0.8076766776638458,
+        "kappa": 0.8089219437381227,
+        "per_stage_f1": [
+          0.9484460694698355,
+          0.5189336978810662,
+          0.8726791374925976,
+          0.8617472434266328,
+          0.836577240049097
+        ],
+        "confusion": [
+          [
+            12970,
+            594,
+            78,
+            11,
+            189
+          ],
+          [
+            421,
+            1898,
+            799,
+            11,
+            463
+          ],
+          [
+            58,
+            925,
+            12526,
+            492,
+            545
+          ],
+          [
+            7,
+            11,
+            442,
+            3048,
+            0
+          ],
+          [
+            52,
+            295,
+            316,
+            4,
+            4771
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.25,
+        "prior_correction": 0.5
+      },
+      "validation": {
+        "accuracy": 0.84672335434687,
+        "macro_f1": 0.8028583664783344,
+        "kappa": 0.7934726543795677,
+        "per_stage_f1": [
+          0.9438543247344461,
+          0.5293151969981238,
+          0.8531971939618761,
+          0.8543458129382193,
+          0.8335793037590069
+        ],
+        "confusion": [
+          [
+            12751,
+            842,
+            43,
+            18,
+            188
+          ],
+          [
+            332,
+            2257,
+            524,
+            17,
+            462
+          ],
+          [
+            43,
+            1477,
+            11615,
+            782,
+            629
+          ],
+          [
+            5,
+            25,
+            248,
+            3229,
+            1
+          ],
+          [
+            46,
+            335,
+            251,
+            5,
+            4801
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.25,
+        "prior_correction": 1
+      },
+      "validation": {
+        "accuracy": 0.8226555246053854,
+        "macro_f1": 0.785143249854903,
+        "kappa": 0.7647267894788543,
+        "per_stage_f1": [
+          0.9396073729956541,
+          0.5170582226762002,
+          0.8141675404870092,
+          0.828916262286923,
+          0.8259668508287292
+        ],
+        "confusion": [
+          [
+            12540,
+            1071,
+            22,
+            26,
+            183
+          ],
+          [
+            242,
+            2531,
+            352,
+            22,
+            445
+          ],
+          [
+            27,
+            2162,
+            10482,
+            1142,
+            733
+          ],
+          [
+            2,
+            39,
+            135,
+            3331,
+            1
+          ],
+          [
+            39,
+            395,
+            212,
+            8,
+            4784
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.5,
+        "prior_correction": 0
+      },
+      "validation": {
+        "accuracy": 0.8571079509358354,
+        "macro_f1": 0.8015485887323731,
+        "kappa": 0.804161040119256,
+        "per_stage_f1": [
+          0.9458954540459358,
+          0.5009089637812894,
+          0.8706884610056794,
+          0.8555127656539724,
+          0.8347372991749892
+        ],
+        "confusion": [
+          [
+            12911,
+            614,
+            99,
+            12,
+            206
+          ],
+          [
+            436,
+            1791,
+            855,
+            12,
+            498
+          ],
+          [
+            57,
+            875,
+            12571,
+            476,
+            567
+          ],
+          [
+            6,
+            9,
+            494,
+            2999,
+            0
+          ],
+          [
+            47,
+            270,
+            311,
+            4,
+            4806
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.5,
+        "prior_correction": 0.5
+      },
+      "validation": {
+        "accuracy": 0.8473342129697503,
+        "macro_f1": 0.8008507252522099,
+        "kappa": 0.7938149176567866,
+        "per_stage_f1": [
+          0.9441076445364484,
+          0.5213592233009708,
+          0.8548011073874399,
+          0.8506235075616875,
+          0.833362143474503
+        ],
+        "confusion": [
+          [
+            12770,
+            786,
+            67,
+            17,
+            202
+          ],
+          [
+            348,
+            2148,
+            586,
+            19,
+            491
+          ],
+          [
+            48,
+            1365,
+            11733,
+            783,
+            617
+          ],
+          [
+            5,
+            24,
+            272,
+            3206,
+            1
+          ],
+          [
+            39,
+            325,
+            248,
+            5,
+            4821
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.5,
+        "prior_correction": 1
+      },
+      "validation": {
+        "accuracy": 0.8239505448858916,
+        "macro_f1": 0.7853097409809824,
+        "kappa": 0.7660975287246348,
+        "per_stage_f1": [
+          0.9393735011990407,
+          0.5167533818938606,
+          0.8168840188286133,
+          0.8268894986280868,
+          0.8266483043553107
+        ],
+        "confusion": [
+          [
+            12535,
+            1050,
+            34,
+            27,
+            196
+          ],
+          [
+            255,
+            2483,
+            381,
+            22,
+            451
+          ],
+          [
+            15,
+            2077,
+            10586,
+            1138,
+            730
+          ],
+          [
+            3,
+            30,
+            159,
+            3315,
+            1
+          ],
+          [
+            38,
+            378,
+            212,
+            8,
+            4802
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 1,
+        "prior_correction": 0
+      },
+      "validation": {
+        "accuracy": 0.8559351023799052,
+        "macro_f1": 0.7972321512398732,
+        "kappa": 0.802058114868969,
+        "per_stage_f1": [
+          0.9447394440985828,
+          0.48447925732521036,
+          0.8696547463792985,
+          0.8515051130635172,
+          0.8357821953327571
+        ],
+        "confusion": [
+          [
+            12899,
+            592,
+            126,
+            10,
+            215
+          ],
+          [
+            465,
+            1670,
+            941,
+            12,
+            504
+          ],
+          [
+            49,
+            796,
+            12670,
+            453,
+            578
+          ],
+          [
+            6,
+            5,
+            541,
+            2956,
+            0
+          ],
+          [
+            46,
+            239,
+            314,
+            4,
+            4835
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 1,
+        "prior_correction": 0.5
+      },
+      "validation": {
+        "accuracy": 0.8482627180765284,
+        "macro_f1": 0.7995741221466601,
+        "kappa": 0.7944873639334957,
+        "per_stage_f1": [
+          0.9438268641282269,
+          0.5177845528455285,
+          0.8555976203353164,
+          0.8493879723257052,
+          0.8312736010985239
+        ],
+        "confusion": [
+          [
+            12778,
+            731,
+            97,
+            18,
+            218
+          ],
+          [
+            361,
+            2038,
+            679,
+            18,
+            496
+          ],
+          [
+            45,
+            1205,
+            11865,
+            775,
+            656
+          ],
+          [
+            5,
+            15,
+            295,
+            3192,
+            1
+          ],
+          [
+            46,
+            291,
+            253,
+            5,
+            4843
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "config": {
+        "method": "hmm",
+        "transition_weight": 1,
+        "prior_correction": 1
+      },
+      "validation": {
+        "accuracy": 0.8267849288960563,
+        "macro_f1": 0.7857571179913201,
+        "kappa": 0.7690652975273438,
+        "per_stage_f1": [
+          0.9381951183100694,
+          0.5141304347826087,
+          0.8223350253807107,
+          0.8264150943396227,
+          0.8277099171435893
+        ],
+        "confusion": [
+          [
+            12569,
+            977,
+            67,
+            22,
+            207
+          ],
+          [
+            302,
+            2365,
+            416,
+            24,
+            485
+          ],
+          [
+            40,
+            1899,
+            10773,
+            1103,
+            731
+          ],
+          [
+            3,
+            28,
+            191,
+            3285,
+            1
+          ],
+          [
+            38,
+            339,
+            208,
+            8,
+            4845
+          ]
+        ],
+        "epochs": 40926
+      }
+    }
+  ],
+  "selected_post": [
+    {
+      "name": "base_raw",
+      "config": {
+        "method": "raw"
+      }
+    },
+    {
+      "name": "base_HMM",
+      "config": {
+        "method": "hmm",
+        "transition_weight": 0.25,
+        "prior_correction": 0
+      }
+    },
+    {
+      "name": "base_mean",
+      "config": {
+        "method": "mean",
+        "window": 3
+      }
+    },
+    {
+      "name": "base_entropy_blend",
+      "config": {
+        "method": "entropy_blend",
+        "window": 3
+      }
+    },
+    {
+      "name": "base_causal_mean",
+      "config": {
+        "method": "causal_mean",
+        "window": 3
+      }
+    }
+  ],
+  "A": [
+    [
+      0.9380256649875778,
+      0.05800834226061587,
+      0.0028491327239988148,
+      9.117224716796207e-05,
+      0.0010256877806395733
+    ],
+    [
+      0.0887509130752374,
+      0.7170684197711225,
+      0.1658753347942537,
+      0.0004261017774531288,
+      0.027879230581933284
+    ],
+    [
+      0.014322962545364857,
+      0.025510024312039744,
+      0.9107325323279659,
+      0.037930305486064624,
+      0.011504175328564886
+    ],
+    [
+      0.008942524743879146,
+      0.005990623372113214,
+      0.17051571453377323,
+      0.8132488279215142,
+      0.001302309428720264
+    ],
+    [
+      0.015661279307989984,
+      0.025039836102890962,
+      0.0116093785567949,
+      9.105394946505805e-05,
+      0.9475984520828591
+    ]
+  ],
+  "pi": [
+    0.5019157088122606,
+    0.17624521072796934,
+    0.16475095785440613,
+    0.011494252873563218,
+    0.14559386973180077
+  ],
+  "prior": [
+    0.2917987558196602,
+    0.10898515737952806,
+    0.37671605364035493,
+    0.07647464551471661,
+    0.14602538764574022
+  ],
+  "referral_threshold": 0.7521840929985046,
+  "classical_models": {
+    "base_none_RandomForest": "742f7c79ed563ad1c0b6337968840fb4338eb4fabb3534017db90284d83a175f",
+    "base_none_XGBoost": "2233765bede84d5c0e05a9b2c508edf5ef8ff2a4b34a9e15e9b3347332cefb1b",
+    "base_none_LinearSVM": "d9767e8d250943448f63d4c0455f5ecf22d23bd4c4761b547758e4de9b04d87b",
+    "base_mRMR_RandomForest": "86758a86932b986e76e637f59c2644f4426fbfec2a7dde308feed5a6fd769177",
+    "base_mRMR_XGBoost": "6cac706db8c3ec64e4a422e7658947c3453c9bfb63ddf830ccb766735d099e52",
+    "base_mRMR_LinearSVM": "9e6319fd47ea0add3ececfd5a05418d9a5e163ec6aab8ffa3f62303e58bd3724",
+    "base_Boruta_RandomForest": "742f7c79ed563ad1c0b6337968840fb4338eb4fabb3534017db90284d83a175f",
+    "base_Boruta_XGBoost": "2233765bede84d5c0e05a9b2c508edf5ef8ff2a4b34a9e15e9b3347332cefb1b",
+    "base_Boruta_LinearSVM": "d9767e8d250943448f63d4c0455f5ecf22d23bd4c4761b547758e4de9b04d87b",
+    "base_wavelet_none_RandomForest": "5ab0b904f17ea4cc9fb2f80d45fb3a79fda7dbc41531d5f704976c3b52b0c253",
+    "base_wavelet_none_XGBoost": "bacdb30932f0ae64729ef5e0b84b732336b5e9d69b49dbf1ad3d560590bee669",
+    "base_wavelet_none_LinearSVM": "98b692ec395abd2bf010eccabf8b837e948aeddba4a9282edc2a7253798774ae",
+    "base_wavelet_mRMR_RandomForest": "e6dd133f5356f810acfb08bd7eabbe4f9a4a833b13e533ee45ba46c478ed4709",
+    "base_wavelet_mRMR_XGBoost": "985c69b0dc6bfe4e399a82100dbe422ecd80df876d36ad8d7eb0d46961ee2d7f",
+    "base_wavelet_mRMR_LinearSVM": "d261df1809c67467f7113b057f120f70c6de1fedbeacc4f025bdbcabb2392fae",
+    "base_wavelet_Boruta_RandomForest": "5ab0b904f17ea4cc9fb2f80d45fb3a79fda7dbc41531d5f704976c3b52b0c253",
+    "base_wavelet_Boruta_XGBoost": "bacdb30932f0ae64729ef5e0b84b732336b5e9d69b49dbf1ad3d560590bee669",
+    "base_wavelet_Boruta_LinearSVM": "98b692ec395abd2bf010eccabf8b837e948aeddba4a9282edc2a7253798774ae",
+    "base_nonlinear_none_RandomForest": "8ec0e2846a0eeb52626c57a1d494c3eee3648fea7a25c93e1378c95df478d754",
+    "base_nonlinear_none_XGBoost": "6f9caebcb621cd98d060f8d86365682e0fc390677470099c3d63c7c4e16dee4b",
+    "base_nonlinear_none_LinearSVM": "e2e19a6a48b12fb4c0887c0811c47eb2d8b1f14c0045e76ffb35a63ead33bcd9",
+    "base_nonlinear_mRMR_RandomForest": "7c88620f64aeb13c12a2d28d0fbb0dfff6494205ecf1c8cf2b8009190d02bdbc",
+    "base_nonlinear_mRMR_XGBoost": "a1dd16cfc12f9ebf422e1b1ccd23497b6d551befcf636ef39f1ea6960aa842f7",
+    "base_nonlinear_mRMR_LinearSVM": "24972435bcd9d8b0d54eee611abefde58ca138c8f307bf708bedf156a9170e87",
+    "base_nonlinear_Boruta_RandomForest": "8ec0e2846a0eeb52626c57a1d494c3eee3648fea7a25c93e1378c95df478d754",
+    "base_nonlinear_Boruta_XGBoost": "6f9caebcb621cd98d060f8d86365682e0fc390677470099c3d63c7c4e16dee4b",
+    "base_nonlinear_Boruta_LinearSVM": "e2e19a6a48b12fb4c0887c0811c47eb2d8b1f14c0045e76ffb35a63ead33bcd9",
+    "all_none_RandomForest": "83e2d579583c60dcf2d06734f6a405d56fb0edb9df6d97948f5a07adf0d2bdb3",
+    "all_none_XGBoost": "514510cf097f412e79319f90edf78004aa96c11c5d58267b8bf4ce64a4804caf",
+    "all_none_LinearSVM": "ef3f41ede3bc194aa839feb9f14e05f0fccb0d2dddb0d711ecd39e061d2400a2",
+    "all_mRMR_RandomForest": "6df9812d2b413c7f9e4b5e9ff6ae98294b317fb531a6ce28d4358a7a1e6588a5",
+    "all_mRMR_XGBoost": "0a2a434c5c59b3938380c5602127accc64459fc3abe2dfee289c6d5654c2ea87",
+    "all_mRMR_LinearSVM": "7789a95d162ddf38a1a5d26affde5408a10ff0b1f2890c891a8009950b1f9d0b",
+    "all_Boruta_RandomForest": "83e2d579583c60dcf2d06734f6a405d56fb0edb9df6d97948f5a07adf0d2bdb3",
+    "all_Boruta_XGBoost": "514510cf097f412e79319f90edf78004aa96c11c5d58267b8bf4ce64a4804caf",
+    "all_Boruta_LinearSVM": "ef3f41ede3bc194aa839feb9f14e05f0fccb0d2dddb0d711ecd39e061d2400a2"
+  },
+  "fusion_models": {
+    "embedding_gru20": "9ca1378e33ec2fe4c633caa5d82f5aef5118ec0b6814ded57a53c2ac8cc2a3be",
+    "gated_transformer40": "4afc905bcb8273d5d6452567c81c5e7d18704bb2dab4a7c42af02748838b48f6",
+    "gated_transformer40_noalpha": "0e6e3df5cf923c818136baf6f2f1725a3981408c2dab1e3f7578ef1bcf9a22b3",
+    "boundary_gru20": "273e94fa31eb64fc8f8ecd630d13c0a1b35f2040abc924dbb937360cd009d84e"
+  },
+  "encoders": {
+    "ours_alpha": "faa48e00b5e9a66604dd334027f52032dc1e766e3fbb7a5fc645407ed76fdcd6",
+    "spectral_gru_alpha": "aa98efcaf3eb87a3be70869f376825cafffa2511411d30174fb7f1ece5b10588"
+  },
+  "split_sha256": "1cfd2bcace9c488515372b319c51fae978bd8c8ae85c2e57808d80ebc1ef2b5a",
+  "seed_validation_plan_sha256": "834eac76e7080cd1cefa2bf505162711be2f09c00aee7aa31a31a2d39b72099a",
+  "code_sha256": {
+    "extended_evaluation.py": "5b68b0c8512f0690b62f9dfe68cfb7394b4ea31f4d65348ffe9af24f8dea6efa",
+    "fusion_research.py": "29920db2463a76863eb16170e5b4ddf1c56ad7b6209dbe1f0beb24c43e153a3b",
+    "feature_research.py": "69a9b5b33d55e7260801b087ef9eac40cb6b3b234fd49fa42e7c62673428166a"
+  },
+  "scope": "Retrospective reused holdout; all tested choices frozen before this extension test access; no further tuning allowed. Prespecified validation-only seed repetitions may still finish, without affecting any tested choice.",
+  "hmm_note": "Hybrid NN-HMM with approximate posterior/prior emissions and validation-selected transition scaling; weighted CE probabilities need not be calibrated posteriors; hard Viterbi paths are not probabilities"
+}

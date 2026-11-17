@@ -1,0 +1,32 @@
+{
+  "configs": {
+    "embedding_gru20": {
+      "sequence": 20,
+      "mode": "gru",
+      "alpha": true
+    },
+    "gated_transformer40": {
+      "sequence": 40,
+      "mode": "transformer",
+      "alpha": true
+    },
+    "gated_transformer40_noalpha": {
+      "sequence": 40,
+      "mode": "transformer",
+      "alpha": false
+    },
+    "boundary_gru20": {
+      "sequence": 20,
+      "mode": "gru_boundary",
+      "alpha": true,
+      "boundary_loss_weight": 0.1
+    }
+  },
+  "seed": 42,
+  "test_access": false,
+  "encoders": {
+    "ours_alpha": "faa48e00b5e9a66604dd334027f52032dc1e766e3fbb7a5fc645407ed76fdcd6",
+    "spectral_gru_alpha": "aa98efcaf3eb87a3be70869f376825cafffa2511411d30174fb7f1ece5b10588"
+  },
+  "scope": "Train/validation development; frozen encoder selection used this validation; not new independent evidence"
+}

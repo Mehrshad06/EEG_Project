@@ -1,0 +1,1 @@
+iitnet_resnet.py is an unmodified copy of models/resnet.py from https://github.com/gist-ailab/IITNet-official . MIT license retained in IITNET_LICENSE.txt. Source commit recorded in runs/comprehensive_20261115/paper_reference.json. No third-party trained weights or prediction arrays are used.

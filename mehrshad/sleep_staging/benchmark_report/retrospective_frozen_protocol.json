@@ -1,0 +1,303 @@
+{
+  "neural": [
+    {
+      "name": "tiny_code_noalpha",
+      "checkpoint_sha256": "79604dfe2fa483eb846a74d0233bb8d1d5e1b84125dfb1a6ca771b97a99b3828"
+    },
+    {
+      "name": "tiny_code_alpha",
+      "checkpoint_sha256": "c54402ed95b92ce96d98184a5aed4b9d02660fcdf23dfe8f4d974b4763c10467"
+    },
+    {
+      "name": "deep_adapted_noalpha",
+      "checkpoint_sha256": "0fa4fdfe090b6f87114fba3a147679243932a1a98a234ffba16280ba0f2f32ec"
+    },
+    {
+      "name": "deep_adapted_alpha",
+      "checkpoint_sha256": "b3edf96c335044902ba0f17134e4778b019aea802d20a0c185164bbfaeb2695a"
+    },
+    {
+      "name": "seq2seq_adapted_noalpha",
+      "checkpoint_sha256": "cbe244490a37dda20502208c469a9fc8cf9bfb28dd5cd2652825e410421e6f43"
+    },
+    {
+      "name": "seq2seq_adapted_alpha",
+      "checkpoint_sha256": "6a74a98e6a5d8c9935407b578576c548f485c245db465c5f8b072bf3d4a76b4e"
+    },
+    {
+      "name": "spectral_gru_noalpha",
+      "checkpoint_sha256": "7590a5df94415a3f0ecb2af6d6255eed6a1f258e696d329e6cb47df95452cd79"
+    },
+    {
+      "name": "spectral_gru_alpha",
+      "checkpoint_sha256": "aa98efcaf3eb87a3be70869f376825cafffa2511411d30174fb7f1ece5b10588"
+    },
+    {
+      "name": "ours_noalpha",
+      "checkpoint_sha256": "b5c96a54056ba37c98854873b8ec3d09a22845d7577f9a321c3a2cb6298afeef"
+    },
+    {
+      "name": "ours_alpha",
+      "checkpoint_sha256": "faa48e00b5e9a66604dd334027f52032dc1e766e3fbb7a5fc645407ed76fdcd6"
+    },
+    {
+      "name": "iit_adapted_noalpha",
+      "checkpoint_sha256": "4bfd858a32402ea57f722ee1bad86a16cc29db6971dfa8ff171f500d6e73dd33"
+    },
+    {
+      "name": "iit_adapted_alpha",
+      "checkpoint_sha256": "2b42ecf5d7a656798e12d75517bf95c175e52dee2731e6eed497a8e128d73ecb"
+    }
+  ],
+  "classical": [
+    {
+      "name": "ExtraTrees_noalpha",
+      "alpha": false,
+      "features": 9,
+      "path": "C:\\Me\\EEG_Project\\mehrshad\\sleep_staging\\runs\\comprehensive_20261115\\retrospective_test\\ExtraTrees_noalpha.joblib",
+      "sha256": "e3172f7d94517b0adcbb7f554f9025d72baf6de2c41fa85b11c3a14fa2e001fd",
+      "validation": {
+        "accuracy": 0.7043199921810096,
+        "macro_f1": 0.6369039543128997,
+        "kappa": 0.6032958365891605,
+        "per_stage_f1": [
+          0.8058693286298645,
+          0.2885717770459812,
+          0.7919473021982089,
+          0.7931891623166791,
+          0.5049422013737644
+        ],
+        "confusion": [
+          [
+            10737,
+            1093,
+            244,
+            186,
+            1582
+          ],
+          [
+            641,
+            1183,
+            712,
+            13,
+            1043
+          ],
+          [
+            662,
+            1232,
+            10700,
+            1093,
+            859
+          ],
+          [
+            184,
+            1,
+            130,
+            3191,
+            2
+          ],
+          [
+            581,
+            1098,
+            690,
+            55,
+            3014
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "name": "ExtraTrees_alpha",
+      "alpha": true,
+      "features": 12,
+      "path": "C:\\Me\\EEG_Project\\mehrshad\\sleep_staging\\runs\\comprehensive_20261115\\retrospective_test\\ExtraTrees_alpha.joblib",
+      "sha256": "69c1e6ea80742bf30a4a8b277bedc6289b6e83979e1b4eef4b363032292e8b47",
+      "validation": {
+        "accuracy": 0.7106240531691346,
+        "macro_f1": 0.6389154155123808,
+        "kappa": 0.610577251372312,
+        "per_stage_f1": [
+          0.8257821723730815,
+          0.29229490680280185,
+          0.7920133111480865,
+          0.7866098294884654,
+          0.4978768577494692
+        ],
+        "confusion": [
+          [
+            11191,
+            997,
+            235,
+            201,
+            1218
+          ],
+          [
+            729,
+            1231,
+            715,
+            12,
+            905
+          ],
+          [
+            589,
+            1260,
+            10710,
+            1061,
+            926
+          ],
+          [
+            153,
+            0,
+            215,
+            3137,
+            3
+          ],
+          [
+            600,
+            1343,
+            624,
+            57,
+            2814
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "name": "LogisticRegression_noalpha",
+      "alpha": false,
+      "features": 9,
+      "path": "C:\\Me\\EEG_Project\\mehrshad\\sleep_staging\\runs\\comprehensive_20261115\\retrospective_test\\LogisticRegression_noalpha.joblib",
+      "sha256": "d2238685a3cfd4f734caf0303d88ad8f4a9668e069ac97ce8f4c0c6693f04421",
+      "validation": {
+        "accuracy": 0.6914430924106925,
+        "macro_f1": 0.6263383297711598,
+        "kappa": 0.5915826366908328,
+        "per_stage_f1": [
+          0.7855818266110338,
+          0.294435857805255,
+          0.7870823538479325,
+          0.7482840103521998,
+          0.5163076002393776
+        ],
+        "confusion": [
+          [
+            10167,
+            1055,
+            65,
+            682,
+            1873
+          ],
+          [
+            568,
+            1143,
+            581,
+            26,
+            1274
+          ],
+          [
+            563,
+            1123,
+            10212,
+            1320,
+            1328
+          ],
+          [
+            61,
+            3,
+            115,
+            3325,
+            4
+          ],
+          [
+            683,
+            848,
+            430,
+            26,
+            3451
+          ]
+        ],
+        "epochs": 40926
+      }
+    },
+    {
+      "name": "LogisticRegression_alpha",
+      "alpha": true,
+      "features": 12,
+      "path": "C:\\Me\\EEG_Project\\mehrshad\\sleep_staging\\runs\\comprehensive_20261115\\retrospective_test\\LogisticRegression_alpha.joblib",
+      "sha256": "e421ee5e2bec21d5411b331d3ce5e067fdcc89680232602eb336f56b17ebc92e",
+      "validation": {
+        "accuracy": 0.6928114157259444,
+        "macro_f1": 0.6289920767554088,
+        "kappa": 0.5937597968258586,
+        "per_stage_f1": [
+          0.7931513188338732,
+          0.2960900617358673,
+          0.786970130221415,
+          0.7559959464024322,
+          0.5127529265834561
+        ],
+        "confusion": [
+          [
+            10284,
+            1191,
+            61,
+            538,
+            1768
+          ],
+          [
+            627,
+            1223,
+            581,
+            31,
+            1130
+          ],
+          [
+            469,
+            1214,
+            10183,
+            1429,
+            1251
+          ],
+          [
+            61,
+            3,
+            82,
+            3357,
+            5
+          ],
+          [
+            649,
+            1038,
+            426,
+            18,
+            3307
+          ]
+        ],
+        "epochs": 40926
+      }
+    }
+  ],
+  "ensemble": {
+    "members": [
+      "ours_alpha",
+      "spectral_gru_alpha",
+      "tiny_code_noalpha"
+    ],
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "selection": "Top 3 distinct families by validation macro F1"
+  },
+  "split_sha256": "1cfd2bcace9c488515372b319c51fae978bd8c8ae85c2e57808d80ebc1ef2b5a",
+  "model_code_sha256": "b83b408cd4b1802147339247d88d8b3602863b0c9498d488e59c822c13f24024",
+  "scope": "Retrospective reuse of previously exposed test; no model/hyperparameter changes after this freeze.",
+  "rich_models": {
+    "ExtraTreesRich_noalpha.joblib": "a7acccdbb2a6ce3daeb27d333e72e95737e616e73f724005f2edca2304655869",
+    "ExtraTreesRich_alpha.joblib": "8120dea086ff2ecc0a1eaef6c0a6b74431b30830ae44ca3d7be49b7869d65ff5",
+    "transition.json": "39e7010208142bd1d32fba7b6e24c5c6ba1c684bced7f0f398db256e93ef5738"
+  }
+}

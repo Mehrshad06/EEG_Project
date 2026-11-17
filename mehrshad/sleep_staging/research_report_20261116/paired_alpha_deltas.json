@@ -1,0 +1,83 @@
+{
+  "tiny_code": {
+    "pooled_macro_f1_delta": 0.003886789190802098,
+    "subject_mean_delta": 0.00030079859255498773,
+    "subject_bootstrap95": [
+      -0.0065672529124560465,
+      0.0076954887297349586
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "deep_adapted": {
+    "pooled_macro_f1_delta": 0.007638778795576839,
+    "subject_mean_delta": 0.010807902939471587,
+    "subject_bootstrap95": [
+      0.0005218455784773918,
+      0.020026997082589114
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "iit_adapted": {
+    "pooled_macro_f1_delta": -0.02135773784002759,
+    "subject_mean_delta": -0.022980164262267403,
+    "subject_bootstrap95": [
+      -0.03524479388015449,
+      -0.01142600382076076
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "seq2seq_adapted": {
+    "pooled_macro_f1_delta": -0.014006340783373927,
+    "subject_mean_delta": -0.009253974453407764,
+    "subject_bootstrap95": [
+      -0.026820341522271845,
+      0.007156027165104561
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "spectral_gru": {
+    "pooled_macro_f1_delta": 0.004618270817110304,
+    "subject_mean_delta": 0.006995727303783425,
+    "subject_bootstrap95": [
+      -0.000977686998041367,
+      0.015074420162055365
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "ours": {
+    "pooled_macro_f1_delta": 0.04085879734474551,
+    "subject_mean_delta": 0.032779713290820016,
+    "subject_bootstrap95": [
+      0.017555850449213185,
+      0.04822220052346456
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "ExtraTrees": {
+    "pooled_macro_f1_delta": -0.00426892018375713,
+    "subject_mean_delta": 0.0035900523656137466,
+    "subject_bootstrap95": [
+      -0.010114980953251052,
+      0.016566832550572563
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "LogisticRegression": {
+    "pooled_macro_f1_delta": 0.003630348238249481,
+    "subject_mean_delta": 0.012235462063565575,
+    "subject_bootstrap95": [
+      -0.0029555708460732907,
+      0.0271864111503615
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  },
+  "ExtraTreesRich": {
+    "pooled_macro_f1_delta": -0.00492977992068977,
+    "subject_mean_delta": 0.0031218865334472212,
+    "subject_bootstrap95": [
+      -0.005808008302008949,
+      0.012541683402814497
+    ],
+    "note": "Exploratory, unadjusted intervals on previously exposed holdout."
+  }
+}

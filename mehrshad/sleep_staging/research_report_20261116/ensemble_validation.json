@@ -1,0 +1,58 @@
+{
+  "validation": {
+    "accuracy": 0.8522943849875385,
+    "macro_f1": 0.7996287320213211,
+    "kappa": 0.7985632034240813,
+    "per_stage_f1": [
+      0.9421360079356332,
+      0.5120106171201062,
+      0.8714698218184379,
+      0.8653390892633338,
+      0.8071881239690946
+    ],
+    "confusion": [
+      [
+        12822,
+        577,
+        58,
+        20,
+        365
+      ],
+      [
+        465,
+        1929,
+        640,
+        11,
+        547
+      ],
+      [
+        33,
+        1088,
+        12374,
+        531,
+        520
+      ],
+      [
+        3,
+        8,
+        390,
+        3107,
+        0
+      ],
+      [
+        54,
+        341,
+        390,
+        4,
+        4649
+      ]
+    ],
+    "epochs": 40926
+  },
+  "members": [
+    "ours_alpha",
+    "spectral_gru_alpha",
+    "tiny_code_noalpha"
+  ],
+  "note": "Reporting-only calculation for already frozen members/equal weights; no new model selection or test access"
+}
