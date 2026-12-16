@@ -1,0 +1,7 @@
+{
+  "type": "GroupNorm",
+  "groups": 8,
+  "source_sha256": "1e16fdcbb93fb9106abde8bd989d45f7e0ec69d2ceb84850b2e4c37c0a0c6576",
+  "purpose": "Validation-only architecture stability ablation before any corrected-pilot test evaluation",
+  "starting_weights": "same seeded conv/linear/recurrent initialization as BatchNorm; no old checkpoint imported"
+}

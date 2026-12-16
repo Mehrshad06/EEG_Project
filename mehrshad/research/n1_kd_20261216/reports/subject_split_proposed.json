@@ -1,0 +1,52 @@
+{
+  "splits": {
+    "ds005185": {
+      "train": [
+        "sub-001",
+        "sub-011",
+        "sub-010",
+        "sub-019",
+        "sub-002",
+        "sub-003",
+        "sub-005",
+        "sub-017",
+        "sub-012",
+        "sub-006",
+        "sub-018",
+        "sub-008"
+      ],
+      "val": [
+        "sub-007",
+        "sub-004",
+        "sub-014",
+        "sub-020"
+      ],
+      "test": [
+        "sub-013",
+        "sub-016",
+        "sub-015",
+        "sub-009"
+      ]
+    },
+    "ds005178": {
+      "train": [
+        "sub-001",
+        "sub-002",
+        "sub-010",
+        "sub-003",
+        "sub-004",
+        "sub-006"
+      ],
+      "val": [
+        "sub-005",
+        "sub-008"
+      ],
+      "test": [
+        "sub-007",
+        "sub-009"
+      ]
+    }
+  },
+  "pilot_role": "sub-001 development only; no model fitted yet",
+  "note": "Keep datasets separate until cross-study participant identity is established; namespaces alone do not prove biological independence."
+}

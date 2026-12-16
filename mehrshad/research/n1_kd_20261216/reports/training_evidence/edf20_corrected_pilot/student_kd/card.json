@@ -1,0 +1,11 @@
+{
+  "role": "student",
+  "kd": true,
+  "n1_focal_contrast": false,
+  "seed": 1042,
+  "batch": 4,
+  "max_epochs": 12,
+  "patience": 4,
+  "parameters": 1210085,
+  "test_access": false
+}

@@ -1,3 +1,9 @@
+# تکمیل مستند — ۲۰۲۶-۱۲-۱۶
+
+مقایسهٔ مستقل زمانی‌تنها/فرکانسی‌تنها/ترکیب با RF، XGBoost و SVM و اهمیت permutation تکمیل شد؛ فقط train/validation، بدون انتخاب مجدد بر اساس test.
+شواهد: [گزارش و کد](../research/n1_kd_20261216/README_FA.md)، [۹ ردیف](../research/n1_kd_20261216/reports/feature_domain_validation.json)، [اهمیت](../research/n1_kd_20261216/reports/feature_permutation_importance.json).
+این مکمل جایگزین ۶۶ نتیجهٔ تاریخی یا شاهد آزمون مستقل جدید نیست. اجرای کامل nested20 و مدل EESM هنوز انجام نشده‌اند.
+
 # تطبیق خروجی‌ها با درخواست تصویر
 
 | درخواست | اجرای انجام‌شده | شاهد |

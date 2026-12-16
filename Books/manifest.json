@@ -218,5 +218,16 @@
     "priority": "high",
     "summary": "Books/summaries/P20_DistillSleep_2025.md",
     "review": "Methods/results/limitations reviewed; PDF evidence tables rendered where relevant; source version noted"
+  },
+  {
+    "id": "P21",
+    "path": "Books/papers/2025-05-23_improved_N1.pdf",
+    "pages": 13,
+    "sha256": "f96d8b1d6e3e281161d619c5b9d3b2ef5299c5bf35bb2631f3028e818a276ebd",
+    "title": "SSC_SleepNet_N1",
+    "doi": "10.1109/JBHI.2025.3572886",
+    "priority": "high",
+    "summary": "Books/summaries/P21_SSC_SleepNet_N1.md",
+    "review": "Accepted-author version; methods/results reviewed; abstract metric mismatch and SC support inconsistency audited"
   }
 ]

@@ -1,0 +1,52 @@
+{
+  "dataset": "EESM23",
+  "subject": "sub-001",
+  "session": "ses-001",
+  "source_fs": 250,
+  "target_fs": 100,
+  "epoch_seconds": 30,
+  "channels": [
+    "ear RT-LT",
+    "scalp C4-M1",
+    "EOG right-left"
+  ],
+  "units": "uV",
+  "accepted_epochs": 615,
+  "scoring_epochs": 787,
+  "dropped": {
+    "reported_recording_failure": 84,
+    "nonfinite_source_or_filter_halo": 86,
+    "unscored_or_artifact_label": 2
+  },
+  "stage_counts": {
+    "Wake": 44,
+    "N1": 40,
+    "N2": 279,
+    "N3": 83,
+    "REM": 169
+  },
+  "trigger_unit": "sample indices in these exported TSVs, not seconds",
+  "alignment": "ordered curated paired triggers, piecewise linear PSGsample->earsample; no extrapolation",
+  "trigger_psg_samples": [
+    9664.0,
+    69123.0,
+    172979.0,
+    6079358.0
+  ],
+  "trigger_ear_samples": [
+    9598.0,
+    69045.0,
+    172980.0,
+    6079434.0
+  ],
+  "trigger_offset_samples": [
+    -66.0,
+    -78.0,
+    1.0,
+    76.0
+  ],
+  "filter": "4th-order Butterworth0.3–40Hz zero-phase continuous filtering, then polyphase250->100Hz; offline preprocessing",
+  "quality": "reject unknown/artifact scorings,reported recording failures,nonfinite source windows +5s halo; temporary interpolation only for filtering,not acceptance",
+  "scope": "development pilot; no model training/validation/test accuracy; one subject cannot assess generalization",
+  "extra_ear_channel": "ELE exists in .set but absent in channel TSV; excluded"
+}

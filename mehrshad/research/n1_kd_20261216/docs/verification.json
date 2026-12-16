@@ -1,0 +1,22 @@
+{
+  "fixed_split_disjoint_12_4_4": true,
+  "BatchNorm": {
+    "student_independent_of_eog": true,
+    "padded_tail_does_not_change_valid_predictions": true,
+    "teacher_weights_and_running_statistics_unchanged": true,
+    "kd_focal_contrastive_gradients_finite": true
+  },
+  "GroupNorm": {
+    "student_independent_of_eog": true,
+    "padded_tail_does_not_change_valid_predictions": true,
+    "teacher_weights_and_running_statistics_unchanged": true,
+    "kd_focal_contrastive_gradients_finite": true
+  },
+  "annotation_gap_regression": {
+    "proper_third_epoch_start": 9000,
+    "original_contiguous_start": 6000,
+    "discarded_interval_not_compressed": true
+  },
+  "nested20_plan_each_subject_test_once": true,
+  "ostad_unchanged": true
+}

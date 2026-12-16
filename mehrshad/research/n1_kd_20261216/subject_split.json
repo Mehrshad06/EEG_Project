@@ -1,0 +1,203 @@
+{
+  "train": [
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4001E0-PSG.edf",
+      "subject": "SC400",
+      "record": "SC4001E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4002E0-PSG.edf",
+      "subject": "SC400",
+      "record": "SC4002E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4031E0-PSG.edf",
+      "subject": "SC403",
+      "record": "SC4031E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4032E0-PSG.edf",
+      "subject": "SC403",
+      "record": "SC4032E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4051E0-PSG.edf",
+      "subject": "SC405",
+      "record": "SC4051E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4052E0-PSG.edf",
+      "subject": "SC405",
+      "record": "SC4052E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4061E0-PSG.edf",
+      "subject": "SC406",
+      "record": "SC4061E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4062E0-PSG.edf",
+      "subject": "SC406",
+      "record": "SC4062E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4071E0-PSG.edf",
+      "subject": "SC407",
+      "record": "SC4071E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4072E0-PSG.edf",
+      "subject": "SC407",
+      "record": "SC4072E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4091E0-PSG.edf",
+      "subject": "SC409",
+      "record": "SC4091E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4092E0-PSG.edf",
+      "subject": "SC409",
+      "record": "SC4092E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4101E0-PSG.edf",
+      "subject": "SC410",
+      "record": "SC4101E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4102E0-PSG.edf",
+      "subject": "SC410",
+      "record": "SC4102E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4121E0-PSG.edf",
+      "subject": "SC412",
+      "record": "SC4121E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4122E0-PSG.edf",
+      "subject": "SC412",
+      "record": "SC4122E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4141E0-PSG.edf",
+      "subject": "SC414",
+      "record": "SC4141E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4142E0-PSG.edf",
+      "subject": "SC414",
+      "record": "SC4142E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4151E0-PSG.edf",
+      "subject": "SC415",
+      "record": "SC4151E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4152E0-PSG.edf",
+      "subject": "SC415",
+      "record": "SC4152E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4161E0-PSG.edf",
+      "subject": "SC416",
+      "record": "SC4161E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4162E0-PSG.edf",
+      "subject": "SC416",
+      "record": "SC4162E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4191E0-PSG.edf",
+      "subject": "SC419",
+      "record": "SC4191E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4192E0-PSG.edf",
+      "subject": "SC419",
+      "record": "SC4192E0-PSG"
+    }
+  ],
+  "val": [
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4021E0-PSG.edf",
+      "subject": "SC402",
+      "record": "SC4021E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4022E0-PSG.edf",
+      "subject": "SC402",
+      "record": "SC4022E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4041E0-PSG.edf",
+      "subject": "SC404",
+      "record": "SC4041E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4042E0-PSG.edf",
+      "subject": "SC404",
+      "record": "SC4042E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4111E0-PSG.edf",
+      "subject": "SC411",
+      "record": "SC4111E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4112E0-PSG.edf",
+      "subject": "SC411",
+      "record": "SC4112E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4181E0-PSG.edf",
+      "subject": "SC418",
+      "record": "SC4181E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4182E0-PSG.edf",
+      "subject": "SC418",
+      "record": "SC4182E0-PSG"
+    }
+  ],
+  "test": [
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4011E0-PSG.edf",
+      "subject": "SC401",
+      "record": "SC4011E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4012E0-PSG.edf",
+      "subject": "SC401",
+      "record": "SC4012E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4081E0-PSG.edf",
+      "subject": "SC408",
+      "record": "SC4081E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4082E0-PSG.edf",
+      "subject": "SC408",
+      "record": "SC4082E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4131E0-PSG.edf",
+      "subject": "SC413",
+      "record": "SC4131E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4171E0-PSG.edf",
+      "subject": "SC417",
+      "record": "SC4171E0-PSG"
+    },
+    {
+      "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\sleep_edf\\archive\\sleep-edf-database-expanded-1.0.0\\sleep-cassette\\SC4172E0-PSG.edf",
+      "subject": "SC417",
+      "record": "SC4172E0-PSG"
+    }
+  ]
+}

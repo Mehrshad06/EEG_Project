@@ -1,0 +1,16 @@
+[
+  {
+    "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\ds005178\\sub-001\\ses-001\\eeg\\sub-001_ses-001_task-sleep_acq-earEEG_eeg.set",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds005178/sub-001/ses-001/eeg/sub-001_ses-001_task-sleep_acq-earEEG_eeg.set",
+    "bytes": 145983904,
+    "sha256": "4a48c81877a7ffffa1ccd090cfb2d9f3dfcfac478fff52640b16b9a7aef90efe",
+    "etag": "21a7e734df78e3d705f95e039722c7bb"
+  },
+  {
+    "path": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\ds005178\\sub-001\\ses-001\\eeg\\sub-001_ses-001_task-sleep_acq-PSG_eeg.set",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds005178/sub-001/ses-001/eeg/sub-001_ses-001_task-sleep_acq-PSG_eeg.set",
+    "bytes": 492848432,
+    "sha256": "70c5b00300a186fcd46ce538d10d5524786fbee5fc75bd706ec0d5971c9ca3b2",
+    "etag": "21116e2a217918af7418d2f41fea103e"
+  }
+]

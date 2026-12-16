@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "4694f5d5e28481f6af63d7ab349199963bc6919c2ea9dd28795852d105e93986",
+  "checkpoints": {
+    "teacher": "db0b42319113547897bd0f6e4758ac762148ada3ec2ce3fef8923663792ba5da",
+    "student_ce": "5d3b71d99119b5f6b27b5a4ace0bedbafd861935cdb3651c182b641b82195426",
+    "student_kd": "5096dc55844007ad186ff69bd8457219a73ee69fa40759b3d634e86d479369c8",
+    "student_focal_cl": "99bb42c8492b6d8214e86e28a3ed83cf63049c5ee5238e36466502b563d6f718",
+    "student_kd_focal_cl": "8b30987678b5314bbdbdda43e47e8bfe19a2aa4059e79dcded89d690e0148551"
+  },
+  "selected_student": "student_kd",
+  "test_is_fresh": false
+}

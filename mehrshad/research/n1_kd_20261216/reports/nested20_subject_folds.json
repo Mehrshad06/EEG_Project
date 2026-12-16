@@ -1,0 +1,590 @@
+{
+  "folds": [
+    {
+      "fold": 1,
+      "train_subjects": [
+        "SC403",
+        "SC418",
+        "SC419",
+        "SC409",
+        "SC408",
+        "SC413",
+        "SC414",
+        "SC402",
+        "SC406",
+        "SC415",
+        "SC410",
+        "SC405",
+        "SC417",
+        "SC416",
+        "SC401",
+        "SC404"
+      ],
+      "val_subjects": [
+        "SC411",
+        "SC412",
+        "SC407"
+      ],
+      "test_subjects": [
+        "SC400"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_subjects": [
+        "SC419",
+        "SC400",
+        "SC410",
+        "SC409",
+        "SC416",
+        "SC411",
+        "SC403",
+        "SC418",
+        "SC402",
+        "SC415",
+        "SC412",
+        "SC405",
+        "SC401",
+        "SC414",
+        "SC406",
+        "SC407"
+      ],
+      "val_subjects": [
+        "SC413",
+        "SC408",
+        "SC404"
+      ],
+      "test_subjects": [
+        "SC417"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_subjects": [
+        "SC416",
+        "SC401",
+        "SC414",
+        "SC417",
+        "SC413",
+        "SC408",
+        "SC412",
+        "SC409",
+        "SC402",
+        "SC419",
+        "SC403",
+        "SC406",
+        "SC407",
+        "SC400",
+        "SC405",
+        "SC418"
+      ],
+      "val_subjects": [
+        "SC411",
+        "SC404",
+        "SC410"
+      ],
+      "test_subjects": [
+        "SC415"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_subjects": [
+        "SC402",
+        "SC418",
+        "SC411",
+        "SC407",
+        "SC400",
+        "SC414",
+        "SC405",
+        "SC408",
+        "SC409",
+        "SC417",
+        "SC406",
+        "SC413",
+        "SC410",
+        "SC412",
+        "SC416",
+        "SC404"
+      ],
+      "val_subjects": [
+        "SC419",
+        "SC403",
+        "SC415"
+      ],
+      "test_subjects": [
+        "SC401"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_subjects": [
+        "SC406",
+        "SC419",
+        "SC405",
+        "SC418",
+        "SC402",
+        "SC416",
+        "SC401",
+        "SC417",
+        "SC403",
+        "SC404",
+        "SC411",
+        "SC413",
+        "SC415",
+        "SC414",
+        "SC410",
+        "SC412"
+      ],
+      "val_subjects": [
+        "SC409",
+        "SC407",
+        "SC400"
+      ],
+      "test_subjects": [
+        "SC408"
+      ]
+    },
+    {
+      "fold": 6,
+      "train_subjects": [
+        "SC407",
+        "SC416",
+        "SC401",
+        "SC417",
+        "SC412",
+        "SC406",
+        "SC402",
+        "SC404",
+        "SC413",
+        "SC414",
+        "SC409",
+        "SC410",
+        "SC415",
+        "SC408",
+        "SC419",
+        "SC400"
+      ],
+      "val_subjects": [
+        "SC411",
+        "SC418",
+        "SC403"
+      ],
+      "test_subjects": [
+        "SC405"
+      ]
+    },
+    {
+      "fold": 7,
+      "train_subjects": [
+        "SC407",
+        "SC416",
+        "SC405",
+        "SC406",
+        "SC414",
+        "SC403",
+        "SC404",
+        "SC418",
+        "SC408",
+        "SC402",
+        "SC415",
+        "SC400",
+        "SC412",
+        "SC413",
+        "SC409",
+        "SC417"
+      ],
+      "val_subjects": [
+        "SC419",
+        "SC401",
+        "SC410"
+      ],
+      "test_subjects": [
+        "SC411"
+      ]
+    },
+    {
+      "fold": 8,
+      "train_subjects": [
+        "SC405",
+        "SC416",
+        "SC410",
+        "SC415",
+        "SC406",
+        "SC413",
+        "SC404",
+        "SC402",
+        "SC417",
+        "SC408",
+        "SC411",
+        "SC401",
+        "SC419",
+        "SC418",
+        "SC400",
+        "SC414"
+      ],
+      "val_subjects": [
+        "SC407",
+        "SC409",
+        "SC412"
+      ],
+      "test_subjects": [
+        "SC403"
+      ]
+    },
+    {
+      "fold": 9,
+      "train_subjects": [
+        "SC401",
+        "SC405",
+        "SC400",
+        "SC408",
+        "SC416",
+        "SC414",
+        "SC411",
+        "SC413",
+        "SC407",
+        "SC403",
+        "SC419",
+        "SC415",
+        "SC410",
+        "SC402",
+        "SC406",
+        "SC404"
+      ],
+      "val_subjects": [
+        "SC417",
+        "SC409",
+        "SC412"
+      ],
+      "test_subjects": [
+        "SC418"
+      ]
+    },
+    {
+      "fold": 10,
+      "train_subjects": [
+        "SC402",
+        "SC403",
+        "SC408",
+        "SC415",
+        "SC412",
+        "SC401",
+        "SC414",
+        "SC410",
+        "SC413",
+        "SC417",
+        "SC419",
+        "SC411",
+        "SC409",
+        "SC418",
+        "SC405",
+        "SC407"
+      ],
+      "val_subjects": [
+        "SC406",
+        "SC404",
+        "SC400"
+      ],
+      "test_subjects": [
+        "SC416"
+      ]
+    },
+    {
+      "fold": 11,
+      "train_subjects": [
+        "SC412",
+        "SC419",
+        "SC409",
+        "SC417",
+        "SC416",
+        "SC400",
+        "SC410",
+        "SC406",
+        "SC402",
+        "SC401",
+        "SC405",
+        "SC415",
+        "SC414",
+        "SC418",
+        "SC408",
+        "SC411"
+      ],
+      "val_subjects": [
+        "SC404",
+        "SC403",
+        "SC407"
+      ],
+      "test_subjects": [
+        "SC413"
+      ]
+    },
+    {
+      "fold": 12,
+      "train_subjects": [
+        "SC409",
+        "SC406",
+        "SC407",
+        "SC418",
+        "SC404",
+        "SC400",
+        "SC412",
+        "SC403",
+        "SC408",
+        "SC411",
+        "SC410",
+        "SC413",
+        "SC417",
+        "SC405",
+        "SC416",
+        "SC401"
+      ],
+      "val_subjects": [
+        "SC414",
+        "SC419",
+        "SC415"
+      ],
+      "test_subjects": [
+        "SC402"
+      ]
+    },
+    {
+      "fold": 13,
+      "train_subjects": [
+        "SC413",
+        "SC401",
+        "SC416",
+        "SC415",
+        "SC414",
+        "SC418",
+        "SC402",
+        "SC407",
+        "SC417",
+        "SC406",
+        "SC412",
+        "SC404",
+        "SC408",
+        "SC400",
+        "SC419",
+        "SC405"
+      ],
+      "val_subjects": [
+        "SC411",
+        "SC403",
+        "SC410"
+      ],
+      "test_subjects": [
+        "SC409"
+      ]
+    },
+    {
+      "fold": 14,
+      "train_subjects": [
+        "SC408",
+        "SC418",
+        "SC414",
+        "SC413",
+        "SC407",
+        "SC412",
+        "SC406",
+        "SC403",
+        "SC400",
+        "SC405",
+        "SC415",
+        "SC410",
+        "SC416",
+        "SC401",
+        "SC409",
+        "SC411"
+      ],
+      "val_subjects": [
+        "SC402",
+        "SC417",
+        "SC404"
+      ],
+      "test_subjects": [
+        "SC419"
+      ]
+    },
+    {
+      "fold": 15,
+      "train_subjects": [
+        "SC409",
+        "SC402",
+        "SC407",
+        "SC400",
+        "SC414",
+        "SC408",
+        "SC405",
+        "SC401",
+        "SC411",
+        "SC413",
+        "SC415",
+        "SC418",
+        "SC417",
+        "SC412",
+        "SC419",
+        "SC416"
+      ],
+      "val_subjects": [
+        "SC403",
+        "SC406",
+        "SC410"
+      ],
+      "test_subjects": [
+        "SC404"
+      ]
+    },
+    {
+      "fold": 16,
+      "train_subjects": [
+        "SC409",
+        "SC414",
+        "SC416",
+        "SC404",
+        "SC419",
+        "SC405",
+        "SC415",
+        "SC408",
+        "SC403",
+        "SC406",
+        "SC402",
+        "SC411",
+        "SC407",
+        "SC413",
+        "SC401",
+        "SC418"
+      ],
+      "val_subjects": [
+        "SC400",
+        "SC410",
+        "SC417"
+      ],
+      "test_subjects": [
+        "SC412"
+      ]
+    },
+    {
+      "fold": 17,
+      "train_subjects": [
+        "SC402",
+        "SC404",
+        "SC410",
+        "SC412",
+        "SC416",
+        "SC413",
+        "SC400",
+        "SC408",
+        "SC415",
+        "SC417",
+        "SC401",
+        "SC403",
+        "SC419",
+        "SC414",
+        "SC409",
+        "SC418"
+      ],
+      "val_subjects": [
+        "SC405",
+        "SC411",
+        "SC406"
+      ],
+      "test_subjects": [
+        "SC407"
+      ]
+    },
+    {
+      "fold": 18,
+      "train_subjects": [
+        "SC414",
+        "SC409",
+        "SC412",
+        "SC408",
+        "SC404",
+        "SC400",
+        "SC411",
+        "SC406",
+        "SC407",
+        "SC417",
+        "SC402",
+        "SC416",
+        "SC405",
+        "SC413",
+        "SC419",
+        "SC401"
+      ],
+      "val_subjects": [
+        "SC403",
+        "SC415",
+        "SC418"
+      ],
+      "test_subjects": [
+        "SC410"
+      ]
+    },
+    {
+      "fold": 19,
+      "train_subjects": [
+        "SC418",
+        "SC409",
+        "SC415",
+        "SC402",
+        "SC412",
+        "SC407",
+        "SC410",
+        "SC404",
+        "SC413",
+        "SC408",
+        "SC406",
+        "SC405",
+        "SC417",
+        "SC400",
+        "SC401",
+        "SC416"
+      ],
+      "val_subjects": [
+        "SC403",
+        "SC411",
+        "SC419"
+      ],
+      "test_subjects": [
+        "SC414"
+      ]
+    },
+    {
+      "fold": 20,
+      "train_subjects": [
+        "SC416",
+        "SC413",
+        "SC402",
+        "SC401",
+        "SC403",
+        "SC408",
+        "SC419",
+        "SC412",
+        "SC407",
+        "SC409",
+        "SC417",
+        "SC410",
+        "SC418",
+        "SC405",
+        "SC414",
+        "SC411"
+      ],
+      "val_subjects": [
+        "SC400",
+        "SC415",
+        "SC404"
+      ],
+      "test_subjects": [
+        "SC406"
+      ]
+    }
+  ],
+  "status": "Plan verified; full20fold training not executed in this pilot",
+  "counts_per_fold": {
+    "train": 16,
+    "val": 3,
+    "test": 1
+  }
+}

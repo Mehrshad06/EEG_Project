@@ -24,6 +24,7 @@ Updated2026-11-16. Read this index first, then only the relevant compact note. N
 | P18 | SleepLT 2026 | high | [Read](summaries/P18_SleepLT_2026.md) |
 | P19 | Physiology confidence 2026 | high | [Read](summaries/P19_Physiology_confidence_2026.md) |
 | P20 | DistillSleep 2025 | high | [Read](summaries/P20_DistillSleep_2025.md) |
+| P21 | SSC SleepNet N1 | high | [Read](summaries/P21_SSC_SleepNet_N1.md) |
 
 ## Read order
 

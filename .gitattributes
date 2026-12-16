@@ -1,0 +1,3 @@
+*.pdf binary
+*.png binary
+mehrshad/external_review/**/*.ipynb -text

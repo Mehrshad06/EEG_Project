@@ -1,0 +1,11 @@
+{
+  "role": "teacher",
+  "kd": false,
+  "n1_focal_contrast": false,
+  "seed": 42,
+  "batch": 4,
+  "max_epochs": 12,
+  "patience": 4,
+  "parameters": 2550725,
+  "test_access": false
+}

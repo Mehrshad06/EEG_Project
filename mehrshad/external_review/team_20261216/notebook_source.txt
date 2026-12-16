@@ -1,0 +1,1288 @@
+
+=== CELL 0 markdown ===
+# TF-KDNet v2: Stabilized Time-Frequency Cross-Modal Knowledge Distillation Network
+### Single-Channel Sleep Stage Scoring via Multimodal EEG+EOG Distillation on Sleep-EDF-20
+
+---
+
+### Key Updates in v2 (Stabilization & N1 Improvement):
+1. **BatchNorm Stabilization:** Fixed `BatchNorm1d` / `BatchNorm2d` momentum from `0.01` to PyTorch's standard `0.1` to prevent running-statistics mismatch and validation loss spikes on unseen subjects (e.g., Fold 07).
+2. **Regularization & Scheduling:** Switched to `AdamW` (`weight_decay=1e-2`) with `CosineAnnealingLR`, added inter-layer dropout (`0.3`) in the 2-layer Teacher BiGRU, and upgraded synchronized GPU augmentations (time-shift + amplitude scaling + Gaussian noise).
+3. **True Full-Night Validation Loop:** Both Teacher and Student now run continuous whole-night evaluation inside every training epoch so early stopping and best-checkpoint selection directly optimize whole-night Macro-F1.
+4. **N1 Stage Focus:** Increased N1 class weight to `2.0` and added per-epoch N1 F1 logging.
+5. **Bulletproof Google Drive Backup & Auto-Resume:** Stores all rolling (`last`) checkpoints, `best` checkpoints, and `cv_results.json` in a dedicated new Drive folder (`/content/drive/MyDrive/TF_KDNet_Checkpoints_v2`), with proper stage-completion tracking so disconnects never skip unfinished Teacher training.
+
+=== CELL 1 code ===
+# Environment Setup, Kaggle Auto-Download, Google Drive Mount & Recursive Data Detection
+import os
+import sys
+import glob
+import shutil
+import subprocess
+
+# 1. Install MNE if missing
+try:
+    import mne
+except ImportError:
+    print("Installing MNE...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "mne"])
+    import mne
+mne.set_log_level('WARNING')
+
+# 2. Setup Kaggle Credentials automatically (from /content/kaggle.json or Drive)
+kaggle_dir = os.path.expanduser('~/.kaggle')
+kaggle_dst = os.path.join(kaggle_dir, 'kaggle.json')
+os.makedirs(kaggle_dir, exist_ok=True)
+
+# 3. Google Drive Mounting & Dedicated New Checkpoint Directory (v2)
+try:
+    from google.colab import drive
+    drive.mount('/content/drive')
+    CHECKPOINT_DIR = '/content/drive/MyDrive/TF_KDNet_Checkpoints_v2'
+    print(f"[Colab] Google Drive mounted. Checkpoints & backups target: {CHECKPOINT_DIR}")
+except Exception:
+    CHECKPOINT_DIR = os.path.abspath('./TF_KDNet_Checkpoints_v2')
+    print(f"[Local/Non-Colab] Checkpoints & backups target: {CHECKPOINT_DIR}")
+
+os.makedirs(CHECKPOINT_DIR, exist_ok=True)
+
+for possible_json in ['/content/kaggle.json', 'kaggle.json', '/content/drive/MyDrive/kaggle.json']:
+    if os.path.exists(possible_json) and not os.path.exists(kaggle_dst):
+        shutil.copy(possible_json, kaggle_dst)
+        os.chmod(kaggle_dst, 0o600)
+        print(f"Copied Kaggle credentials from {possible_json}")
+
+# 4. Recursive Search & Auto-Download from Kaggle if needed
+def find_psg_folder(base_dir):
+    matches = glob.glob(os.path.join(base_dir, "**/*PSG.edf"), recursive=True)
+    return os.path.dirname(matches[0]) if matches else None
+
+DATA_DIR = find_psg_folder('/content/sleep_edf_20')
+
+if DATA_DIR is None:
+    if not os.path.exists(kaggle_dst):
+        raise FileNotFoundError(
+            "kaggle.json not found! Please upload 'kaggle.json' to the Colab Files panel (/content/kaggle.json) or Google Drive root and re-run this cell."
+        )
+    print("Downloading Sleep-EDF-20 dataset from Kaggle...")
+    os.makedirs('/content/sleep_edf_20', exist_ok=True)
+    subprocess.run(
+        ["kaggle", "datasets", "download", "-d", "iamommpatel/physiobank-database-sleep-edfx-cassette", "-p", "/content/sleep_edf_20", "--unzip"],
+        check=True
+    )
+    DATA_DIR = find_psg_folder('/content/sleep_edf_20')
+
+if DATA_DIR is None:
+    raise FileNotFoundError("Download finished, but no *PSG.edf files were found!")
+
+psg_count = len(glob.glob(os.path.join(DATA_DIR, "*PSG.edf")))
+print(f"Ready! Detected Sleep-EDF-20 dataset at: {DATA_DIR} ({psg_count} PSG files found)")
+
+=== CELL 2 code ===
+# Global Configuration, Hyperparameters & Deterministic Seeding
+import random
+import copy
+import json
+import time
+import warnings
+from dataclasses import dataclass
+from typing import Dict, List, Tuple, Optional
+
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.data import Dataset, DataLoader
+
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    cohen_kappa_score,
+    confusion_matrix,
+    classification_report,
+)
+from sklearn.model_selection import KFold
+
+warnings.filterwarnings('ignore', category=UserWarning)
+warnings.filterwarnings('ignore', category=RuntimeWarning)
+
+# =========================================================================
+# EXPERIMENT CONTROL: Fast Benchmark vs. Full 20-Fold CV
+# =========================================================================
+# Set RUN_FOLDS = [1, 2, 7] for rapid 3-fold validation (same folds as v1).
+# Switch to RUN_FOLDS = list(range(1, 21)) for complete 20-fold CV.
+RUN_FOLDS = [1, 2, 7]
+
+def set_seed(seed: int = 42):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+set_seed(42)
+
+@dataclass
+class Config:
+    # Sampling & Signal Dimensions
+    sampling_rate: int = 100
+    epoch_duration_sec: int = 30
+    epoch_samples: int = 3000
+    eeg_channel: str = 'EEG Fpz-Cz'
+    eog_channel: str = 'EOG horizontal'
+    target_channels: Tuple[str, str] = ('EEG Fpz-Cz', 'EOG horizontal')
+    num_classes: int = 5
+    wake_trim_minutes: int = 30
+
+    # Dataset & Paths
+    data_dir: str = DATA_DIR if DATA_DIR is not None else './sleep_edf_20'
+    checkpoint_dir: str = CHECKPOINT_DIR
+
+    # Augmentation Parameters (Synchronized EEG + EOG)
+    b_sig_ratio: float = 0.10        # +/-10% time-shift (+/-300 samples @ 100Hz)
+    b_seq_max_skip: int = 5          # 0 to 5 epochs random skip at sequence start
+    amp_scale_range: Tuple[float, float] = (0.85, 1.15)  # Random amplitude scaling
+    gaussian_noise_std: float = 0.05 # Mild additive Gaussian noise
+
+    # Sequence & Optimization Hyperparameters
+    seq_len: int = 20                # 20-epoch sequences for training
+    batch_size: int = 16             # 16 sequences per batch (320 epochs/batch)
+    lr: float = 1e-4
+    min_lr: float = 1e-6
+    betas: Tuple[float, float] = (0.9, 0.999)
+    weight_decay: float = 1e-2       # AdamW decoupled weight decay
+    grad_clip_norm: float = 5.0
+    max_epochs: int = 150
+    patience: int = 25               # Early stopping patience on full-night Val Macro-F1
+    n1_class_weight: float = 2.0     # Increased Cross-Entropy weight for N1 stage
+
+    # Distillation Parameters
+    kd_temperature: float = 3.0      # Temperature T for softening probability distribution
+    kd_alpha: float = 1.0            # Multiplier for soft-target KL Divergence loss
+    kd_beta: float = 0.5             # Multiplier for feature cosine similarity loss
+
+    # Cross-Validation & Hardware
+    n_folds: int = 20
+    device: torch.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+cfg = Config()
+print(f"Operating Device: {cfg.device}")
+if torch.cuda.is_available():
+    print(f"GPU Accelerator:  {torch.cuda.get_device_name(0)}")
+print(f"Target Channels:  EEG='{cfg.eeg_channel}', EOG='{cfg.eog_channel}'")
+print(f"Active RUN_FOLDS: {RUN_FOLDS}")
+print(f"N1 Class Weight:  {cfg.n1_class_weight}")
+print(f"Checkpoints Path: {cfg.checkpoint_dir}")
+
+=== CELL 3 markdown ===
+## 2. Paired EEG + EOG Ingestion & Preprocessing (Sleep-EDF-20)
+
+1. **Subject Selection:** 20 healthy subjects (`SC400` through `SC419`), yielding 39 whole-night recordings.
+2. **Channel Extraction:** Synchronously extracts `'EEG Fpz-Cz'` and `'EOG horizontal'` at native 100 Hz (3000 samples per 30-second epoch).
+3. **AASM 5-Class Harmonization:** W (0), N1 (1), N2 (2), N3 (3: merges R&K 3+4), REM (4).
+4. **30-Minute Wake Trimming & Per-Recording Channel Z-Score Normalization.**
+
+=== CELL 4 code ===
+# Paired EDF Data Ingestion, Trimming, Standardization & 20-Fold Subject Partitioning
+STAGE_MAPPING = {
+    'Sleep stage W': 0,
+    'Sleep stage 1': 1,
+    'Sleep stage 2': 2,
+    'Sleep stage 3': 3,
+    'Sleep stage 4': 3,
+    'Sleep stage R': 4,
+}
+STAGE_NAMES = ['W', 'N1', 'N2', 'N3', 'REM']
+
+def load_paired_sleep_recordings(
+    data_dir: str,
+    eeg_ch: str = 'EEG Fpz-Cz',
+    eog_ch: str = 'EOG horizontal',
+    wake_trim_min: int = 30,
+    sfreq: int = 100
+) -> Dict[str, Dict]:
+    psg_files = sorted(glob.glob(os.path.join(data_dir, "*PSG.edf")))
+    if not psg_files:
+        raise FileNotFoundError(f"No *PSG.edf files found in directory: {data_dir}")
+
+    records = {}
+    trim_epochs = int(wake_trim_min * 60 / 30)  # 60 epochs = 30 minutes
+    target_channels = [eeg_ch, eog_ch]
+
+    print(f"Scanning {len(psg_files)} PSG files for subjects SC400-SC419...")
+    for psg_path in psg_files:
+        psg_fn = os.path.basename(psg_path)
+        sub_id = psg_fn[:5]          # e.g., 'SC400'
+        rec_id = psg_fn.split('-')[0] # e.g., 'SC4001E0'
+
+        # Filter strictly for standard Sleep-EDF-20 subjects (SC400 to SC419)
+        if not sub_id.startswith('SC4') or int(sub_id[3:5]) > 19:
+            continue
+
+        # Locate corresponding hypnogram
+        prefix = psg_fn[:6]  # e.g., 'SC4001'
+        hypno_matches = glob.glob(os.path.join(data_dir, f"{prefix}*Hypnogram.edf"))
+        if not hypno_matches:
+            hypno_matches = glob.glob(os.path.join(data_dir, f"{rec_id}*Hypnogram.edf"))
+        if not hypno_matches:
+            print(f"Skipping {rec_id}: no matching hypnogram found.")
+            continue
+        hypno_path = hypno_matches[0]
+
+        # Load raw PSG and annotations via MNE
+        raw = mne.io.read_raw_edf(psg_path, preload=True, verbose='error')
+        avail_channels = raw.ch_names
+        if not all(c in avail_channels for c in target_channels):
+            print(f"Skipping {rec_id}: missing required channels (Available: {avail_channels})")
+            continue
+
+        raw.pick(target_channels)
+        annot = mne.read_annotations(hypno_path)
+        raw.set_annotations(annot, emit_warning=False)
+
+        events, _ = mne.events_from_annotations(
+            raw,
+            event_id=STAGE_MAPPING,
+            chunk_duration=30.0,
+            verbose='error'
+        )
+        labels = events[:, 2]
+
+        # 30-minute Wake Trimming
+        sleep_indices = np.where(labels != 0)[0]
+        if len(sleep_indices) == 0:
+            continue
+
+        first_sleep = sleep_indices[0]
+        last_sleep = sleep_indices[-1]
+        start_idx = max(0, first_sleep - trim_epochs)
+        end_idx = min(len(labels), last_sleep + trim_epochs + 1)
+
+        trimmed_events = events[start_idx:end_idx]
+        trimmed_labels = labels[start_idx:end_idx]
+        n_epochs = len(trimmed_labels)
+
+        # Extract exact contiguous time-domain signal array aligned with 30s epochs
+        start_sample = int(trimmed_events[0, 0])
+        total_samples = n_epochs * (sfreq * 30)
+        paired_signal = raw.get_data(start=start_sample, stop=start_sample + total_samples)  # (2, total_samples)
+
+        # Channel-independent Z-score standardization (float32)
+        for ch in range(paired_signal.shape[0]):
+            m = np.mean(paired_signal[ch])
+            s = np.std(paired_signal[ch]) + 1e-8
+            paired_signal[ch] = (paired_signal[ch] - m) / s
+        paired_signal = paired_signal.astype(np.float32)
+
+        records[rec_id] = {
+            'paired_signal': paired_signal,  # Shape: (2, N_samples) [0: EEG, 1: EOG]
+            'labels': trimmed_labels.astype(np.int64),
+            'subject_id': sub_id,
+            'n_epochs': n_epochs
+        }
+
+    print(f"Loaded {len(records)} recordings across {len(set(r['subject_id'] for r in records.values()))} subjects.")
+    return records
+
+def get_subject_kfold_splits(
+    records_dict: Dict[str, Dict],
+    n_splits: int = 20,
+    seed: int = 42
+) -> List[Tuple[List[str], List[str], List[str]]]:
+    unique_subs = sorted(list(set(info['subject_id'] for info in records_dict.values())))
+    actual_splits = min(n_splits, len(unique_subs))
+    kf = KFold(n_splits=actual_splits, shuffle=True, random_state=seed)
+
+    splits = []
+    for tr_sub_idx, va_sub_idx in kf.split(unique_subs):
+        tr_subs = set(unique_subs[i] for i in tr_sub_idx)
+        va_subs = sorted([unique_subs[i] for i in va_sub_idx])
+        va_subs_set = set(va_subs)
+        tr_recs = [r for r, info in records_dict.items() if info['subject_id'] in tr_subs]
+        va_recs = [r for r, info in records_dict.items() if info['subject_id'] in va_subs_set]
+        splits.append((tr_recs, va_recs, va_subs))
+    return splits
+
+raw_records = load_paired_sleep_recordings(
+    cfg.data_dir,
+    cfg.eeg_channel,
+    cfg.eog_channel,
+    cfg.wake_trim_minutes,
+    cfg.sampling_rate
+)
+cv_folds = get_subject_kfold_splits(raw_records, n_splits=cfg.n_folds, seed=42)
+print(f"Cross-Validation Folds Constructed: {len(cv_folds)}")
+print("Validation subjects for active RUN_FOLDS:")
+for f_num in RUN_FOLDS:
+    _, va_r, va_s = cv_folds[f_num - 1]
+    n_ep = sum(raw_records[r]['n_epochs'] for r in va_r)
+    print(f"  Fold {f_num:02d} -> Subject(s): {va_s} | Recordings: {va_r} | Total Epochs: {n_ep}")
+
+=== CELL 5 markdown ===
+## 3. Synchronized Dual-Channel Dynamic Augmentation Dataset
+
+- **Sequence Start Offset Skipping:** Random offset $k \in [0, 5]$ epochs to prevent overfitting to fixed chunk boundaries.
+- **Synchronized GPU Time-Shift:** Identical shift $\tau \in [-300, +300]$ samples applied across EEG and EOG.
+- **Random Amplitude Scaling:** Multiplicative scaling $\alpha \sim \mathcal{U}(0.85, 1.15)$ per sequence to simulate inter-subject impedance variation.
+- **Additive Gaussian Noise:** Mild zero-mean Gaussian noise ($\sigma = 0.05$) to regularize the 2.55M-parameter Teacher against subject memorization.
+
+=== CELL 6 code ===
+# PyTorch Synchronized Paired Dataset with Online GPU Augmentations
+class FastPairedSleepSeqDataset(Dataset):
+    """
+    Zero-copy PyTorch Dataset: pre-slices all valid sequences once in RAM,
+    and performs fast dynamic sequence offset & GPU augmentations on the fly.
+    """
+    def __init__(
+        self,
+        records_dict: Dict[str, Dict],
+        seq_len: int = 20,
+        epoch_samples: int = 3000,
+        b_seq_max_skip: int = 5,
+        augment: bool = True
+    ):
+        self.records_dict = records_dict
+        self.seq_len = seq_len
+        self.epoch_samples = epoch_samples
+        self.b_seq_max_skip = b_seq_max_skip
+        self.augment = augment
+
+        self.rec_signals = []
+        self.rec_labels = []
+        self.index_map = []  # List of (rec_idx, base_start_epoch)
+
+        for rec_idx, (rec_id, info) in enumerate(records_dict.items()):
+            sig = torch.from_numpy(info['paired_signal'])  # (2, N_samples)
+            lbl = torch.from_numpy(info['labels'])         # (N_epochs,)
+            n_ep = info['n_epochs']
+
+            # Reshape once to (N_epochs, 2, 3000)
+            ep_sig = sig[:, :n_ep * epoch_samples].reshape(2, n_ep, epoch_samples).permute(1, 0, 2).contiguous()
+            self.rec_signals.append(ep_sig)
+            self.rec_labels.append(lbl)
+
+            n_seqs = n_ep // seq_len
+            for s in range(n_seqs):
+                self.index_map.append((rec_idx, s * seq_len))
+
+    def __len__(self) -> int:
+        return len(self.index_map)
+
+    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        rec_idx, base_start = self.index_map[idx]
+        ep_sig = self.rec_signals[rec_idx]
+        ep_lbl = self.rec_labels[rec_idx]
+        max_ep = ep_sig.shape[0]
+
+        if self.augment:
+            skip = random.randint(0, self.b_seq_max_skip)
+            start_ep = min(base_start + skip, max_ep - self.seq_len)
+        else:
+            start_ep = base_start
+
+        end_ep = start_ep + self.seq_len
+        return ep_sig[start_ep:end_ep], ep_lbl[start_ep:end_ep]
+
+
+def apply_gpu_augmentations(
+    bx: torch.Tensor,
+    max_shift: int = 300,
+    amp_scale_range: Tuple[float, float] = (0.85, 1.15),
+    noise_std: float = 0.05
+) -> torch.Tensor:
+    """
+    Applies synchronized time-shift, random amplitude scaling, and Gaussian noise
+    across EEG & EOG directly on GPU.
+    bx shape: (B, S, C, L)
+    """
+    B, S, C, L = bx.shape
+
+    # 1. Synchronized Time-Shift across EEG & EOG
+    if max_shift > 0:
+        shifts = torch.randint(-max_shift, max_shift + 1, (B,), device=bx.device)
+        out = torch.empty_like(bx)
+        for i in range(B):
+            s = int(shifts[i].item())
+            if s == 0:
+                out[i] = bx[i]
+            elif s > 0:
+                out[i, :, :, s:] = bx[i, :, :, :-s]
+                out[i, :, :, :s] = bx[i, :, :, 0:1]
+            else:
+                out[i, :, :, :s] = bx[i, :, :, -s:]
+                out[i, :, :, s:] = bx[i, :, :, -1:]
+    else:
+        out = bx.clone()
+
+    # 2. Random Amplitude Scaling per sequence & channel
+    if amp_scale_range is not None:
+        lo, hi = amp_scale_range
+        scales = torch.empty((B, 1, C, 1), device=bx.device, dtype=bx.dtype).uniform_(lo, hi)
+        out = out * scales
+
+    # 3. Mild Additive Gaussian Noise
+    if noise_std > 0.0:
+        out = out + torch.randn_like(out) * noise_std
+
+    return out
+
+# Quick Dataset Sanity Verification
+sample_tr_recs, _, _ = cv_folds[0]
+sample_tr_dict = {r: raw_records[r] for r in sample_tr_recs}
+sample_ds = FastPairedSleepSeqDataset(sample_tr_dict, seq_len=cfg.seq_len, augment=True)
+sample_bx, sample_by = sample_ds[0]
+print(f"Sample Sequence Shape: {sample_bx.shape} (Expected: [20, 2, 3000])")
+print(f"Sample Labels Shape:   {sample_by.shape} (Expected: [20])")
+
+=== CELL 7 markdown ===
+## 4. Model Architectures: Stabilized Dual-Stream Time-Frequency Network
+
+- **Standard PyTorch BatchNorm (`momentum=0.1`):** Ensures accurate running mean/variance tracking across epochs for robust generalization to unseen test subjects.
+- **Multimodal Teacher (`MultimodalTFTeacher`):** Parallel EEG + EOG dual-stream encoders + 2-layer Residual BiGRU with inter-layer `dropout=0.3` (~2.55M params).
+- **Single-Channel Student (`TFKDStudentNet`):** Single EEG dual-stream encoder + 1-layer Residual BiGRU (~1.21M params, zero EOG at test time).
+
+=== CELL 8 code ===
+# TF-KDNet v2 Architectural Implementation: Dual-Stream Encoders, Teacher & Student
+class TimeFrequencyDualStreamEncoder(nn.Module):
+    """
+    Dual-stream feature extractor fusing 1D temporal waveform features
+    and 2D STFT spectral features via a learnable gated mechanism.
+    Uses standard PyTorch BatchNorm momentum=0.1 for stable cross-subject generalization.
+    """
+    def __init__(self, sampling_rate: int = 100):
+        super().__init__()
+        fs = sampling_rate
+        k1 = fs // 2  # 50
+        s1 = fs // 4  # 25
+
+        # 1. Temporal Stream (TinySleepNet 1D CNN)
+        self.conv1 = nn.Conv1d(in_channels=1, out_channels=128, kernel_size=k1, stride=s1, bias=False)
+        self.bn1 = nn.BatchNorm1d(128, eps=1e-5, momentum=0.1)
+        self.relu = nn.ReLU()
+        self.pool1 = nn.MaxPool1d(kernel_size=8, stride=8)
+        self.drop1 = nn.Dropout(0.5)
+
+        self.conv_stack = nn.Sequential(
+            nn.Conv1d(128, 128, kernel_size=8, stride=1, padding='same', bias=False),
+            nn.BatchNorm1d(128, eps=1e-5, momentum=0.1),
+            nn.ReLU(),
+            nn.Conv1d(128, 128, kernel_size=8, stride=1, padding='same', bias=False),
+            nn.BatchNorm1d(128, eps=1e-5, momentum=0.1),
+            nn.ReLU(),
+            nn.Conv1d(128, 128, kernel_size=8, stride=1, padding='same', bias=False),
+            nn.BatchNorm1d(128, eps=1e-5, momentum=0.1),
+            nn.ReLU(),
+        )
+        self.pool2 = nn.MaxPool1d(kernel_size=4, stride=4)
+        self.drop2 = nn.Dropout(0.5)
+        self.proj_time = nn.Linear(384, 256)
+
+        # 2. Spectral Stream (STFT + 2D CNN)
+        self.register_buffer('hann_window', torch.hann_window(128))
+        self.cnn_spec = nn.Sequential(
+            nn.Conv2d(in_channels=1, out_channels=32, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(32, eps=1e-5, momentum=0.1),
+            nn.ReLU(),
+            nn.MaxPool2d(kernel_size=2, stride=2),
+            nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(64, eps=1e-5, momentum=0.1),
+            nn.ReLU(),
+            nn.AdaptiveAvgPool2d((4, 4))
+        )
+        self.proj_freq = nn.Linear(64 * 4 * 4, 256)
+
+        # 3. Gated Time-Frequency Fusion
+        self.gate_fc = nn.Linear(512, 256)
+        self.fusion_ln = nn.LayerNorm(256)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # x shape: (N, 3000)
+        # --- Temporal Stream Forward ---
+        x_1d = x.unsqueeze(1)  # (N, 1, 3000)
+        t = self.drop1(self.pool1(self.relu(self.bn1(self.conv1(x_1d)))))
+        t = self.drop2(self.pool2(self.conv_stack(t))).flatten(start_dim=1)  # (N, 384)
+        f_time = self.proj_time(t)  # (N, 256)
+
+        # --- Spectral Stream Forward ---
+        # Compute STFT in float32 for numerical stability under AMP
+        x_fp32 = x.float()
+        stft = torch.stft(
+            x_fp32,
+            n_fft=128,
+            hop_length=32,
+            window=self.hann_window.float(),
+            return_complex=True
+        )
+        # Extract log-magnitude across frequency bins 0..41 (0 to 32 Hz)
+        mag = torch.log1p(torch.abs(stft)[:, :42, :]).unsqueeze(1).to(x.dtype)  # (N, 1, 42, 94)
+        s = self.cnn_spec(mag).flatten(start_dim=1)  # (N, 1024)
+        f_freq = self.proj_freq(s)  # (N, 256)
+
+        # --- Gated Fusion ---
+        gate = torch.sigmoid(self.gate_fc(torch.cat([f_time, f_freq], dim=-1)))  # (N, 256)
+        f_fused = self.fusion_ln(gate * f_time + (1.0 - gate) * f_freq)          # (N, 256)
+        return f_fused
+
+
+class MultimodalTFTeacher(nn.Module):
+    """
+    Multimodal Teacher network operating on paired EEG + EOG signals.
+    Features 2 parallel dual-stream encoders and a 2-layer regularized residual BiGRU.
+    """
+    def __init__(self, sampling_rate: int = 100, num_classes: int = 5):
+        super().__init__()
+        self.encoder_eeg = TimeFrequencyDualStreamEncoder(sampling_rate)
+        self.encoder_eog = TimeFrequencyDualStreamEncoder(sampling_rate)
+
+        self.mm_fusion = nn.Sequential(
+            nn.Linear(512, 256),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.LayerNorm(256)
+        )
+
+        self.gru = nn.GRU(
+            input_size=256,
+            hidden_size=128,
+            num_layers=2,
+            batch_first=True,
+            bidirectional=True,
+            dropout=0.3
+        )
+        self.dropout_seq = nn.Dropout(0.5)
+        self.classifier = nn.Linear(256, num_classes)
+
+    def extract_epoch_features(self, x_paired_flat: torch.Tensor, sub_batch_size: int = 128) -> torch.Tensor:
+        N = x_paired_flat.shape[0]
+        if N <= sub_batch_size:
+            eeg = x_paired_flat[:, 0, :].contiguous()
+            eog = x_paired_flat[:, 1, :].contiguous()
+            f_eeg = self.encoder_eeg(eeg)
+            f_eog = self.encoder_eog(eog)
+            return self.mm_fusion(torch.cat([f_eeg, f_eog], dim=-1))
+
+        feats = []
+        for i in range(0, N, sub_batch_size):
+            chunk = x_paired_flat[i:i + sub_batch_size]
+            eeg_chunk = chunk[:, 0, :].contiguous()
+            eog_chunk = chunk[:, 1, :].contiguous()
+            f_eeg = self.encoder_eeg(eeg_chunk)
+            f_eog = self.encoder_eog(eog_chunk)
+            f_mm = self.mm_fusion(torch.cat([f_eeg, f_eog], dim=-1))
+            feats.append(f_mm)
+        return torch.cat(feats, dim=0)
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        B, S, C, L = x.shape
+        x_flat = x.view(B * S, C, L)
+        f_epoch = self.extract_epoch_features(x_flat)  # (B * S, 256)
+
+        seq_in = f_epoch.view(B, S, 256)
+        gru_out, _ = self.gru(seq_in)                  # (B, S, 256)
+        seq_features = gru_out + seq_in                # Residual Shortcut Connection
+
+        logits = self.classifier(self.dropout_seq(seq_features))  # (B, S, 5)
+        return logits, seq_features
+
+
+class TFKDStudentNet(nn.Module):
+    """
+    Single-Channel Student network operating strictly on raw EEG (Fpz-Cz).
+    Zero EOG required at test time. Features 1-layer residual BiGRU (~1.21M params).
+    """
+    def __init__(self, sampling_rate: int = 100, num_classes: int = 5):
+        super().__init__()
+        self.encoder_eeg = TimeFrequencyDualStreamEncoder(sampling_rate)
+
+        self.gru = nn.GRU(
+            input_size=256,
+            hidden_size=128,
+            num_layers=1,
+            batch_first=True,
+            bidirectional=True
+        )
+        self.dropout_seq = nn.Dropout(0.5)
+        self.classifier = nn.Linear(256, num_classes)
+
+    def extract_epoch_features(self, x_eeg_flat: torch.Tensor, sub_batch_size: int = 128) -> torch.Tensor:
+        N = x_eeg_flat.shape[0]
+        if N <= sub_batch_size:
+            return self.encoder_eeg(x_eeg_flat)
+
+        feats = []
+        for i in range(0, N, sub_batch_size):
+            chunk = x_eeg_flat[i:i + sub_batch_size].contiguous()
+            f_eeg = self.encoder_eeg(chunk)
+            feats.append(f_eeg)
+        return torch.cat(feats, dim=0)
+
+    def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        if x.dim() == 4:
+            x = x.squeeze(2)
+        B, S, L = x.shape
+        x_flat = x.view(B * S, L)
+        f_epoch = self.extract_epoch_features(x_flat)  # (B * S, 256)
+
+        seq_in = f_epoch.view(B, S, 256)
+        gru_out, _ = self.gru(seq_in)                  # (B, S, 256)
+        seq_features = gru_out + seq_in                # Residual Shortcut Connection
+
+        logits = self.classifier(self.dropout_seq(seq_features))  # (B, S, 5)
+        return logits, seq_features
+
+# Sanity Check & Parameter Verification
+teacher_model = MultimodalTFTeacher(cfg.sampling_rate, cfg.num_classes)
+student_model = TFKDStudentNet(cfg.sampling_rate, cfg.num_classes)
+
+sample_teacher_in = torch.randn(2, 20, 2, 3000)
+sample_student_in = torch.randn(2, 20, 1, 3000)
+
+with torch.no_grad():
+    t_logits, t_feats = teacher_model(sample_teacher_in)
+    s_logits, s_feats = student_model(sample_student_in)
+
+t_params = sum(p.numel() for p in teacher_model.parameters())
+s_params = sum(p.numel() for p in student_model.parameters())
+
+print(f"Teacher Logits Shape: {t_logits.shape} | Feats Shape: {t_feats.shape}")
+print(f"Student Logits Shape: {s_logits.shape} | Feats Shape: {s_feats.shape}")
+print(f"Teacher Total Params: {t_params:,} ({t_params / 1e6:.2f}M)")
+print(f"Student Total Params: {s_params:,} ({s_params / 1e6:.2f}M)")
+
+=== CELL 9 markdown ===
+## 5. Fault-Tolerant Google Drive Checkpointing & Knowledge Distillation Loss
+
+- Every epoch's rolling checkpoint (`teacher_last_fold_XX.pt`, `student_last_fold_XX.pt`) is saved atomically to Google Drive (`TF_KDNet_Checkpoints_v2`), preserving model, optimizer, scheduler, best score, and early-stopping counter.
+- If Colab disconnects at any point, re-running the notebook seamlessly resumes from the exact interrupted epoch without losing progress.
+
+=== CELL 10 code ===
+# Knowledge Distillation Loss & Atomic Google Drive Checkpoint Engine
+class CrossModalKDLoss(nn.Module):
+    def __init__(self, temperature: float = 3.0, alpha: float = 1.0, beta: float = 0.5, class_weights: Optional[torch.Tensor] = None):
+        super().__init__()
+        self.temperature = temperature
+        self.alpha = alpha
+        self.beta = beta
+        self.ce_loss = nn.CrossEntropyLoss(weight=class_weights)
+        self.kl_loss = nn.KLDivLoss(reduction='batchmean')
+
+    def forward(
+        self,
+        student_logits: torch.Tensor,
+        teacher_logits: torch.Tensor,
+        student_feats: torch.Tensor,
+        teacher_feats: torch.Tensor,
+        targets: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        s_logits_flat = student_logits.reshape(-1, student_logits.size(-1))
+        t_logits_flat = teacher_logits.reshape(-1, teacher_logits.size(-1))
+        targets_flat = targets.reshape(-1)
+
+        # 1. Ground Truth Weighted Cross-Entropy Loss
+        loss_ce = self.ce_loss(s_logits_flat, targets_flat)
+
+        # 2. Temperature-Softened KL Divergence Loss
+        p_teacher = F.softmax(t_logits_flat / self.temperature, dim=-1)
+        log_p_student = F.log_softmax(s_logits_flat / self.temperature, dim=-1)
+        loss_kd = self.kl_loss(log_p_student, p_teacher) * (self.temperature ** 2)
+
+        # 3. Sequence Feature Cosine Similarity Loss
+        s_feats_flat = student_feats.reshape(-1, student_feats.size(-1))
+        t_feats_flat = teacher_feats.reshape(-1, teacher_feats.size(-1))
+        cos_sim = F.cosine_similarity(t_feats_flat, s_feats_flat, dim=-1)
+        loss_feat = (1.0 - cos_sim).mean()
+
+        total_loss = loss_ce + self.alpha * loss_kd + self.beta * loss_feat
+        return total_loss, loss_ce, loss_kd, loss_feat
+
+def save_checkpoint(state: dict, filepath: str):
+    """Atomic save to prevent corrupted checkpoint files on abrupt disconnects."""
+    tmp_path = filepath + ".tmp"
+    torch.save(state, tmp_path)
+    os.replace(tmp_path, filepath)
+
+def load_checkpoint(
+    filepath: str,
+    model: nn.Module,
+    optimizer: Optional[torch.optim.Optimizer] = None,
+    scheduler: Optional[torch.optim.lr_scheduler._LRScheduler] = None
+) -> Optional[dict]:
+    if not os.path.exists(filepath):
+        return None
+    checkpoint = torch.load(filepath, map_location='cpu', weights_only=False)
+    model.load_state_dict(checkpoint['model_state_dict'])
+    if optimizer is not None and 'optimizer_state_dict' in checkpoint:
+        optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+    if scheduler is not None and 'scheduler_state_dict' in checkpoint:
+        scheduler.load_state_dict(checkpoint['scheduler_state_dict'])
+    return checkpoint
+
+def load_cv_results(json_path: str) -> dict:
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, 'r') as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+def save_cv_results(results: dict, json_path: str):
+    tmp_path = json_path + ".tmp"
+    with open(tmp_path, 'w') as f:
+        json.dump(results, f, indent=2)
+    os.replace(tmp_path, json_path)
+
+=== CELL 11 markdown ===
+## 6. Full-Night Continuous Evaluation & Latency Profiling
+
+Evaluates whole nights continuously (`1 x N_epochs x C x 3000`) without chunking. Used both inside every training epoch (for exact early stopping & checkpointing) and for final fold evaluation.
+
+=== CELL 12 code ===
+# Full-Night Continuous Inference Pipeline with Loss, N1-F1 & Latency Profiling
+def evaluate_continuous_full_night(
+    model: nn.Module,
+    records_dict: Dict[str, Dict],
+    config: Config,
+    is_student: bool = False,
+    criterion: Optional[nn.Module] = None
+) -> Tuple[np.ndarray, np.ndarray, float, float, float, float, float, float]:
+    model.eval()
+    all_preds = []
+    all_targets = []
+    night_latencies = []
+    total_loss = 0.0
+    total_epochs = 0
+
+    with torch.no_grad():
+        for rec_id, info in records_dict.items():
+            paired_sig = info['paired_signal']  # (2, N_samples)
+            labels = info['labels']
+            n_epochs = info['n_epochs']
+            total_samples = n_epochs * config.epoch_samples
+
+            epochs = paired_sig[:, :total_samples].reshape(2, n_epochs, config.epoch_samples).transpose(1, 0, 2)
+
+            if is_student:
+                x_tensor = torch.from_numpy(epochs[:, 0:1, :]).unsqueeze(0).to(config.device)
+            else:
+                x_tensor = torch.from_numpy(epochs).unsqueeze(0).to(config.device)
+
+            t0 = time.time()
+            with torch.amp.autocast('cuda', enabled=torch.cuda.is_available()):
+                logits, _ = model(x_tensor)
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+            t1 = time.time()
+            night_latencies.append((t1 - t0) * 1000.0)
+
+            logits_fp32 = logits.squeeze(0).float()
+            if criterion is not None:
+                y_tensor = torch.from_numpy(labels).to(config.device)
+                loss = criterion(logits_fp32, y_tensor)
+                total_loss += loss.item() * n_epochs
+                total_epochs += n_epochs
+
+            preds = torch.argmax(logits_fp32, dim=-1).cpu().numpy()
+            all_preds.extend(preds)
+            all_targets.extend(labels)
+
+    all_preds = np.array(all_preds)
+    all_targets = np.array(all_targets)
+
+    acc = accuracy_score(all_targets, all_preds) * 100.0
+    mf1 = f1_score(all_targets, all_preds, average='macro') * 100.0
+    per_class_f1 = f1_score(all_targets, all_preds, labels=[0, 1, 2, 3, 4], average=None, zero_division=0)
+    n1_f1 = float(per_class_f1[1]) * 100.0
+    kappa = cohen_kappa_score(all_targets, all_preds)
+    avg_latency = float(np.mean(night_latencies)) if night_latencies else 0.0
+    avg_loss = total_loss / max(1, total_epochs) if criterion is not None else 0.0
+
+    return all_preds, all_targets, acc, mf1, n1_f1, kappa, avg_latency, avg_loss
+
+=== CELL 13 markdown ===
+## 7. Two-Stage Cross-Modal Knowledge Distillation Workflows
+
+- **Stage 1 (Teacher):** Trained on paired `EEG + EOG` with `AdamW`, `CosineAnnealingLR`, synchronized GPU augmentations, and full-night continuous validation.
+- **Stage 2 (Student):** Distilled to single-channel `EEG only` from the frozen Teacher, with full-night continuous validation and Drive-backed rolling checkpoints.
+
+=== CELL 14 code ===
+# Two-Stage Training Loops with Continuous Full-Night Validation & Drive-Backed Auto-Resume
+def train_teacher_fold(
+    teacher: MultimodalTFTeacher,
+    train_records: Dict[str, Dict],
+    val_records: Dict[str, Dict],
+    config: Config,
+    fold_num: int
+) -> MultimodalTFTeacher:
+    teacher = teacher.to(config.device)
+    weights = torch.tensor([1.0, config.n1_class_weight, 1.0, 1.0, 1.0], dtype=torch.float32).to(config.device)
+    criterion = nn.CrossEntropyLoss(weight=weights)
+    optimizer = torch.optim.AdamW(
+        teacher.parameters(),
+        lr=config.lr,
+        betas=config.betas,
+        weight_decay=config.weight_decay
+    )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=config.max_epochs,
+        eta_min=config.min_lr
+    )
+    scaler = torch.amp.GradScaler('cuda', enabled=torch.cuda.is_available())
+
+    # Both last and best checkpoints are saved directly in Google Drive (v2 folder)
+    last_ckpt_path = os.path.join(config.checkpoint_dir, f"teacher_last_fold_{fold_num:02d}.pt")
+    best_ckpt_path = os.path.join(config.checkpoint_dir, f"teacher_best_fold_{fold_num:02d}.pt")
+
+    start_epoch = 1
+    best_val_mf1 = -1.0
+    counter = 0
+
+    ckpt = load_checkpoint(last_ckpt_path, teacher, optimizer, scheduler)
+    if ckpt is not None:
+        start_epoch = ckpt['epoch'] + 1
+        best_val_mf1 = ckpt['best_val_mf1']
+        counter = ckpt['counter']
+        print(f"[Teacher Fold {fold_num:02d}] Resumed from Drive Epoch {ckpt['epoch']} (Best Full-Night MF1: {best_val_mf1:.2f}%)")
+
+    train_ds = FastPairedSleepSeqDataset(train_records, seq_len=config.seq_len, augment=True)
+    train_loader = DataLoader(train_ds, batch_size=config.batch_size, shuffle=True, pin_memory=True)
+    max_shift = int(config.b_sig_ratio * config.epoch_samples)
+
+    print(f"--- [Stage 1] Training Stabilized Multimodal Teacher (Fold {fold_num:02d}) ---")
+    for epoch in range(start_epoch, config.max_epochs + 1):
+        teacher.train()
+        running_loss, total_pts = 0.0, 0
+
+        for bx, by in train_loader:
+            bx = bx.to(config.device, non_blocking=True)
+            by = by.to(config.device, non_blocking=True)
+            bx = apply_gpu_augmentations(
+                bx,
+                max_shift=max_shift,
+                amp_scale_range=config.amp_scale_range,
+                noise_std=config.gaussian_noise_std
+            )
+
+            optimizer.zero_grad(set_to_none=True)
+            with torch.amp.autocast('cuda', enabled=torch.cuda.is_available()):
+                logits, _ = teacher(bx)
+                loss = criterion(logits.reshape(-1, config.num_classes), by.reshape(-1))
+
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(teacher.parameters(), max_norm=config.grad_clip_norm)
+            scaler.step(optimizer)
+            scaler.update()
+
+            n_pts = bx.size(0) * bx.size(1)
+            running_loss += loss.item() * n_pts
+            total_pts += n_pts
+
+        scheduler.step()
+        tr_loss = running_loss / max(1, total_pts)
+
+        # True Continuous Full-Night Validation inside the training loop
+        _, _, va_acc, va_mf1, va_n1_f1, _, _, va_loss = evaluate_continuous_full_night(
+            teacher, val_records, config, is_student=False, criterion=criterion
+        )
+
+        is_best = va_mf1 > best_val_mf1
+        if is_best:
+            best_val_mf1 = va_mf1
+            counter = 0
+            save_checkpoint({
+                'epoch': epoch,
+                'model_state_dict': teacher.state_dict(),
+                'best_val_mf1': best_val_mf1
+            }, best_ckpt_path)
+        else:
+            counter += 1
+
+        save_checkpoint({
+            'epoch': epoch,
+            'model_state_dict': teacher.state_dict(),
+            'optimizer_state_dict': optimizer.state_dict(),
+            'scheduler_state_dict': scheduler.state_dict(),
+            'best_val_mf1': best_val_mf1,
+            'counter': counter
+        }, last_ckpt_path)
+
+        curr_lr = optimizer.param_groups[0]['lr']
+        marker = " [*Best Teacher MF1*]" if is_best else ""
+        if epoch % 5 == 0 or is_best or epoch == 1:
+            print(
+                f"[Teacher Fold {fold_num:02d}] Ep {epoch:03d}/{config.max_epochs:03d} | LR: {curr_lr:.2e} | "
+                f"Tr: {tr_loss:.4f} | Va: {va_loss:.4f} | Acc: {va_acc:.2f}% | MF1: {va_mf1:.2f}% | N1-F1: {va_n1_f1:.2f}%{marker}"
+            )
+
+        if counter >= config.patience:
+            print(f"[Teacher Fold {fold_num:02d}] Early stopping at epoch {epoch}! Restoring best checkpoint.")
+            break
+
+    load_checkpoint(best_ckpt_path, teacher)
+    return teacher
+
+
+def train_student_fold(
+    student: TFKDStudentNet,
+    teacher: MultimodalTFTeacher,
+    train_records: Dict[str, Dict],
+    val_records: Dict[str, Dict],
+    config: Config,
+    fold_num: int
+) -> TFKDStudentNet:
+    student = student.to(config.device)
+    teacher = teacher.to(config.device)
+    teacher.eval()
+    for param in teacher.parameters():
+        param.requires_grad = False
+
+    weights = torch.tensor([1.0, config.n1_class_weight, 1.0, 1.0, 1.0], dtype=torch.float32).to(config.device)
+    ce_val_criterion = nn.CrossEntropyLoss(weight=weights)
+    kd_criterion = CrossModalKDLoss(
+        temperature=config.kd_temperature,
+        alpha=config.kd_alpha,
+        beta=config.kd_beta,
+        class_weights=weights
+    )
+    optimizer = torch.optim.AdamW(
+        student.parameters(),
+        lr=config.lr,
+        betas=config.betas,
+        weight_decay=config.weight_decay
+    )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=config.max_epochs,
+        eta_min=config.min_lr
+    )
+    scaler = torch.amp.GradScaler('cuda', enabled=torch.cuda.is_available())
+
+    # Both last and best checkpoints are saved directly in Google Drive (v2 folder)
+    last_ckpt_path = os.path.join(config.checkpoint_dir, f"student_last_fold_{fold_num:02d}.pt")
+    best_ckpt_path = os.path.join(config.checkpoint_dir, f"student_best_fold_{fold_num:02d}.pt")
+
+    start_epoch = 1
+    best_val_mf1 = -1.0
+    counter = 0
+
+    ckpt = load_checkpoint(last_ckpt_path, student, optimizer, scheduler)
+    if ckpt is not None:
+        start_epoch = ckpt['epoch'] + 1
+        best_val_mf1 = ckpt['best_val_mf1']
+        counter = ckpt['counter']
+        print(f"[Student Fold {fold_num:02d}] Resumed from Drive Epoch {ckpt['epoch']} (Best Full-Night MF1: {best_val_mf1:.2f}%)")
+
+    train_ds = FastPairedSleepSeqDataset(train_records, seq_len=config.seq_len, augment=True)
+    train_loader = DataLoader(train_ds, batch_size=config.batch_size, shuffle=True, pin_memory=True)
+    max_shift = int(config.b_sig_ratio * config.epoch_samples)
+
+    print(f"--- [Stage 2] Distilling to Single-Channel Student (Fold {fold_num:02d}) ---")
+    for epoch in range(start_epoch, config.max_epochs + 1):
+        student.train()
+        sum_total, sum_ce, sum_kd, sum_feat, total_pts = 0.0, 0.0, 0.0, 0.0, 0
+
+        for bx, by in train_loader:
+            bx = bx.to(config.device, non_blocking=True)
+            by = by.to(config.device, non_blocking=True)
+            bx = apply_gpu_augmentations(
+                bx,
+                max_shift=max_shift,
+                amp_scale_range=config.amp_scale_range,
+                noise_std=config.gaussian_noise_std
+            )
+            bx_eeg = bx[:, :, 0:1, :]
+
+            with torch.no_grad(), torch.amp.autocast('cuda', enabled=torch.cuda.is_available()):
+                t_logits, t_feats = teacher(bx)
+
+            optimizer.zero_grad(set_to_none=True)
+            with torch.amp.autocast('cuda', enabled=torch.cuda.is_available()):
+                s_logits, s_feats = student(bx_eeg)
+                loss, l_ce, l_kd, l_ft = kd_criterion(s_logits, t_logits, s_feats, t_feats, by)
+
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(student.parameters(), max_norm=config.grad_clip_norm)
+            scaler.step(optimizer)
+            scaler.update()
+
+            n_pts = bx.size(0) * bx.size(1)
+            sum_total += loss.item() * n_pts
+            sum_ce += l_ce.item() * n_pts
+            sum_kd += l_kd.item() * n_pts
+            sum_feat += l_ft.item() * n_pts
+            total_pts += n_pts
+
+        scheduler.step()
+        epoch_tot = sum_total / max(1, total_pts)
+        epoch_ce = sum_ce / max(1, total_pts)
+        epoch_kd = sum_kd / max(1, total_pts)
+        epoch_ft = sum_feat / max(1, total_pts)
+
+        # True Continuous Full-Night Validation inside the training loop
+        _, _, va_acc, va_mf1, va_n1_f1, _, _, va_loss = evaluate_continuous_full_night(
+            student, val_records, config, is_student=True, criterion=ce_val_criterion
+        )
+
+        is_best = va_mf1 > best_val_mf1
+        if is_best:
+            best_val_mf1 = va_mf1
+            counter = 0
+            save_checkpoint({
+                'epoch': epoch,
+                'model_state_dict': student.state_dict(),
+                'best_val_mf1': best_val_mf1
+            }, best_ckpt_path)
+        else:
+            counter += 1
+
+        save_checkpoint({
+            'epoch': epoch,
+            'model_state_dict': student.state_dict(),
+            'optimizer_state_dict': optimizer.state_dict(),
+            'scheduler_state_dict': scheduler.state_dict(),
+            'best_val_mf1': best_val_mf1,
+            'counter': counter
+        }, last_ckpt_path)
+
+        marker = " [*Best Student MF1*]" if is_best else ""
+        if epoch % 5 == 0 or is_best or epoch == 1:
+            print(
+                f"[Student Fold {fold_num:02d}] Ep {epoch:03d}/{config.max_epochs:03d} | "
+                f"Loss: {epoch_tot:.4f} (CE: {epoch_ce:.3f}, KD: {epoch_kd:.3f}, Ft: {epoch_ft:.3f}) | "
+                f"Acc: {va_acc:.2f}% | MF1: {va_mf1:.2f}% | N1-F1: {va_n1_f1:.2f}%{marker}"
+            )
+
+        if counter >= config.patience:
+            print(f"[Student Fold {fold_num:02d}] Early stopping at epoch {epoch}! Restoring best checkpoint.")
+            break
+
+    load_checkpoint(best_ckpt_path, student)
+    return student
+
+=== CELL 15 markdown ===
+## 8. Cross-Validation Execution & Automatic Session Resumption
+
+- Tracks both `teacher_completed` and overall fold `status == 'completed'` in `cv_results.json` on Google Drive.
+- If Colab disconnects mid-Teacher or mid-Student training, re-running this cell resumes from the exact next epoch saved on Drive.
+
+=== CELL 16 code ===
+# Orchestrate Cross-Validation with Full-Night Continuous Validation & Safe Auto-Resume
+results_json_path = os.path.join(cfg.checkpoint_dir, "cv_results.json")
+cv_ledger = load_cv_results(results_json_path)
+
+pooled_teacher_preds = []
+pooled_teacher_targets = []
+pooled_student_preds = []
+pooled_student_targets = []
+student_latencies = []
+teacher_latencies = []
+
+sample_hypnogram_data = cv_ledger.get('sample_hypnogram', None)
+
+print("==========================================================================")
+print(f"      STARTING TF-KDNet v2 CROSS-VALIDATION ON FOLDS: {RUN_FOLDS}")
+print("==========================================================================")
+
+for fold_num in RUN_FOLDS:
+    fold_idx = fold_num - 1
+    fold_key = f"fold_{fold_num:02d}"
+    tr_recs, va_recs, va_subs = cv_folds[fold_idx]
+    tr_dict = {r: raw_records[r] for r in tr_recs}
+    va_dict = {r: raw_records[r] for r in va_recs}
+
+    print(f"\n====================== FOLD {fold_num:02d}/20 | Val Subject: {va_subs} ======================")
+
+    # Check if fold is already completely evaluated in ledger
+    if fold_key in cv_ledger and cv_ledger[fold_key].get('status') == 'completed':
+        print(f"[Fold {fold_num:02d}] Already completed in cv_results.json. Loading stored results...")
+        saved_fold = cv_ledger[fold_key]
+        pooled_teacher_preds.extend(saved_fold['teacher']['preds'])
+        pooled_teacher_targets.extend(saved_fold['teacher']['targets'])
+        pooled_student_preds.extend(saved_fold['student']['preds'])
+        pooled_student_targets.extend(saved_fold['student']['targets'])
+        teacher_latencies.append(saved_fold['teacher']['latency_ms'])
+        student_latencies.append(saved_fold['student']['latency_ms'])
+        continue
+
+    if fold_key not in cv_ledger:
+        cv_ledger[fold_key] = {'status': 'in_progress', 'teacher_completed': False, 'val_subjects': va_subs}
+
+    # --- Stage 1: Multimodal Teacher ---
+    teacher = MultimodalTFTeacher(cfg.sampling_rate, cfg.num_classes).to(cfg.device)
+    best_teacher_path = os.path.join(cfg.checkpoint_dir, f"teacher_best_fold_{fold_num:02d}.pt")
+
+    if cv_ledger[fold_key].get('teacher_completed', False) and os.path.exists(best_teacher_path):
+        load_checkpoint(best_teacher_path, teacher)
+        print(f"[Teacher Fold {fold_num:02d}] Stage 1 already completed. Loaded best checkpoint from Drive.")
+    else:
+        teacher = train_teacher_fold(teacher, tr_dict, va_dict, cfg, fold_num)
+        cv_ledger[fold_key]['teacher_completed'] = True
+        save_cv_results(cv_ledger, results_json_path)
+
+    # --- Stage 2: Distill to Single-Channel Student ---
+    student = TFKDStudentNet(cfg.sampling_rate, cfg.num_classes)
+    student = train_student_fold(student, teacher, tr_dict, va_dict, cfg, fold_num)
+
+    # --- Full-Night Continuous Validation Evaluation ---
+    print(f"--- Running Final Full-Night Continuous Evaluation for Fold {fold_num:02d} ({va_subs}) ---")
+    t_preds, t_targets, t_acc, t_mf1, t_n1, t_kap, t_lat, _ = evaluate_continuous_full_night(
+        teacher, va_dict, cfg, is_student=False
+    )
+    s_preds, s_targets, s_acc, s_mf1, s_n1, s_kap, s_lat, _ = evaluate_continuous_full_night(
+        student, va_dict, cfg, is_student=True
+    )
+
+    print(f"[Fold {fold_num:02d} Summary | Subject {va_subs}]")
+    print(f"  Teacher (EEG+EOG) -> ACC: {t_acc:.2f}% | MF1: {t_mf1:.2f}% | N1-F1: {t_n1:.2f}% | Kappa: {t_kap:.4f} | Latency: {t_lat:.1f}ms/night")
+    print(f"  Student (EEG Only)-> ACC: {s_acc:.2f}% | MF1: {s_mf1:.2f}% | N1-F1: {s_n1:.2f}% | Kappa: {s_kap:.4f} | Latency: {s_lat:.1f}ms/night")
+
+    pooled_teacher_preds.extend(t_preds.tolist())
+    pooled_teacher_targets.extend(t_targets.tolist())
+    pooled_student_preds.extend(s_preds.tolist())
+    pooled_student_targets.extend(s_targets.tolist())
+    teacher_latencies.append(t_lat)
+    student_latencies.append(s_lat)
+
+    # Cache first available validation night for sample hypnogram plot
+    if sample_hypnogram_data is None:
+        first_va_rec = va_recs[0]
+        first_rec_dict = {first_va_rec: raw_records[first_va_rec]}
+        sn_preds, sn_targets, _, _, _, _, _, _ = evaluate_continuous_full_night(student, first_rec_dict, cfg, is_student=True)
+        sample_hypnogram_data = {
+            'rec_id': first_va_rec,
+            'ground_truth': sn_targets.tolist(),
+            'student_preds': sn_preds.tolist()
+        }
+        cv_ledger['sample_hypnogram'] = sample_hypnogram_data
+
+    # Update persistent cross-validation ledger on Drive
+    cv_ledger[fold_key] = {
+        'status': 'completed',
+        'teacher_completed': True,
+        'val_subjects': va_subs,
+        'teacher': {
+            'acc': t_acc,
+            'mf1': t_mf1,
+            'n1_f1': t_n1,
+            'kappa': t_kap,
+            'latency_ms': t_lat,
+            'preds': t_preds.tolist(),
+            'targets': t_targets.tolist()
+        },
+        'student': {
+            'acc': s_acc,
+            'mf1': s_mf1,
+            'n1_f1': s_n1,
+            'kappa': s_kap,
+            'latency_ms': s_lat,
+            'preds': s_preds.tolist(),
+            'targets': s_targets.tolist()
+        }
+    }
+    save_cv_results(cv_ledger, results_json_path)
+
+print("\nCross-Validation loop complete. All results synchronized with Google Drive (TF_KDNet_Checkpoints_v2).")
+
+=== CELL 17 markdown ===
+## 9. Global Pooled Metrics & Publication-Quality Visualizations
+
+- Global benchmark summary comparing Multimodal Teacher vs. Single-Channel Student.
+- Detailed 5-class AASM classification reports (Precision, Recall, F1-Score).
+- Side-by-side normalized confusion matrices and continuous full-night hypnogram saved to Google Drive.
+
+=== CELL 18 code ===
+# Global Pooled Evaluation, Confusion Matrices & Full-Night Hypnogram
+t_preds_np = np.array(pooled_teacher_preds)
+t_targets_np = np.array(pooled_teacher_targets)
+s_preds_np = np.array(pooled_student_preds)
+s_targets_np = np.array(pooled_student_targets)
+
+t_acc_g = accuracy_score(t_targets_np, t_preds_np) * 100.0
+t_mf1_g = f1_score(t_targets_np, t_preds_np, average='macro') * 100.0
+t_kap_g = cohen_kappa_score(t_targets_np, t_preds_np)
+t_lat_g = float(np.mean(teacher_latencies))
+
+s_acc_g = accuracy_score(s_targets_np, s_preds_np) * 100.0
+s_mf1_g = f1_score(s_targets_np, s_preds_np, average='macro') * 100.0
+s_kap_g = cohen_kappa_score(s_targets_np, s_preds_np)
+s_lat_g = float(np.mean(student_latencies))
+
+print("=" * 82)
+print(f"          TF-KDNet v2 CROSS-MODAL DISTILLATION BENCHMARK (FOLDS: {RUN_FOLDS})")
+print("=" * 82)
+print(f"{'Metric':<25} | {'Multimodal Teacher (EEG+EOG)':<28} | {'TF-KDNet Student (EEG Only)'}")
+print("-" * 82)
+print(f"{'Input Channels':<25} | {'2 (EEG Fpz-Cz + EOG horiz)':<28} | {'1 (EEG Fpz-Cz ONLY)'}")
+print(f"{'Parameter Count':<25} | {f'{t_params:,} ({t_params/1e6:.2f}M)':<28} | {f'{s_params:,} ({s_params/1e6:.2f}M)'}")
+print(f"{'Overall Accuracy (ACC)':<25} | {f'{t_acc_g:.2f}%':<28} | {f'{s_acc_g:.2f}%'}")
+print(f"{'Macro F1-Score (MF1)':<25} | {f'{t_mf1_g:.2f}%':<28} | {f'{s_mf1_g:.2f}%'}")
+print(f"{'Cohen Kappa (Kappa)':<25} | {f'{t_kap_g:.4f}':<28} | {f'{s_kap_g:.4f}'}")
+print(f"{'Inference Latency':<25} | {f'{t_lat_g:.1f} ms / night':<28} | {f'{s_lat_g:.1f} ms / night'}")
+print("=" * 82)
+
+print("\nTeacher Classification Report (Multimodal):")
+print(classification_report(t_targets_np, t_preds_np, target_names=STAGE_NAMES, digits=4))
+
+print("\nStudent Classification Report (Single-Channel Distilled):")
+print(classification_report(s_targets_np, s_preds_np, target_names=STAGE_NAMES, digits=4))
+
+# Side-by-Side Normalized Confusion Matrices
+cm_teacher = confusion_matrix(t_targets_np, t_preds_np, normalize='true') * 100.0
+cm_student = confusion_matrix(s_targets_np, s_preds_np, normalize='true') * 100.0
+
+fig, axes = plt.subplots(1, 2, figsize=(14, 5.5), dpi=150)
+sns.heatmap(cm_teacher, annot=True, fmt='.1f', cmap='Blues', xticklabels=STAGE_NAMES, yticklabels=STAGE_NAMES, ax=axes[0])
+axes[0].set_title(f'Multimodal Teacher (EEG+EOG)\nACC: {t_acc_g:.2f}% | MF1: {t_mf1_g:.2f}%')
+axes[0].set_xlabel('Predicted Stage')
+axes[0].set_ylabel('True Stage')
+
+sns.heatmap(cm_student, annot=True, fmt='.1f', cmap='Greens', xticklabels=STAGE_NAMES, yticklabels=STAGE_NAMES, ax=axes[1])
+axes[1].set_title(f'TF-KDNet v2 Student (EEG Only)\nACC: {s_acc_g:.2f}% | MF1: {s_mf1_g:.2f}%')
+axes[1].set_xlabel('Predicted Stage')
+axes[1].set_ylabel('True Stage')
+
+plt.tight_layout()
+cm_path = os.path.join(cfg.checkpoint_dir, 'confusion_matrices_v2.png')
+plt.savefig(cm_path, bbox_inches='tight')
+plt.show()
+print(f"Saved confusion matrices to: {cm_path}")
+
+# Sample Full-Night Continuous Hypnogram
+if sample_hypnogram_data is not None:
+    rec_id = sample_hypnogram_data['rec_id']
+    gt = np.array(sample_hypnogram_data['ground_truth'])
+    pr = np.array(sample_hypnogram_data['student_preds'])
+    time_hrs = np.arange(len(gt)) * 30.0 / 3600.0
+
+    # Map stages for clinical hypnogram order (W at top, N3 at bottom): W=4, REM=3, N1=2, N2=1, N3=0
+    clinical_map = {0: 4, 4: 3, 1: 2, 2: 1, 3: 0}
+    gt_clin = np.vectorize(clinical_map.get)(gt)
+    pr_clin = np.vectorize(clinical_map.get)(pr)
+
+    fig, axes = plt.subplots(2, 1, figsize=(15, 5), sharex=True, dpi=150)
+    axes[0].step(time_hrs, gt_clin, where='post', color='#1f77b4', linewidth=1.2)
+    axes[0].set_yticks([0, 1, 2, 3, 4])
+    axes[0].set_yticklabels(['N3', 'N2', 'N1', 'REM', 'W'])
+    axes[0].set_title(f'Ground Truth Clinical Hypnogram ({rec_id})')
+    axes[0].grid(alpha=0.3)
+
+    axes[1].step(time_hrs, pr_clin, where='post', color='#2ca02c', linewidth=1.2)
+    axes[1].set_yticks([0, 1, 2, 3, 4])
+    axes[1].set_yticklabels(['N3', 'N2', 'N1', 'REM', 'W'])
+    axes[1].set_title(f'TF-KDNet v2 Student Predicted Hypnogram (EEG Only | {rec_id})')
+    axes[1].set_xlabel('Time (Hours)')
+    axes[1].grid(alpha=0.3)
+
+    plt.tight_layout()
+    hypno_path = os.path.join(cfg.checkpoint_dir, f'hypnogram_{rec_id}_v2.png')
+    plt.savefig(hypno_path, bbox_inches='tight')
+    plt.show()
+    print(f"Saved hypnogram to: {hypno_path}")

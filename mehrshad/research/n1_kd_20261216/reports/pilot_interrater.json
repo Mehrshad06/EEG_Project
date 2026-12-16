@@ -1,0 +1,23 @@
+{
+  "dataset": "EESM19",
+  "subject": "sub-001",
+  "session": "ses-001",
+  "valid_epochs": 942,
+  "agreement": 0.8747346072186837,
+  "kappa": 0.8194669568465673,
+  "per_stage_f1": [
+    0.9441624365482234,
+    0.5641025641025641,
+    0.8955555555555555,
+    0.8517350157728707,
+    0.9065155807365439
+  ],
+  "code_map": {
+    "1": "W",
+    "2": "REM",
+    "3": "N1",
+    "4": "N2",
+    "5": "N3"
+  },
+  "scope": "one prespecified night; not cohort agreement; Scoring1 vs Scoring2 is symmetric for F1"
+}

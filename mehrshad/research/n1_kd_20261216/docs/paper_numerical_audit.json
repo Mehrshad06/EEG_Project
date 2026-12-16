@@ -1,0 +1,231 @@
+{
+  "Sleep-EDF-SC": {
+    "confusion": [
+      [
+        7515,
+        313,
+        158,
+        15,
+        184
+      ],
+      [
+        222,
+        1674,
+        328,
+        4,
+        576
+      ],
+      [
+        46,
+        249,
+        16594,
+        382,
+        528
+      ],
+      [
+        19,
+        2,
+        510,
+        5165,
+        7
+      ],
+      [
+        68,
+        517,
+        532,
+        3,
+        6597
+      ]
+    ],
+    "epochs": 42208,
+    "accuracy": 0.889523313115997,
+    "macro_f1": 0.8448103175576721,
+    "per_stage_f1": [
+      0.9361569604484584,
+      0.602266594711279,
+      0.9239163720386403,
+      0.9164300922640171,
+      0.8452815683259658
+    ]
+  },
+  "Sleep-EDF-X": {
+    "confusion": [
+      [
+        62911,
+        1280,
+        722,
+        54,
+        984
+      ],
+      [
+        2118,
+        11690,
+        4308,
+        525,
+        2881
+      ],
+      [
+        3686,
+        2515,
+        58201,
+        1634,
+        3096
+      ],
+      [
+        17,
+        65,
+        948,
+        11968,
+        41
+      ],
+      [
+        668,
+        3004,
+        1484,
+        197,
+        20482
+      ]
+    ],
+    "epochs": 195479,
+    "accuracy": 0.8453695793410034,
+    "macro_f1": 0.8035708443132072,
+    "per_stage_f1": [
+      0.9295978603778324,
+      0.5833915560435173,
+      0.8635483511999703,
+      0.8730349782981361,
+      0.76828147564658
+    ]
+  },
+  "SHHS5463": {
+    "confusion": [
+      [
+        413306,
+        7325,
+        18406,
+        1688,
+        4902
+      ],
+      [
+        9762,
+        32939,
+        9665,
+        1261,
+        8271
+      ],
+      [
+        9102,
+        9043,
+        611504,
+        18931,
+        16928
+      ],
+      [
+        1406,
+        17,
+        19002,
+        201365,
+        780
+      ],
+      [
+        4996,
+        2857,
+        19579,
+        1143,
+        213347
+      ]
+    ],
+    "epochs": 1637525,
+    "accuracy": 0.8991990961970047,
+    "macro_f1": 0.8402597356465329,
+    "per_stage_f1": [
+      0.9348709962350105,
+      0.5774770115446314,
+      0.9102037414115434,
+      0.9010466307796259,
+      0.8777002982618534
+    ]
+  },
+  "SC_N1_optimized": {
+    "confusion": [
+      [
+        7443,
+        455,
+        109,
+        68,
+        210
+      ],
+      [
+        193,
+        2179,
+        173,
+        7,
+        252
+      ],
+      [
+        337,
+        483,
+        15308,
+        642,
+        1029
+      ],
+      [
+        68,
+        10,
+        671,
+        4945,
+        9
+      ],
+      [
+        404,
+        541,
+        610,
+        109,
+        6053
+      ]
+    ],
+    "epochs": 42308,
+    "accuracy": 0.8492010967192966,
+    "macro_f1": 0.8201910075987076,
+    "per_stage_f1": [
+      0.8897788404064555,
+      0.67336217552534,
+      0.8830689356792616,
+      0.8619487537040265,
+      0.7927963326784545
+    ]
+  },
+  "HMC": {
+    "macro_f1_from_rounded_table_f1": 0.7674000000000001,
+    "tableIX_macro_f1": 0.767
+  },
+  "abstract_vs_tableIX": {
+    "Sleep-EDF-SC": {
+      "abstract_macro_f1": 0.845,
+      "table_macro_f1": 0.845,
+      "table_MGm": 0.901
+    },
+    "Sleep-EDF-X": {
+      "abstract_macro_f1": 0.896,
+      "table_macro_f1": 0.804,
+      "table_MGm": 0.896
+    },
+    "SHHS5463": {
+      "abstract_macro_f1": 0.895,
+      "table_macro_f1": 0.84,
+      "table_MGm": 0.895
+    },
+    "HMC": {
+      "abstract_macro_f1": 0.854,
+      "table_macro_f1": 0.767,
+      "table_MGm": 0.854
+    }
+  },
+  "notes": [
+    "Values manually transcribed and visually checked from provided author-accepted PDF,pp7\u20138 and10; they may differ from a corrected final version.",
+    "Abstract labels three MGm values as macroF1; do not use abstract as a validated benchmark.",
+    "SC TableII confusion totals42208 vs42308 in TablesI/IX;100 Wake epochs differ.",
+    "N1-focused TableVII improves N1 but reduces macroF1; text mentions61.0 baseline whereas TableII gives60.2.",
+    "These are source consistency checks,not replication or a claim of misconduct."
+  ]
+}

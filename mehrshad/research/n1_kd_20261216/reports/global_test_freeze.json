@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": {
+    "edf20_corrected_pilot/teacher": "2ae5604e6efde75509f9d73eb773616e3d853340ead49780c5eb40291d320701",
+    "edf20_corrected_pilot/student_ce": "0a99ed2927f856308587a9529f145b9e7aeb19617a7c834f61282c5d413a16ad",
+    "edf20_corrected_pilot/student_kd": "543dd7baeca44e2097b189bb8715d067d679ec526e30f1adaff2e4adca47635d",
+    "edf20_corrected_pilot/student_focal_cl": "34fd4c05933bbbaf580d71bef1aebcd4183107de834e067242f6f84d8b5642eb",
+    "edf20_corrected_pilot/student_kd_focal_cl": "8981bfaa185c96265bf5b4986ddf9203c65722364408446ff47c1e68b8415eed",
+    "edf20_gn_pilot/teacher": "db0b42319113547897bd0f6e4758ac762148ada3ec2ce3fef8923663792ba5da",
+    "edf20_gn_pilot/student_ce": "5d3b71d99119b5f6b27b5a4ace0bedbafd861935cdb3651c182b641b82195426",
+    "edf20_gn_pilot/student_kd": "5096dc55844007ad186ff69bd8457219a73ee69fa40759b3d634e86d479369c8",
+    "edf20_gn_pilot/student_focal_cl": "99bb42c8492b6d8214e86e28a3ed83cf63049c5ee5238e36466502b563d6f718",
+    "edf20_gn_pilot/student_kd_focal_cl": "8b30987678b5314bbdbdda43e47e8bfe19a2aa4059e79dcded89d690e0148551"
+  },
+  "selected_student_by_validation_macro_f1": "edf20_gn_pilot/student_kd",
+  "selection": "All10 tested arms frozen before first corrected-pilot test access; no tuning from test results",
+  "data_scope": "SleepEDF20 historically exposed cohort; not independent external validation"
+}
