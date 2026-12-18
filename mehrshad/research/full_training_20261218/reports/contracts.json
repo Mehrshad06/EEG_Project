@@ -1,0 +1,12 @@
+{
+  "ear_student_independent_of_psg_eog": true,
+  "psg_teacher_independent_of_ear": true,
+  "padded_nan_ignored": true,
+  "eesm_subjects_disjoint_6_2_2": true,
+  "nested20_subjects_disjoint_16_3_1": true,
+  "each_outer_subject_exactly_once": true,
+  "ostad_unchanged": true,
+  "real_train_ear_PSG_KD_loss_backward_finite": true,
+  "teacher_no_grad_during_real_KD_step": true,
+  "atomic_resume_checkpoint_required_fields_present": true
+}

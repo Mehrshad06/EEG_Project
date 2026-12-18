@@ -1,0 +1,33 @@
+{
+  "sessions": [
+    "sub-001/ses-001",
+    "sub-001/ses-002",
+    "sub-002/ses-001",
+    "sub-002/ses-002",
+    "sub-003/ses-001",
+    "sub-003/ses-002",
+    "sub-004/ses-001",
+    "sub-004/ses-002",
+    "sub-005/ses-001",
+    "sub-005/ses-002",
+    "sub-006/ses-001",
+    "sub-006/ses-002",
+    "sub-007/ses-001",
+    "sub-007/ses-002",
+    "sub-008/ses-001",
+    "sub-008/ses-002",
+    "sub-009/ses-001",
+    "sub-009/ses-002",
+    "sub-010/ses-001",
+    "sub-010/ses-002"
+  ],
+  "commit": "a57deb78cf1294497db88d73aaed06813850f236",
+  "source_sha256": "2c2617c5c9abc41063d72500b0b23e75b4a117180a0ee424e08e366abf648345",
+  "stage_map": {
+    "Wake": 0,
+    "N1": 1,
+    "N2": 2,
+    "N3": 3,
+    "REM": 4
+  }
+}

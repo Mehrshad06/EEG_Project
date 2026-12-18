@@ -1,0 +1,5 @@
+{
+  "reason": "Batch2 resource trial completed 11+ epochs without OOM; prior project batch4 validated. Full run uses fixed batch4 to reduce GPU launch overhead; no outer test accessed.",
+  "trial": "C:\\0Me\\EEG_Project\\mehrshad\\research\\full_training_20261218\\runs\\resource_probe_batch2",
+  "full_batch": 4
+}

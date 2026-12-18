@@ -1,0 +1,5 @@
+{
+  "task": "run_prepare_resilient.py",
+  "reason": "3 launches exited without completion marker; inspect log, no protocol changes made",
+  "log": "C:\\0Me\\EEG_Project\\mehrshad\\research\\full_training_20261218\\eesm23_preparation.log"
+}

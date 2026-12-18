@@ -1,0 +1,29 @@
+{
+  "sessions_examined": 20,
+  "usable_sessions": [
+    "sub-001/ses-001",
+    "sub-001/ses-002",
+    "sub-002/ses-001",
+    "sub-002/ses-002",
+    "sub-003/ses-001",
+    "sub-003/ses-002",
+    "sub-004/ses-001",
+    "sub-004/ses-002",
+    "sub-005/ses-001",
+    "sub-005/ses-002",
+    "sub-006/ses-001",
+    "sub-007/ses-001",
+    "sub-007/ses-002",
+    "sub-008/ses-001",
+    "sub-008/ses-002",
+    "sub-009/ses-001",
+    "sub-009/ses-002",
+    "sub-010/ses-001",
+    "sub-010/ses-002"
+  ],
+  "quality_exclusions": {
+    "sub-006/ses-002": "Pinned PSG truncated: MAT data requires end offset 439671696, EOF 72836892. No paired training or scoring from this night."
+  },
+  "completed": 1797617670.7864256,
+  "rule": "same waveform-only QC for all splits; known quality failures logged, software/assertion failures are NOT suppressed"
+}

@@ -1,0 +1,83 @@
+﻿protocol,model,input,test_subjects,test_epochs,accuracy,macro_f1,N1_f1,kappa,status,direct_comparison_group
+Historical holdout SC+ST,tiny_code_noalpha,see historical model card,20,46211,0.74471446192465,0.7171172891507089,0.447525039918711,0.666414147132605,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,tiny_code_alpha,see historical model card,20,46211,0.745060699833373,0.721004078341511,0.4577265811780048,0.6676058052419416,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,deep_adapted_noalpha,see historical model card,20,46211,0.7197420527580013,0.6877201101708318,0.4628710637913922,0.6377012761410868,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,deep_adapted_alpha,see historical model card,20,46211,0.7432213109432819,0.6953588889664086,0.42546316242998705,0.6627082948859873,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,seq2seq_adapted_noalpha,see historical model card,20,46211,0.6971283893445284,0.6774486707945571,0.42069116680061375,0.6083564925046198,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,seq2seq_adapted_alpha,see historical model card,20,46211,0.6767869122070502,0.6634423300111831,0.4061322593218137,0.5884649948942429,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,spectral_gru_noalpha,see historical model card,20,46211,0.7650126593235377,0.7218300953646619,0.4536650377609951,0.6861972752635588,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,spectral_gru_alpha,see historical model card,20,46211,0.7705957456016965,0.7264483661817722,0.4473883421650265,0.6936815204771206,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ours_noalpha,see historical model card,20,46211,0.7527212135638701,0.7194570931592993,0.46934665270281156,0.674755189026017,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ours_alpha,see historical model card,20,46211,0.7944428815649953,0.7603158905040448,0.4956663055254605,0.7268138360837519,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,iit_adapted_noalpha,see historical model card,20,46211,0.7356257168206704,0.6920911380777153,0.40988690259029553,0.6489295855230814,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,iit_adapted_alpha,see historical model card,20,46211,0.7202830494903811,0.6707334002376877,0.36308987075443344,0.6280860915173003,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTrees_noalpha,see historical model card,20,46211,0.6721992599164701,0.6257663216975469,0.30637569533590076,0.56917277891145,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTrees_alpha,see historical model card,20,46211,0.6666594533769016,0.6214974015137897,0.3029531568228106,0.5618478781341862,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,LogisticRegression_noalpha,see historical model card,20,46211,0.6536538919304927,0.6165913172951258,0.3177074705979791,0.548688745598485,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,LogisticRegression_alpha,see historical model card,20,46211,0.6598212546796217,0.6202216655333753,0.3101328903654485,0.5569694310428919,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTreesRich_noalpha,see historical model card,20,46211,0.6838631494665772,0.6424946274069647,0.3337792642140468,0.5853819239053586,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTreesRich_noalpha_Viterbi,see historical model card,20,46211,0.7208673259613512,0.6792684744241806,0.38241254736100094,0.6310911725090025,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTreesRich_alpha,see historical model card,20,46211,0.6809417671117266,0.637564847486275,0.32264055377342565,0.580983911666783,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,ExtraTreesRich_alpha_Viterbi,see historical model card,20,46211,0.7117136612494861,0.6670628706282602,0.35666364460562106,0.6182922625378431,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,Ensemble_top3_validation,see historical model card,20,46211,0.7990305338555755,0.765047488757481,0.5112409275978049,0.7332248984376806,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_none_RandomForest,see historical model card,20,46211,0.6971933089524139,0.6372016125219913,0.2743006641175287,0.5944170893586962,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_none_XGBoost,see historical model card,20,46211,0.6820237605764862,0.6457910775095824,0.33386691058769724,0.5851914591597671,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_none_LinearSVM,see historical model card,20,46211,0.7034905109173141,0.6321614775001569,0.24645257654966393,0.6005870215222185,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_mRMR_RandomForest,see historical model card,20,46211,0.6916102226742551,0.6330593229134099,0.27962369895916733,0.5869250268656689,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_mRMR_XGBoost,see historical model card,20,46211,0.675272121356387,0.6398956396475485,0.3348661892197512,0.5770716040269619,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_mRMR_LinearSVM,see historical model card,20,46211,0.6987513795416675,0.6278603387175098,0.2548558703451689,0.593721459265816,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_Boruta_RandomForest,see historical model card,20,46211,0.6971933089524139,0.6372016125219913,0.2743006641175287,0.5944170893586962,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_Boruta_XGBoost,see historical model card,20,46211,0.6820237605764862,0.6457910775095824,0.33386691058769724,0.5851914591597671,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_Boruta_LinearSVM,see historical model card,20,46211,0.7034905109173141,0.6321614775001569,0.24645257654966393,0.6005870215222185,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_none_RandomForest,see historical model card,20,46211,0.7253900586440458,0.6660210324282768,0.3140529531568228,0.6312245433240976,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_none_XGBoost,see historical model card,20,46211,0.7156953971998009,0.6782228823997822,0.3754065355428217,0.6278366385417281,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_none_LinearSVM,see historical model card,20,46211,0.7108047867390881,0.6461110428109716,0.27980852915578763,0.6123385562550803,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_mRMR_RandomForest,see historical model card,20,46211,0.7220791586418818,0.6648771942510616,0.3154121863799283,0.6274030157286439,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_mRMR_XGBoost,see historical model card,20,46211,0.7023652377139642,0.6665385635458003,0.3658221106292323,0.6113627619121086,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_mRMR_LinearSVM,see historical model card,20,46211,0.6973447880374802,0.6267244648932598,0.2530920751259734,0.5939996832716943,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_Boruta_RandomForest,see historical model card,20,46211,0.7253900586440458,0.6660210324282768,0.3140529531568228,0.6312245433240976,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_Boruta_XGBoost,see historical model card,20,46211,0.7156953971998009,0.6782228823997822,0.3754065355428217,0.6278366385417281,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_wavelet_Boruta_LinearSVM,see historical model card,20,46211,0.7108047867390881,0.6461110428109716,0.27980852915578763,0.6123385562550803,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_none_RandomForest,see historical model card,20,46211,0.7126008958905888,0.6503562982234312,0.2897029495119135,0.6141408973670732,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_none_XGBoost,see historical model card,20,46211,0.6987513795416675,0.6589009502644515,0.3494157857086082,0.6058054050559166,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_none_LinearSVM,see historical model card,20,46211,0.7148298024279933,0.6448885696084853,0.2630249067500902,0.6170038104629363,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_mRMR_RandomForest,see historical model card,20,46211,0.7078617645149423,0.6476620533903261,0.2922997416020672,0.608164939746448,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_mRMR_XGBoost,see historical model card,20,46211,0.6925407370539481,0.6549788386174,0.34972250449464554,0.5984762243316749,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_mRMR_LinearSVM,see historical model card,20,46211,0.6940988076432019,0.624365841454391,0.2683014785430941,0.588792993853583,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_Boruta_RandomForest,see historical model card,20,46211,0.7126008958905888,0.6503562982234312,0.2897029495119135,0.6141408973670732,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_Boruta_XGBoost,see historical model card,20,46211,0.6987513795416675,0.6589009502644515,0.3494157857086082,0.6058054050559166,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,base_nonlinear_Boruta_LinearSVM,see historical model card,20,46211,0.7148298024279933,0.6448885696084853,0.2630249067500902,0.6170038104629363,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_none_RandomForest,see historical model card,20,46211,0.7302157494968731,0.6684605047686429,0.31300177249504746,0.6369667746052304,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_none_XGBoost,see historical model card,20,46211,0.7181190625608621,0.6801176426490905,0.3779539800995025,0.6308821467018131,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_none_LinearSVM,see historical model card,20,46211,0.7182921815152237,0.6526049171305552,0.28125,0.622531270540938,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_mRMR_RandomForest,see historical model card,20,46211,0.728051762567354,0.6692170863477045,0.32102987026048474,0.6349442147329707,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_mRMR_XGBoost,see historical model card,20,46211,0.7071692886974963,0.6702011710408391,0.36359400481478604,0.6172901077866239,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_mRMR_LinearSVM,see historical model card,20,46211,0.6941420873817922,0.6231747083827806,0.2425906854331159,0.5899281095518236,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_Boruta_RandomForest,see historical model card,20,46211,0.7302157494968731,0.6684605047686429,0.31300177249504746,0.6369667746052304,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_Boruta_XGBoost,see historical model card,20,46211,0.7181190625608621,0.6801176426490905,0.3779539800995025,0.6308821467018131,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,all_Boruta_LinearSVM,see historical model card,20,46211,0.7182921815152237,0.6526049171305552,0.28125,0.622531270540938,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,embedding_gru20,see historical model card,20,46211,0.8021250351647876,0.7679596234177786,0.5146863075694382,0.7357704374836624,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,gated_transformer40,see historical model card,20,46211,0.7894657116271018,0.7571145936779493,0.48966142186341544,0.7189335313603018,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,gated_transformer40_noalpha,see historical model card,20,46211,0.7945078011728809,0.7613218556031817,0.49056603773584906,0.7262681788696741,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20,see historical model card,20,46211,0.8045919802644392,0.7708249370098204,0.5224094657583364,0.7389709041956092,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20__base_raw,see historical model card,20,46211,0.8045919802644392,0.7708249370098204,0.5224094657583364,0.7389709041956092,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20__base_HMM,see historical model card,20,46211,0.8035316266689749,0.7674593335689157,0.5162307549619737,0.7366856394389438,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20__base_mean,see historical model card,20,46211,0.8010214018307329,0.7643729580879586,0.5112934451922191,0.7335240205132514,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20__base_entropy_blend,see historical model card,20,46211,0.805132976996819,0.7699850901345638,0.5202227700173468,0.7393172240081598,historical; previously exposed holdout,historical66
+Historical holdout SC+ST,boundary_gru20__base_causal_mean,see historical model card,20,46211,0.7935123671853022,0.7568807427738022,0.49603978633265794,0.7234796017542378,historical; previously exposed holdout,historical66
+EDF20 fixed12/4/4 pilot,BN/teacher,scalp EEG+EOG,4,8280,0.8365942028985507,0.799697809113299,0.5851272015655578,0.7820010125431867,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,BN/student_ce,scalp EEG,4,8280,0.75,0.7031427976016241,0.4168012924071082,0.671240765730734,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,BN/student_kd,scalp EEG,4,8280,0.7704106280193237,0.7210769659853243,0.47687564234326824,0.6936522687351272,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,BN/student_focal_cl,scalp EEG,4,8280,0.7457729468599034,0.701920353233894,0.41935483870967744,0.66713217564934,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,BN/student_kd_focal_cl,scalp EEG,4,8280,0.7665458937198067,0.7092598019384203,0.4354382657869934,0.6849066835753383,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,GN/teacher,scalp EEG+EOG,4,8280,0.7844202898550725,0.7422184610969059,0.5663010967098704,0.7102051197095518,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,GN/student_ce,scalp EEG,4,8280,0.779951690821256,0.7343278605902828,0.5072625698324023,0.7088454257150605,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,GN/student_kd,scalp EEG,4,8280,0.7623188405797101,0.6936977238467217,0.43115124153498874,0.6794276257754115,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,GN/student_focal_cl,scalp EEG,4,8280,0.7742753623188405,0.7310484780825767,0.51009564293305,0.7021733142646083,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 fixed12/4/4 pilot,GN/student_kd_focal_cl,scalp EEG,4,8280,0.7664251207729469,0.7001770531025799,0.4434687156970362,0.6854106680766181,historical pilot; max12epochs; exposed cohort,pilot10
+EDF20 nested20 16/3/1,GN/teacher,scalp EEG+EOG,,,,,,,RUNNING; no outer scores released,nested20_three_arms
+EDF20 nested20 16/3/1,GN/student_ce,scalp EEG,,,,,,,RUNNING; no outer scores released,nested20_three_arms
+EDF20 nested20 16/3/1,GN/student_kd,scalp EEG,,,,,,,RUNNING; no outer scores released,nested20_three_arms
+EESM23 6/2/2 subjects,GN/teacher,scalp C4-M1/C3-M2+EOG,2,,,,,,PENDING; preparation/training/test not all complete,eesm23_three_arms
+EESM23 6/2/2 subjects,GN/student_ce,ear RT-LT,2,,,,,,PENDING; preparation/training/test not all complete,eesm23_three_arms
+EESM23 6/2/2 subjects,GN/student_kd,ear RT-LT,2,,,,,,PENDING; preparation/training/test not all complete,eesm23_three_arms
