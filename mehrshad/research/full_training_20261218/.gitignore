@@ -3,5 +3,5 @@ __pycache__/
 *.log
 STATUS.json
 BLOCKED.json
-!reports/*.csv
+!reports/**/*.csv
 *.lock
