@@ -6,6 +6,10 @@
 *.h5
 *.pt
 *.pth
+*.npy
+*.npz
+*.ckpt
+*.part
 *.pkl
 *.zip
 data/

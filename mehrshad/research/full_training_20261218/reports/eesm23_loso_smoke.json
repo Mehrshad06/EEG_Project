@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "folds": [
+    {
+      "fold": 0,
+      "train_subjects": [
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-002",
+        "sub-003"
+      ],
+      "test_subjects": [
+        "sub-001"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_subjects": [
+        "sub-001",
+        "sub-003",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-004",
+        "sub-005"
+      ],
+      "test_subjects": [
+        "sub-002"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-004",
+        "sub-005",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-006",
+        "sub-007"
+      ],
+      "test_subjects": [
+        "sub-003"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-008",
+        "sub-009"
+      ],
+      "test_subjects": [
+        "sub-004"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_subjects": [
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009"
+      ],
+      "val_subjects": [
+        "sub-010",
+        "sub-001"
+      ],
+      "test_subjects": [
+        "sub-005"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_subjects": [
+        "sub-001",
+        "sub-004",
+        "sub-005",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-002",
+        "sub-003"
+      ],
+      "test_subjects": [
+        "sub-006"
+      ]
+    },
+    {
+      "fold": 6,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-006",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-004",
+        "sub-005"
+      ],
+      "test_subjects": [
+        "sub-007"
+      ]
+    },
+    {
+      "fold": 7,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-006",
+        "sub-007"
+      ],
+      "test_subjects": [
+        "sub-008"
+      ]
+    },
+    {
+      "fold": 8,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007"
+      ],
+      "val_subjects": [
+        "sub-008",
+        "sub-010"
+      ],
+      "test_subjects": [
+        "sub-009"
+      ]
+    },
+    {
+      "fold": 9,
+      "train_subjects": [
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009"
+      ],
+      "val_subjects": [
+        "sub-001",
+        "sub-002"
+      ],
+      "test_subjects": [
+        "sub-010"
+      ]
+    }
+  ],
+  "usable_sessions": 19,
+  "teacher_channels": [
+    "C4-M1_or_C3-M2",
+    "EOGr-EOGl"
+  ],
+  "student_channels": [
+    "RT-LT"
+  ],
+  "dynamic_alpha_columns": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "full_dynamic_columns": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "losses": {
+    "teacher": 1.2736494541168213,
+    "student_ce": 5.82808256149292,
+    "student_kd": 3.551830291748047
+  },
+  "eval_temperature": 7.1992587411135345,
+  "seconds": 0.8100136000002749,
+  "gpu": "not used in smoke test"
+}

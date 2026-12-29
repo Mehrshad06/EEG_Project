@@ -1,0 +1,111 @@
+{
+  "encoder": "fold01",
+  "checkpoint_sha256": "b04e9eae83f3124aae4b6f3378bc83e2d4751c4e4daad61295a64914a4b038b3",
+  "epoch": 20,
+  "mean": -0.007641307634003229,
+  "std": 99.36756095589502,
+  "train": [
+    "sub-001",
+    "sub-002",
+    "sub-003",
+    "sub-004",
+    "sub-006",
+    "sub-010"
+  ],
+  "validation": [
+    "sub-005",
+    "sub-008"
+  ],
+  "records": [
+    {
+      "group": "train",
+      "subject": "sub-001",
+      "record": "sub-001_ses-001",
+      "epochs": 615
+    },
+    {
+      "group": "train",
+      "subject": "sub-001",
+      "record": "sub-001_ses-002",
+      "epochs": 658
+    },
+    {
+      "group": "train",
+      "subject": "sub-002",
+      "record": "sub-002_ses-001",
+      "epochs": 827
+    },
+    {
+      "group": "train",
+      "subject": "sub-002",
+      "record": "sub-002_ses-002",
+      "epochs": 694
+    },
+    {
+      "group": "train",
+      "subject": "sub-010",
+      "record": "sub-010_ses-001",
+      "epochs": 294
+    },
+    {
+      "group": "train",
+      "subject": "sub-010",
+      "record": "sub-010_ses-002",
+      "epochs": 501
+    },
+    {
+      "group": "train",
+      "subject": "sub-003",
+      "record": "sub-003_ses-001",
+      "epochs": 408
+    },
+    {
+      "group": "train",
+      "subject": "sub-003",
+      "record": "sub-003_ses-002",
+      "epochs": 515
+    },
+    {
+      "group": "train",
+      "subject": "sub-004",
+      "record": "sub-004_ses-001",
+      "epochs": 676
+    },
+    {
+      "group": "train",
+      "subject": "sub-004",
+      "record": "sub-004_ses-002",
+      "epochs": 661
+    },
+    {
+      "group": "train",
+      "subject": "sub-006",
+      "record": "sub-006_ses-001",
+      "epochs": 592
+    },
+    {
+      "group": "val",
+      "subject": "sub-005",
+      "record": "sub-005_ses-001",
+      "epochs": 578
+    },
+    {
+      "group": "val",
+      "subject": "sub-005",
+      "record": "sub-005_ses-002",
+      "epochs": 692
+    },
+    {
+      "group": "val",
+      "subject": "sub-008",
+      "record": "sub-008_ses-001",
+      "epochs": 768
+    },
+    {
+      "group": "val",
+      "subject": "sub-008",
+      "record": "sub-008_ses-002",
+      "epochs": 802
+    }
+  ]
+}

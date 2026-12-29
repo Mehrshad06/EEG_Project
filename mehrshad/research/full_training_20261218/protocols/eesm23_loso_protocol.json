@@ -1,0 +1,235 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "train_subjects": [
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-002",
+        "sub-003"
+      ],
+      "test_subjects": [
+        "sub-001"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_subjects": [
+        "sub-001",
+        "sub-003",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-004",
+        "sub-005"
+      ],
+      "test_subjects": [
+        "sub-002"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-004",
+        "sub-005",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-006",
+        "sub-007"
+      ],
+      "test_subjects": [
+        "sub-003"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-008",
+        "sub-009"
+      ],
+      "test_subjects": [
+        "sub-004"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_subjects": [
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009"
+      ],
+      "val_subjects": [
+        "sub-010",
+        "sub-001"
+      ],
+      "test_subjects": [
+        "sub-005"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_subjects": [
+        "sub-001",
+        "sub-004",
+        "sub-005",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-002",
+        "sub-003"
+      ],
+      "test_subjects": [
+        "sub-006"
+      ]
+    },
+    {
+      "fold": 6,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-006",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-004",
+        "sub-005"
+      ],
+      "test_subjects": [
+        "sub-007"
+      ]
+    },
+    {
+      "fold": 7,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-006",
+        "sub-007"
+      ],
+      "test_subjects": [
+        "sub-008"
+      ]
+    },
+    {
+      "fold": 8,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007"
+      ],
+      "val_subjects": [
+        "sub-008",
+        "sub-010"
+      ],
+      "test_subjects": [
+        "sub-009"
+      ]
+    },
+    {
+      "fold": 9,
+      "train_subjects": [
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009"
+      ],
+      "val_subjects": [
+        "sub-001",
+        "sub-002"
+      ],
+      "test_subjects": [
+        "sub-010"
+      ]
+    }
+  ],
+  "usable_sessions": [
+    "sub-001/ses-001",
+    "sub-001/ses-002",
+    "sub-002/ses-001",
+    "sub-002/ses-002",
+    "sub-003/ses-001",
+    "sub-003/ses-002",
+    "sub-004/ses-001",
+    "sub-004/ses-002",
+    "sub-005/ses-001",
+    "sub-005/ses-002",
+    "sub-006/ses-001",
+    "sub-007/ses-001",
+    "sub-007/ses-002",
+    "sub-008/ses-001",
+    "sub-008/ses-002",
+    "sub-009/ses-001",
+    "sub-009/ses-002",
+    "sub-010/ses-001",
+    "sub-010/ses-002"
+  ],
+  "outer_test_once": true,
+  "subjects_per_fold": {
+    "train": 7,
+    "val": 2,
+    "test": 1
+  },
+  "teacher": [
+    "C4-M1_or_C3-M2",
+    "EOGr-EOGl"
+  ],
+  "student": [
+    "RT-LT"
+  ],
+  "refinement_arms": [
+    "kd_raw",
+    "kd_control",
+    "kd_alpha_direct",
+    "kd_full_dynamic"
+  ],
+  "full_training": "not executed in Milestone 1; smoke contract only"
+}

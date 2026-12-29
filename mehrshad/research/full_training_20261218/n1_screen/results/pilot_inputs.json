@@ -1,0 +1,221 @@
+{
+  "encoder": "pilot",
+  "checkpoint_sha256": "5d3b71d99119b5f6b27b5a4ace0bedbafd861935cdb3651c182b641b82195426",
+  "epoch": 8,
+  "mean": 0.3112402617581874,
+  "std": 19.778893827156683,
+  "train": [
+    "SC400",
+    "SC403",
+    "SC405",
+    "SC406",
+    "SC407",
+    "SC409",
+    "SC410",
+    "SC412",
+    "SC414",
+    "SC415",
+    "SC416",
+    "SC419"
+  ],
+  "validation": [
+    "SC402",
+    "SC404",
+    "SC411",
+    "SC418"
+  ],
+  "records": [
+    {
+      "group": "train",
+      "subject": "SC400",
+      "record": "SC4001E0-PSG",
+      "epochs": 841
+    },
+    {
+      "group": "train",
+      "subject": "SC400",
+      "record": "SC4002E0-PSG",
+      "epochs": 1127
+    },
+    {
+      "group": "train",
+      "subject": "SC403",
+      "record": "SC4031E0-PSG",
+      "epochs": 952
+    },
+    {
+      "group": "train",
+      "subject": "SC403",
+      "record": "SC4032E0-PSG",
+      "epochs": 911
+    },
+    {
+      "group": "train",
+      "subject": "SC405",
+      "record": "SC4051E0-PSG",
+      "epochs": 672
+    },
+    {
+      "group": "train",
+      "subject": "SC405",
+      "record": "SC4052E0-PSG",
+      "epochs": 1246
+    },
+    {
+      "group": "train",
+      "subject": "SC406",
+      "record": "SC4061E0-PSG",
+      "epochs": 843
+    },
+    {
+      "group": "train",
+      "subject": "SC406",
+      "record": "SC4062E0-PSG",
+      "epochs": 1016
+    },
+    {
+      "group": "train",
+      "subject": "SC407",
+      "record": "SC4071E0-PSG",
+      "epochs": 976
+    },
+    {
+      "group": "train",
+      "subject": "SC407",
+      "record": "SC4072E0-PSG",
+      "epochs": 1273
+    },
+    {
+      "group": "train",
+      "subject": "SC409",
+      "record": "SC4091E0-PSG",
+      "epochs": 1132
+    },
+    {
+      "group": "train",
+      "subject": "SC409",
+      "record": "SC4092E0-PSG",
+      "epochs": 1104
+    },
+    {
+      "group": "train",
+      "subject": "SC410",
+      "record": "SC4101E0-PSG",
+      "epochs": 1104
+    },
+    {
+      "group": "train",
+      "subject": "SC410",
+      "record": "SC4102E0-PSG",
+      "epochs": 1092
+    },
+    {
+      "group": "train",
+      "subject": "SC412",
+      "record": "SC4121E0-PSG",
+      "epochs": 1052
+    },
+    {
+      "group": "train",
+      "subject": "SC412",
+      "record": "SC4122E0-PSG",
+      "epochs": 977
+    },
+    {
+      "group": "train",
+      "subject": "SC414",
+      "record": "SC4141E0-PSG",
+      "epochs": 1004
+    },
+    {
+      "group": "train",
+      "subject": "SC414",
+      "record": "SC4142E0-PSG",
+      "epochs": 952
+    },
+    {
+      "group": "train",
+      "subject": "SC415",
+      "record": "SC4151E0-PSG",
+      "epochs": 952
+    },
+    {
+      "group": "train",
+      "subject": "SC415",
+      "record": "SC4152E0-PSG",
+      "epochs": 1762
+    },
+    {
+      "group": "train",
+      "subject": "SC416",
+      "record": "SC4161E0-PSG",
+      "epochs": 1144
+    },
+    {
+      "group": "train",
+      "subject": "SC416",
+      "record": "SC4162E0-PSG",
+      "epochs": 1003
+    },
+    {
+      "group": "train",
+      "subject": "SC419",
+      "record": "SC4191E0-PSG",
+      "epochs": 1535
+    },
+    {
+      "group": "train",
+      "subject": "SC419",
+      "record": "SC4192E0-PSG",
+      "epochs": 1274
+    },
+    {
+      "group": "val",
+      "subject": "SC402",
+      "record": "SC4021E0-PSG",
+      "epochs": 1025
+    },
+    {
+      "group": "val",
+      "subject": "SC402",
+      "record": "SC4022E0-PSG",
+      "epochs": 1009
+    },
+    {
+      "group": "val",
+      "subject": "SC404",
+      "record": "SC4041E0-PSG",
+      "epochs": 1235
+    },
+    {
+      "group": "val",
+      "subject": "SC404",
+      "record": "SC4042E0-PSG",
+      "epochs": 1200
+    },
+    {
+      "group": "val",
+      "subject": "SC411",
+      "record": "SC4111E0-PSG",
+      "epochs": 928
+    },
+    {
+      "group": "val",
+      "subject": "SC411",
+      "record": "SC4112E0-PSG",
+      "epochs": 802
+    },
+    {
+      "group": "val",
+      "subject": "SC418",
+      "record": "SC4181E0-PSG",
+      "epochs": 964
+    },
+    {
+      "group": "val",
+      "subject": "SC418",
+      "record": "SC4182E0-PSG",
+      "epochs": 920
+    }
+  ]
+}

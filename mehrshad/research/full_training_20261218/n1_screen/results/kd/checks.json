@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "dataset": "fold01",
+      "mode": "epoch",
+      "epochs": 6008,
+      "rows": 24,
+      "people": [
+        "SC407",
+        "SC411",
+        "SC412"
+      ],
+      "agreement": null
+    },
+    {
+      "dataset": "fold01",
+      "mode": "offline",
+      "epochs": 6008,
+      "rows": 28,
+      "people": [
+        "SC407",
+        "SC411",
+        "SC412"
+      ],
+      "agreement": 1.0
+    },
+    {
+      "dataset": "fold02",
+      "mode": "epoch",
+      "epochs": 5651,
+      "rows": 24,
+      "people": [
+        "SC404",
+        "SC408",
+        "SC413"
+      ],
+      "agreement": null
+    },
+    {
+      "dataset": "fold02",
+      "mode": "offline",
+      "epochs": 5651,
+      "rows": 28,
+      "people": [
+        "SC404",
+        "SC408",
+        "SC413"
+      ],
+      "agreement": 0.9992921606795258
+    },
+    {
+      "dataset": "fold03",
+      "mode": "epoch",
+      "epochs": 6361,
+      "rows": 24,
+      "people": [
+        "SC404",
+        "SC410",
+        "SC411"
+      ],
+      "agreement": null
+    },
+    {
+      "dataset": "fold03",
+      "mode": "offline",
+      "epochs": 6361,
+      "rows": 28,
+      "people": [
+        "SC404",
+        "SC410",
+        "SC411"
+      ],
+      "agreement": 0.9996855840276686
+    },
+    {
+      "dataset": "ear",
+      "mode": "epoch",
+      "epochs": 2840,
+      "rows": 24,
+      "people": [
+        "sub-005",
+        "sub-008"
+      ],
+      "agreement": null
+    }
+  ],
+  "code": {
+    "kd_compare.py": "4404f8b894467e53ee96a7c00b96c271fb7e6a735ff1106600fa87438f742e07",
+    "kd_inputs.py": "217e6399348d07c07cd45d28191a8fd9a717470f793a142dcf88f54ee90a92e9",
+    "kd_recall.py": "7cd1e3cd7187a0e6c7e119543affd9c49bebc435fe9665dbb5118c8b06fdba82",
+    "kd_summary.py": "0ebef747d7dd94b8355ecc9b3d9597868ecaa6cf1bef66cdb8245b58c2afbf99",
+    "kd_tables.py": "69cfa54dc645070a723e0a3456165a9e2b8b1f0da8896952d9fe21284b0bb863"
+  }
+}

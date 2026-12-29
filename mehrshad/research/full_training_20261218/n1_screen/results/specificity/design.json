@@ -1,0 +1,60 @@
+{
+  "parts": {
+    "alpha": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "ratio": [
+      7
+    ],
+    "other": [
+      8,
+      9,
+      10
+    ]
+  },
+  "arms": {
+    "A": [
+      "alpha"
+    ],
+    "R": [
+      "ratio"
+    ],
+    "O": [
+      "other"
+    ],
+    "RO": [
+      "ratio",
+      "other"
+    ]
+  },
+  "seeds": [
+    433,
+    434,
+    435
+  ],
+  "data": "EDF fold01-03 offline; EESM23 fixed epoch encoder",
+  "outcomes": [
+    "N1 AP",
+    "macro-F1"
+  ],
+  "contrasts": [
+    "D-B",
+    "D-RO",
+    "A-B",
+    "R-B",
+    "O-B",
+    "RO-B",
+    "D+T-D"
+  ],
+  "rules": [
+    "argmax",
+    "N1>=0.50"
+  ],
+  "scope": "exploratory validation only"
+}

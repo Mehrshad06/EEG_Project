@@ -1,0 +1,12 @@
+{
+  "rows": 186,
+  "persons": {
+    "EDF20": 7,
+    "EESM23": 2
+  },
+  "code_sha256": {
+    "specificity_report.py": "1a5c62f52111f8882251803f45f390bd22a7c45c9069676b0df11d8ec6518616",
+    "kd_specificity.py": "6949818ebeb0949be5ae41cb990bb9cda98a1e4c11e2421f3010f55488d2c2ae"
+  },
+  "scope": "validation only; no refit for leave-one-person-out"
+}

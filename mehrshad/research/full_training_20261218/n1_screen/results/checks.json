@@ -1,0 +1,105 @@
+{
+  "verified": [
+    {
+      "source": "fold01",
+      "n": 6008,
+      "subjects": [
+        "SC407",
+        "SC411",
+        "SC412"
+      ],
+      "rules_checked": 32
+    },
+    {
+      "source": "fold02",
+      "n": 5651,
+      "subjects": [
+        "SC404",
+        "SC408",
+        "SC413"
+      ],
+      "rules_checked": 32
+    },
+    {
+      "source": "fold03",
+      "n": 6361,
+      "subjects": [
+        "SC404",
+        "SC410",
+        "SC411"
+      ],
+      "rules_checked": 32
+    },
+    {
+      "source": "pilot",
+      "n": 8083,
+      "subjects": [
+        "SC402",
+        "SC404",
+        "SC411",
+        "SC418"
+      ],
+      "rules_checked": 32
+    },
+    {
+      "source": "ear",
+      "n": 2840,
+      "subjects": [
+        "sub-005",
+        "sub-008"
+      ],
+      "rules_checked": 28
+    },
+    {
+      "source": "offline_fold01",
+      "n": 6008,
+      "subjects": [
+        "SC407",
+        "SC411",
+        "SC412"
+      ],
+      "rules_checked": 22
+    },
+    {
+      "source": "offline_fold02",
+      "n": 5651,
+      "subjects": [
+        "SC404",
+        "SC408",
+        "SC413"
+      ],
+      "rules_checked": 22
+    },
+    {
+      "source": "offline_fold03",
+      "n": 6361,
+      "subjects": [
+        "SC404",
+        "SC410",
+        "SC411"
+      ],
+      "rules_checked": 22
+    },
+    {
+      "source": "offline_pilot",
+      "n": 8083,
+      "subjects": [
+        "SC402",
+        "SC404",
+        "SC411",
+        "SC418"
+      ],
+      "rules_checked": 22
+    }
+  ],
+  "all_rows": 368,
+  "no_outer_test_scored": true,
+  "code": {
+    "features.py": "31aa9448fe748b65c184aff914356b44359086ae2e532bf18f4e36d11eeea757",
+    "inputs.py": "d035bb3df04f6c6e54f1cca5af07ad79e4226071dafe177eadbf2bff0fa25d4a",
+    "reference.py": "f193752a34162241779717b423aa62c27227017f52c7f56147ec9b8b57a7a85e",
+    "report.py": "cf10ff9f141f71b1e698cb8fc8d84cfc22692de5f0d4e63b04df47b759ec53ef",
+    "robustness.py": "aa8d8399a130feb4c17f311f7113999d5d59b1318a3354b2ee0dfd3a53cfe8a0",
+    "screen.py": "4b2d15824f14cb94ff66e80381348b8306e896c296252d13b488b1c22e75614f"
+  }
+}
