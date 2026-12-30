@@ -441,7 +441,7 @@
     }
   ],
   "source_hashes": {
-    "mehrshad\\research\\full_training_20261218\\eesm_loso_engine.py": "e80a9719e61fff2d94c9b7fbf498ebdab3061a097483ee881309cb2735af6c2e",
+    "mehrshad\\research\\full_training_20261218\\eesm_loso_engine.py": "846b4720ad0aeb7859474524e7a5eab03eb7f26cda7b0e559b3992620e094eb1",
     "mehrshad\\research\\full_training_20261218\\run_eesm23_loso.py": "12df511f991476f307803e80446386d0816cf5219f3a720de0f67a27ffe2e492",
     "mehrshad\\research\\full_training_20261218\\subject_evaluation.py": "a66b31d87b92c437a9adb479a73a1765323bf740019df32a21a2473c96d245ee",
     "mehrshad\\research\\full_training_20261218\\n1_screen\\features.py": "31aa9448fe748b65c184aff914356b44359086ae2e532bf18f4e36d11eeea757",
@@ -453,6 +453,7 @@
   "patience": 8,
   "batch": 4,
   "device": "cuda",
+  "precision": "bf16",
   "smoke": false,
   "refinement_seeds": [
     433,
@@ -467,7 +468,7 @@
   ],
   "norm": "GroupNorm; train stats",
   "loss": "CE N1weight2 + KL T3 +0.5cosine",
-  "amp_initial_scale": 128,
+  "amp_initial_scale": null,
   "calibration": "two inner validation subjects only",
   "context": "offline BiGRU and offline prepared filtering"
 }

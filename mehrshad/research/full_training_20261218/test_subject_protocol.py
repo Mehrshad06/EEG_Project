@@ -1,5 +1,9 @@
 """Regression tests for person separation, calibration and five-class metrics."""
 import unittest
+import os
+import subprocess
+import sys
+from pathlib import Path
 import numpy as np
 from scipy.special import softmax
 from sklearn.metrics import f1_score, average_precision_score
@@ -11,6 +15,15 @@ def bundle(subject,seed):
     return dict(truth=y,logits=z,subjects=np.repeat(subject,len(y)),records=np.repeat(subject+'_night',len(y)),epoch_ids=np.arange(len(y)))
 
 class ProtocolTests(unittest.TestCase):
+    def test_import_preserves_cuda_visibility(self):
+        # A CPU-only helper must not silently change the training process's GPU selection.
+        env=dict(os.environ,CUDA_VISIBLE_DEVICES='0',PYTHONDONTWRITEBYTECODE='1')
+        result=subprocess.run([sys.executable,'-B','-c',
+            "import os; import eesm_loso_engine; assert os.environ['CUDA_VISIBLE_DEVICES']=='0'; print('PASS')"],
+            cwd=Path(__file__).resolve().parent,env=env,capture_output=True,text=True,timeout=30)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(result.stdout.strip(),'PASS')
+
     def test_metrics_and_fixed_threshold(self):
         d=bundle('subject',1);p=softmax(d['logits'],axis=1);r=metrics(d['truth'],d['logits'])
         self.assertAlmostEqual(r['Macro_F1'],f1_score(d['truth'],p.argmax(1),labels=range(5),average='macro'))

@@ -28,11 +28,23 @@ sys.path.insert(0,str(OLD))
 from groupnorm_adapter import GroupNormModel
 import kd_pipeline as locked
 sys.path.insert(0,str(W/'n1_screen'))
-from features import compute as dynamic_features
+# The legacy CPU feature loader hides CUDA at import; retain this runner's device visibility.
+_cuda_visible=os.environ.get('CUDA_VISIBLE_DEVICES')
+try:
+    from features import compute as dynamic_features
+finally:
+    if _cuda_visible is None:os.environ.pop('CUDA_VISIBLE_DEVICES',None)
+    else:os.environ['CUDA_VISIBLE_DEVICES']=_cuda_visible
 
 SEEDS=[433,434,435]
 ARMS=['teacher','student_ce','student_kd']
 SUBJECTS=[f'sub-{i:03d}' for i in range(1,11)]
+ACTIVE_PRECISION='bf16'
+
+
+def precision_context(device):
+    # BF16 retains FP32's exponent range without FP16 loss-scaling overflow.
+    return torch.autocast(device_type=device,dtype=torch.bfloat16 if ACTIVE_PRECISION=='bf16' else torch.float16,enabled=device=='cuda' and ACTIVE_PRECISION!='fp32')
 
 def sha(path):
     h=hashlib.sha256()
@@ -131,7 +143,7 @@ def predict(model,rows,stats,device,smoke):
         for lo,hi in edges(ids):
             x=torch.from_numpy(np.array((xx[lo:hi]-mu)/sd,copy=True)).unsqueeze(0).to(device)
             mask=torch.ones((1,hi-lo),device=device,dtype=torch.bool)
-            with torch.autocast(device_type=device,enabled=device=='cuda'):z,_=model(x,mask)
+            with precision_context(device):z,_=model(x,mask)
             out['truth'].extend(y[lo:hi]);out['logits'].extend(z[0].float().cpu().numpy());out['subjects'].extend([row['subject']]*(hi-lo));out['records'].extend([row['record']]*(hi-lo));out['epoch_ids'].extend(ids[lo:hi])
     out={k:np.asarray(v) for k,v in out.items()};validate(out);return out
 
@@ -140,8 +152,8 @@ def train(arm,folder,split,stats,args,device,teacher):
     if (d/'complete.json').exists():return json.loads((d/'complete.json').read_text())
     role='teacher' if arm=='teacher' else 'student';seed(20261228+args.fold+(0 if role=='teacher' else 1000))
     model=EarModel(role).to(device);opt=torch.optim.AdamW(model.parameters(),lr=1e-4,weight_decay=.01)
-    # A conservative initial scale avoids half-precision overflow on small EEG batches.
-    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=args.epochs,eta_min=1e-6);scaler=torch.amp.GradScaler('cuda',init_scale=128.,enabled=device=='cuda')
+    # BF16 does not need scaling; explicit FP16 remains available for diagnostics.
+    sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=args.epochs,eta_min=1e-6);scaler=torch.amp.GradScaler('cuda',init_scale=128.,enabled=device=='cuda' and ACTIVE_PRECISION=='fp16')
     data=Sequences(split['train'],stats,args.smoke_test);history=[];best=-1.;stale=0;start=0
     if (d/'last.pt').exists():
         c=torch.load(d/'last.pt',map_location='cpu',weights_only=False);model.load_state_dict(c['model']);opt.load_state_dict(c['optimizer']);sched.load_state_dict(c['scheduler']);scaler.load_state_dict(c['scaler']);start=c['epoch'];best=c['best'];stale=c['stale'];history=c['history']
@@ -155,9 +167,9 @@ def train(arm,folder,split,stats,args,device,teacher):
             x=x.to(device);y=y.to(device);mask=y>=0;x=x*torch.empty((len(x),1,3,1),device=device).uniform_(.85,1.15)+.05*torch.randn_like(x)
             tz=tf=None
             if arm=='student_kd':
-                with torch.no_grad(),torch.autocast(device_type=device,enabled=device=='cuda'):tz,tf=teacher(x,mask)
+                with torch.no_grad(),precision_context(device):tz,tf=teacher(x,mask)
             opt.zero_grad(set_to_none=True)
-            with torch.autocast(device_type=device,enabled=device=='cuda'):
+            with precision_context(device):
                 z,h=model(x,mask);loss,_=locked.loss_fn(z,y,torch.tensor([1,2,1,1,1],device=device,dtype=torch.float32),tz,h,tf)
             assert torch.isfinite(loss);scaler.scale(loss).backward();scaler.unscale_(opt);torch.nn.utils.clip_grad_norm_(model.parameters(),5,error_if_nonfinite=True);scaler.step(opt);scaler.update();losses.append(float(loss.detach()))
         if device=='cuda':torch.cuda.synchronize()
@@ -265,16 +277,19 @@ def summarize(out,reports,smoke):
     (reports/'eesm23_loso_report_fa.md').write_text(text,encoding='utf8')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--folds',default='all');ap.add_argument('--epochs',type=int,default=40);ap.add_argument('--patience',type=int,default=8);ap.add_argument('--batch',type=int,default=4);ap.add_argument('--out-dir',type=Path,default=W/'runs/eesm23_loso');ap.add_argument('--smoke-test',action='store_true');ap.add_argument('--plan-only',action='store_true');args=ap.parse_args()
+    global ACTIVE_PRECISION
+    ap=argparse.ArgumentParser();ap.add_argument('--folds',default='all');ap.add_argument('--epochs',type=int,default=40);ap.add_argument('--patience',type=int,default=8);ap.add_argument('--batch',type=int,default=4);ap.add_argument('--out-dir',type=Path,default=W/'runs/eesm23_loso');ap.add_argument('--precision',choices=['bf16','fp32','fp16'],default='bf16');ap.add_argument('--smoke-test',action='store_true');ap.add_argument('--plan-only',action='store_true');args=ap.parse_args()
     assert args.epochs>0 and args.batch>0 and args.patience>0
     device='cuda' if torch.cuda.is_available() else 'cpu'
+    ACTIVE_PRECISION=args.precision if device=='cuda' else 'fp32'
+    if device=='cuda' and ACTIVE_PRECISION=='bf16':assert torch.cuda.is_bf16_supported(),'Use --precision fp32 on GPUs without BF16'
     if args.smoke_test:args.epochs=1;args.patience=1;args.out_dir=W/'runs/_smoke_eesm23_loso'
     out=args.out_dir.resolve();assert out.is_relative_to(W.resolve()) and out not in [W.resolve(),ROOT.resolve()]
     if device=='cuda':torch.cuda.set_per_process_memory_fraction(.55);torch.cuda.reset_peak_memory_stats()
     seed(20261228);records=inventory();folds=plan();wanted=[0] if args.smoke_test else list(range(10)) if args.folds=='all' else [int(v) for v in args.folds.split(',')]
     assert wanted and len(wanted)==len(set(wanted)) and set(wanted)<=set(range(10))
     sources=[Path(__file__),W/'run_eesm23_loso.py',W/'subject_evaluation.py',W/'n1_screen/features.py',OLD/'kd_pipeline.py',OLD/'provided_architecture.py',OLD/'groupnorm_adapter.py']
-    proto=dict(folds=folds,records=records,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in sources},epochs=args.epochs,patience=args.patience,batch=args.batch,device=device,smoke=args.smoke_test,refinement_seeds=SEEDS,refinement_arms=['kd_raw','kd_control','kd_alpha_direct','kd_full_dynamic'],norm='GroupNorm; train stats',loss='CE N1weight2 + KL T3 +0.5cosine',amp_initial_scale=128,calibration='two inner validation subjects only',context='offline BiGRU and offline prepared filtering')
+    proto=dict(folds=folds,records=records,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in sources},epochs=args.epochs,patience=args.patience,batch=args.batch,device=device,precision=ACTIVE_PRECISION,smoke=args.smoke_test,refinement_seeds=SEEDS,refinement_arms=['kd_raw','kd_control','kd_alpha_direct','kd_full_dynamic'],norm='GroupNorm; train stats',loss='CE N1weight2 + KL T3 +0.5cosine',amp_initial_scale=128 if ACTIVE_PRECISION=='fp16' else None,calibration='two inner validation subjects only',context='offline BiGRU and offline prepared filtering')
     protocol=out/'protocol.json'
     if protocol.exists():assert json.loads(protocol.read_text())==proto,'Protocol/input/source drift; use a separate run'
     else:write(protocol,proto)

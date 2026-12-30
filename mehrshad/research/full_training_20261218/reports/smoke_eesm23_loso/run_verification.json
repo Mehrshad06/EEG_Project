@@ -4,28 +4,28 @@
   "folds": [
     0
   ],
-  "seconds": 8.989359199999853,
+  "seconds": 9.83944430000065,
   "device": "cuda",
-  "peak_allocated_VRAM_bytes": 124921344,
+  "peak_allocated_VRAM_bytes": 124919808,
   "peak_reserved_VRAM_bytes": 146800640,
   "arms": [
     {
       "arm": "teacher",
       "best_epoch": 1,
       "epochs": 1,
-      "seconds": 0.8164870000000519
+      "seconds": 1.2476008000003276
     },
     {
       "arm": "student_ce",
       "best_epoch": 1,
       "epochs": 1,
-      "seconds": 0.32644200000004275
+      "seconds": 0.3675526000006357
     },
     {
       "arm": "student_kd",
       "best_epoch": 1,
       "epochs": 1,
-      "seconds": 0.3242854999998599
+      "seconds": 0.40673750000041764
     }
   ],
   "contracts": {

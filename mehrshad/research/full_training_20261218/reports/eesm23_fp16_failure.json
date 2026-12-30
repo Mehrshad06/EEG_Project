@@ -1,0 +1,12 @@
+{
+  "state": "incomplete_excluded",
+  "path": "runs/eesm23_loso",
+  "model": "fold00 teacher",
+  "last_complete_epoch": 35,
+  "failure": "non-finite gradient norm during epoch 36 (FP16)",
+  "oom": false,
+  "original_commit": "4fdaf03b85470f7f7627335f929eaba07de4b9a5",
+  "resolution": "Restart all folds under BF16 in runs/eesm23_loso_bf16; do not combine checkpoints or results",
+  "bf16_supported": true,
+  "bf16_smoke_pass": true
+}
