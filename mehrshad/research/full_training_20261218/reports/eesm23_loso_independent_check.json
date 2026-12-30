@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "subject_rows": 300,
+  "independent_numeric_comparisons": 5400,
+  "subjects": 10,
+  "models": 6,
+  "decision_rules": 5,
+  "methods": "Reload prediction arrays; independently recompute sklearn AP/F1, confusion counts/rates, precision/recall/FP; average seeds within person; compare every report row to 1e-12",
+  "nan_inf_found": false
+}
