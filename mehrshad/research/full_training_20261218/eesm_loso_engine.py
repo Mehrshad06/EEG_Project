@@ -19,6 +19,7 @@ import torch
 from sklearn.preprocessing import StandardScaler
 from scipy.special import softmax
 from subject_evaluation import calibrate, metrics, aggregate, paired, validate
+from night_normalization import MODE as ROBUST_MODE, night_metadata, transform as robust_transform
 
 W=Path(__file__).resolve().parent
 ROOT=W.parents[2]
@@ -40,6 +41,8 @@ SEEDS=[433,434,435]
 ARMS=['teacher','student_ce','student_kd']
 SUBJECTS=[f'sub-{i:03d}' for i in range(1,11)]
 ACTIVE_PRECISION='bf16'
+ACTIVE_NORM='global_train'
+NIGHT_METADATA={}
 
 
 def precision_context(device):
@@ -102,6 +105,7 @@ def inventory():
 
 def read_record(row,smoke=False):
     d=Path(row['folder']);x=np.load(d/'x.npy',mmap_mode='r');y=np.load(d/'y.npy');ids=np.load(d/'ids.npy')
+    if ACTIVE_NORM==ROBUST_MODE:x=robust_transform(x,NIGHT_METADATA[row['record']])
     if smoke:
         # A labeled microfixture covers stage/loss contracts, never research accuracy.
         keep=np.unique(np.r_[np.arange(min(4,len(y))),*[np.flatnonzero(y==k)[:2] for k in range(5)]])
@@ -109,6 +113,11 @@ def read_record(row,smoke=False):
     return x,y,ids
 
 def statistics(rows):
+    if ACTIVE_NORM==ROBUST_MODE:
+        # Identity after each night's own scaling: no pooled validation/test fit.
+        return dict(mean=[0.,0.,0.],std=[1.,1.,1.],mode=ACTIVE_NORM,
+                    fit_subjects=sorted(set(r['subject'] for r in rows)),
+                    fit_scope='no cross-night waveform statistics; each night scaled independently')
     total=np.zeros(3);square=np.zeros(3);n=0
     for row in rows:
         x=np.load(Path(row['folder'])/'x.npy',mmap_mode='r')
@@ -277,24 +286,40 @@ def summarize(out,reports,smoke):
     (reports/'eesm23_loso_report_fa.md').write_text(text,encoding='utf8')
 
 def main():
-    global ACTIVE_PRECISION
-    ap=argparse.ArgumentParser();ap.add_argument('--folds',default='all');ap.add_argument('--epochs',type=int,default=40);ap.add_argument('--patience',type=int,default=8);ap.add_argument('--batch',type=int,default=4);ap.add_argument('--out-dir',type=Path,default=W/'runs/eesm23_loso');ap.add_argument('--precision',choices=['bf16','fp32','fp16'],default='bf16');ap.add_argument('--smoke-test',action='store_true');ap.add_argument('--plan-only',action='store_true');args=ap.parse_args()
+    global ACTIVE_PRECISION,ACTIVE_NORM,NIGHT_METADATA
+    ap=argparse.ArgumentParser();ap.add_argument('--folds',default='all');ap.add_argument('--epochs',type=int,default=40);ap.add_argument('--patience',type=int,default=8);ap.add_argument('--batch',type=int,default=4);ap.add_argument('--out-dir',type=Path,default=W/'runs/eesm23_loso');ap.add_argument('--precision',choices=['bf16','fp32','fp16'],default='bf16');ap.add_argument('--norm',choices=['global_train',ROBUST_MODE],default='global_train');ap.add_argument('--smoke-test',action='store_true');ap.add_argument('--plan-only',action='store_true');args=ap.parse_args()
     assert args.epochs>0 and args.batch>0 and args.patience>0
     device='cuda' if torch.cuda.is_available() else 'cpu'
     ACTIVE_PRECISION=args.precision if device=='cuda' else 'fp32'
+    ACTIVE_NORM=args.norm
     if device=='cuda' and ACTIVE_PRECISION=='bf16':assert torch.cuda.is_bf16_supported(),'Use --precision fp32 on GPUs without BF16'
-    if args.smoke_test:args.epochs=1;args.patience=1;args.out_dir=W/'runs/_smoke_eesm23_loso'
+    smoke_name='_smoke_eesm23_robust' if ACTIVE_NORM==ROBUST_MODE else '_smoke_eesm23_loso'
+    if args.smoke_test:args.epochs=1;args.patience=1;args.out_dir=W/'runs'/smoke_name
     out=args.out_dir.resolve();assert out.is_relative_to(W.resolve()) and out not in [W.resolve(),ROOT.resolve()]
+    assert out!=W.resolve()/'runs/eesm23_loso_bf16','V1 is immutable; choose a separate output directory'
+    if ACTIVE_NORM==ROBUST_MODE:assert out.name in ['eesm23_loso_robust',smoke_name]
     if device=='cuda':torch.cuda.set_per_process_memory_fraction(.55);torch.cuda.reset_peak_memory_stats()
     seed(20261228);records=inventory();folds=plan();wanted=[0] if args.smoke_test else list(range(10)) if args.folds=='all' else [int(v) for v in args.folds.split(',')]
+    NIGHT_METADATA=night_metadata(records) if ACTIVE_NORM==ROBUST_MODE else {}
     assert wanted and len(wanted)==len(set(wanted)) and set(wanted)<=set(range(10))
-    sources=[Path(__file__),W/'run_eesm23_loso.py',W/'subject_evaluation.py',W/'n1_screen/features.py',OLD/'kd_pipeline.py',OLD/'provided_architecture.py',OLD/'groupnorm_adapter.py']
+    sources=[Path(__file__),W/'run_eesm23_loso.py',W/'night_normalization.py',W/'subject_evaluation.py',W/'n1_screen/features.py',OLD/'kd_pipeline.py',OLD/'provided_architecture.py',OLD/'groupnorm_adapter.py']
     proto=dict(folds=folds,records=records,source_hashes={str(f.relative_to(ROOT)):sha(f) for f in sources},epochs=args.epochs,patience=args.patience,batch=args.batch,device=device,precision=ACTIVE_PRECISION,smoke=args.smoke_test,refinement_seeds=SEEDS,refinement_arms=['kd_raw','kd_control','kd_alpha_direct','kd_full_dynamic'],norm='GroupNorm; train stats',loss='CE N1weight2 + KL T3 +0.5cosine',amp_initial_scale=128 if ACTIVE_PRECISION=='fp16' else None,calibration='two inner validation subjects only',context='offline BiGRU and offline prepared filtering')
+    if ACTIVE_NORM==ROBUST_MODE:
+        baseline=W/'runs/eesm23_loso_bf16/protocol.json';v1=json.loads(baseline.read_text())
+        for key in ['folds','records','batch','device','precision','refinement_seeds','refinement_arms','loss','amp_initial_scale','calibration','context']:
+            assert proto[key]==v1[key],f'V1 contract changed: {key}'
+        if not args.smoke_test:
+            assert proto['epochs']==v1['epochs'] and proto['patience']==v1['patience']
+        proto.update(normalization_mode=ACTIVE_NORM,night_normalization=NIGHT_METADATA,
+                     baseline_protocol_sha256=sha(baseline),
+                     norm='GroupNorm; independent complete-night median/IQR scaling and clip10',
+                     normalization_scope='label-free whole-night offline adaptation; not causal online',
+                     dynamic_feature_signal='same robustly normalized and clipped ear waveform')
     protocol=out/'protocol.json'
     if protocol.exists():assert json.loads(protocol.read_text())==proto,'Protocol/input/source drift; use a separate run'
     else:write(protocol,proto)
     if args.plan_only:
-        write(W/'protocols/eesm23_loso_protocol.json',proto)
+        write(W/'protocols'/('eesm23_loso_robust_protocol.json' if ACTIVE_NORM==ROBUST_MODE else 'eesm23_loso_protocol.json'),proto)
         print('Validated all10 splits, 19 nights, 12226 epochs; no training started',flush=True)
         return
     # Prevent two launchers from writing the same fold/checkpoint concurrently.
@@ -308,6 +333,8 @@ def main():
         if (folder/'complete.json').exists():continue
         split={k:[r for r in records if r['subject'] in folds[i][k+'_subjects']] for k in ['train','val','test']}
         write(folder/'split.json',split);stats=statistics(split['train']);write(folder/'train_stats.json',stats)
+        if ACTIVE_NORM==ROBUST_MODE:
+            write(folder/'night_normalization.json',{k:{r['record']:NIGHT_METADATA[r['record']] for r in rows} for k,rows in split.items()})
         assert set(stats['fit_subjects']).isdisjoint(folds[i]['val_subjects']+folds[i]['test_subjects'])
         teacher=None
         for arm in ARMS:
@@ -322,12 +349,13 @@ def main():
                 model=load_model(folder,arm,device);a=predict(model,split['test'],stats,device,args.smoke_test);arrays(folder/arm/'test_predictions.npz',a);del model;gc.collect()
         assert all(sha(folder/arm/'best.pt')==value for arm,value in frozen.items())
         write(folder/'complete.json',dict(fold=i,smoke=args.smoke_test,test_subject=folds[i]['test_subjects'],test_epochs=sum(r['epochs'] for r in split['test'])))
-    reports=W/'reports/smoke_eesm23_loso' if args.smoke_test else W/'reports';summarize(out,reports,args.smoke_test)
+    reports=(W/'reports/eesm23_loso_robust_smoke' if args.smoke_test else W/'reports/eesm23_loso_robust_engine') if ACTIVE_NORM==ROBUST_MODE else (W/'reports/smoke_eesm23_loso' if args.smoke_test else W/'reports')
+    summarize(out,reports,args.smoke_test)
     peak=int(torch.cuda.max_memory_allocated()) if device=='cuda' else 0
     record=dict(status='PASS',scope='real-model microfixture; two training batches per deep arm' if args.smoke_test else 'requested folds',folds=wanted,seconds=time.perf_counter()-start,device=device,peak_allocated_VRAM_bytes=peak,peak_reserved_VRAM_bytes=int(torch.cuda.max_memory_reserved()) if device=='cuda' else 0,arms=timing,contracts=assertions,split_counts={'train':7,'val':2,'test':1},all19nights=12226)
     write(reports/'run_verification.json',record);print(json.dumps(record,indent=2),flush=True)
     if args.smoke_test:
         # Only the explicitly named disposable smoke directory is eligible for cleanup.
-        assert out==W.resolve()/'runs/_smoke_eesm23_loso'
+        assert out==W.resolve()/'runs'/smoke_name
         lock.close()
         shutil.rmtree(out)

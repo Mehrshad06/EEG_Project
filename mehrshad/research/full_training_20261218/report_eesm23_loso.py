@@ -39,7 +39,10 @@ def format_metric(value,count=False):
     return f"{factor*value['mean']:.2f} ± {factor*value['std']:.2f} [{factor*lo:.2f}, {factor*hi:.2f}]"
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--runs',type=Path,default=W/'runs/eesm23_loso_bf16');ap.add_argument('--out',type=Path,default=W/'reports');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--runs',type=Path,default=W/'runs/eesm23_loso_bf16');ap.add_argument('--out',type=Path,default=W/'reports');ap.add_argument('--prefix',default='eesm23_loso');ap.add_argument('--verification',type=Path,default=W/'reports/run_verification.json');args=ap.parse_args()
+    if args.runs.name=='eesm23_loso_robust':assert args.prefix=='eesm23_loso_robust','Never overwrite V1 report names'
+    assert Path(args.prefix).name==args.prefix
+    def destination(suffix):return args.out/(args.prefix+suffix)
     args.out.mkdir(parents=True,exist_ok=True)
     protocol=read(args.runs/'protocol.json');root=W.parents[2]
     assert not protocol['smoke']
@@ -83,13 +86,13 @@ def main():
             deep_count+=1;hist=read(folder/arm/'history.json');clock.extend(r['seconds'] for r in hist)
             assert hist and all(np.isfinite(r['loss']) and all(np.isfinite(v) for v in r['validation'].values()) for r in hist)
     assert len(set(seen))==10 and epochs==12226 and deep_count==30
-    verification=read(W/'reports/run_verification.json')
+    verification=read(args.verification)
     assert verification['status']=='PASS' and verification['folds']==list(range(10))
     runtime=dict(deep_epoch_seconds=sum(clock),final_invocation_seconds=verification['seconds'],final_invocation_peak_allocated_VRAM_bytes=verification['peak_allocated_VRAM_bytes'],final_invocation_peak_reserved_VRAM_bytes=verification['peak_reserved_VRAM_bytes'])
     journal_path=args.runs/'execution_journal.json'
     if journal_path.exists():
         journal=read(journal_path)
-        finished=datetime.fromtimestamp((W/'reports/run_verification.json').stat().st_mtime).astimezone()
+        finished=datetime.fromtimestamp(args.verification.stat().st_mtime).astimezone()
         runtime.update(journal,finished_local=finished.isoformat(),calendar_elapsed_seconds=(finished-datetime.fromisoformat(journal['initial_process_created_local'])).total_seconds())
     # Keep seed-level observations, but form inferential units at person level.
     numeric=[k for k,v in full_rows[0].items() if isinstance(v,(int,float)) and k not in ['fold','seed']]
@@ -117,16 +120,16 @@ def main():
     calibration_export=[]
     for row in calibration_rows:
         calibration_export.append({**row,'fit_subjects':','.join(row['fit_subjects'])})
-    csv_out(args.out/'eesm23_loso_summary.csv',summaries)
-    csv_out(args.out/'eesm23_loso_per_subject.csv',subject_rows)
-    csv_out(args.out/'eesm23_loso_per_seed.csv',full_rows)
-    csv_out(args.out/'eesm23_loso_calibration.csv',calibration_export)
-    csv_out(args.out/'eesm23_loso_paired_vs_control.csv',paired_rows)
+    csv_out(destination('_summary.csv'),summaries)
+    csv_out(destination('_per_subject.csv'),subject_rows)
+    csv_out(destination('_per_seed.csv'),full_rows)
+    csv_out(destination('_calibration.csv'),calibration_export)
+    csv_out(destination('_paired_vs_control.csv'),paired_rows)
     errors=[{k:r[k] for k in ['model','subject','calibration','rule',*ERRORS,*[e+'_rate' for e in ERRORS]]} for r in subject_rows]
-    csv_out(args.out/'eesm23_loso_pairwise_errors.csv',errors)
+    csv_out(destination('_pairwise_errors.csv'),errors)
     temperatures={m:[r['T'] for r in calibration_rows if r['model']==m] for m in MODELS}
     report=dict(complete_10fold=True,test_subjects=seen,test_epochs=epochs,deep_models=deep_count,bootstrap_resamples=10000,bootstrap_unit='person; average seeds within person',scope='offline LOSO on previously studied public cohort; conditional on fitted models',summary=summary_map,paired_vs_control=delta_map,temperatures=temperatures,deep_epoch_seconds=sum(clock),frozen_checks=frozen_checks,kd_inference_checks=kd_inference_checks,protected_integrity=integrity,runtime=runtime)
-    (args.out/'eesm23_loso_complete_analysis.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf8')
+    (destination('_complete_analysis.json')).write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf8')
     text=['# نتایج کامل EESM23 با LOSO ده‌دوری','',
           '۱۹ شب و ۱۲٬۲۲۶ اپک از ۱۰ فرد با ۷ فرد آموزش، دو فرد validation و یک فرد آزمون در هر دور ارزیابی شدند. هر فرد فقط یک بار outer test است. مدل‌های refinement در هر فرد با میانگین معیارهای سه بذر ترکیب شده‌اند. این کار ensemble احتمال‌ها نیست. همهٔ bootstrapها روی ۱۰ فرد با ۱۰۰۰۰ بازنمونه‌گیری انجام شده‌اند.','',
           'اعداد معیارها درصدند. FP تعداد متوسط مثبت کاذب هر فرد است. نمایش جدول میانگین ± انحراف معیار و [فاصلهٔ اطمینان ۹۵٪] است. مطالعه آفلاین است و استفادهٔ قبلی از cohort برای توسعه، با این ارزیابی به آزمون خارجی تازه تبدیل نمی‌شود.','',
@@ -178,10 +181,11 @@ def main():
         text.append('|'+sid+'|'+'|'.join(cells)+'|')
     best_macro=max(MODELS,key=lambda m:summary_map[m+'/temperature/argmax']['Macro_F1']['mean'])
     best_n1=max(MODELS,key=lambda m:summary_map[m+'/temperature/argmax']['N1_F1']['mean'])
+    winner_note='این دو معیار یک برندهٔ مشترک دارند.' if best_macro==best_n1 else 'این دو معیار یک برندهٔ مشترک ندارند.'
     head_gain=100*(summary_map['kd_control/temperature/argmax']['Macro_F1']['mean']-summary_map['kd_raw/temperature/argmax']['Macro_F1']['mean'])
     alpha_gain=100*delta_map['kd_full_dynamic/temperature/argmax']['Macro_F1']['mean_delta']
     text+=['','## برداشت محدود از این اجرا','',
-           f'بالاترین Macro-F1 میانگین مربوط به {best_macro} و بالاترین N1-F1 مربوط به {best_n1} است؛ این دو معیار یک برندهٔ مشترک ندارند. سر کنترل نسبت به KD خام {head_gain:.2f} واحد درصد Macro-F1 اضافه کرده، در برابر {alpha_gain:.2f} واحد درصد افزایش افزودهٔ Full Dynamic نسبت به کنترل. کل پیشرفت را نباید به آلفا نسبت داد.','',
+           f'بالاترین Macro-F1 میانگین مربوط به {best_macro} و بالاترین N1-F1 مربوط به {best_n1} است؛ {winner_note} سر کنترل نسبت به KD خام {head_gain:.2f} واحد درصد Macro-F1 اضافه کرده، در برابر {alpha_gain:.2f} واحد درصد افزایش افزودهٔ Full Dynamic نسبت به کنترل. کل پیشرفت را نباید به آلفا نسبت داد.','',
            'کالیبراسیون بر پایهٔ NLL انتخاب می‌شود؛ کاهش NLL تضمین کاهش ECE یا افزایش F1 نیست. CIها بر پیش‌بینی‌های همین مدل‌ها شرط دارند و برای اثبات انتقال‌پذیری، تکرار از پیش ثبت‌شده روی دادهٔ مستقل لازم است.']
     text+=['','## سلامت و محدودیت‌ها','',
            'هش هر پنج فایل قفل‌شدهٔ Sleep-EDF و فایل‌های Ostad با مبنای اصلی تطبیق دارد. اجرای ناقص FP16 از همهٔ این نتایج کنار گذاشته شده است.','',
@@ -190,7 +194,7 @@ def main():
            f'مجموع زمان epochهای عمیق ثبت‌شده {sum(clock)/3600:.3f} ساعت است. run_verification.seconds فقط زمان آخرین فراخوانی پس از resume است؛ زمان کل آموزش محسوب نمی‌شود. تفکیک زمانی و اوج VRAM در runtime فایل JSON کامل ذخیره شده است.']
     if 'calendar_elapsed_seconds' in runtime:
         text+=['',f'زمان تقویمی از شروع BF16 تا پایان، با احتساب وقفهٔ اجرا، {runtime["calendar_elapsed_seconds"]/3600:.3f} ساعت است؛ اجرای ناقص FP16 در این عدد نیست. زمان دقیق خروج فرایند اولیه مشاهده نشده است.']
-    (args.out/'eesm23_loso_report_fa.md').write_text('\n'.join(text)+'\n',encoding='utf8')
+    (destination('_report_fa.md')).write_text('\n'.join(text)+'\n',encoding='utf8')
     print('Verified10 subjects,19 nights,12226 epochs,30 deep models; full reports written',flush=True)
 
 if __name__=='__main__':main()

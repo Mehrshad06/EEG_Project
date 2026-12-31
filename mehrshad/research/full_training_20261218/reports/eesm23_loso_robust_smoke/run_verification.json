@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "real-model microfixture; two training batches per deep arm",
+  "folds": [
+    0
+  ],
+  "seconds": 12.991581500000393,
+  "device": "cuda",
+  "peak_allocated_VRAM_bytes": 124919808,
+  "peak_reserved_VRAM_bytes": 146800640,
+  "arms": [
+    {
+      "arm": "teacher",
+      "best_epoch": 1,
+      "epochs": 1,
+      "seconds": 1.5301572999997006
+    },
+    {
+      "arm": "student_ce",
+      "best_epoch": 1,
+      "epochs": 1,
+      "seconds": 0.5493829999995796
+    },
+    {
+      "arm": "student_kd",
+      "best_epoch": 1,
+      "epochs": 1,
+      "seconds": 0.6846006999994643
+    }
+  ],
+  "contracts": {
+    "teacher_excludes_ear": true,
+    "students_exclude_scalp_eog": true,
+    "padding_nan_ignored": true
+  },
+  "split_counts": {
+    "train": 7,
+    "val": 2,
+    "test": 1
+  },
+  "all19nights": 12226
+}

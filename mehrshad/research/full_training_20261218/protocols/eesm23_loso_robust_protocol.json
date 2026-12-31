@@ -1,0 +1,1241 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "train_subjects": [
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-002",
+        "sub-003"
+      ],
+      "test_subjects": [
+        "sub-001"
+      ]
+    },
+    {
+      "fold": 1,
+      "train_subjects": [
+        "sub-001",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-003",
+        "sub-004"
+      ],
+      "test_subjects": [
+        "sub-002"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-004",
+        "sub-005"
+      ],
+      "test_subjects": [
+        "sub-003"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-005",
+        "sub-006"
+      ],
+      "test_subjects": [
+        "sub-004"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-008",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-006",
+        "sub-007"
+      ],
+      "test_subjects": [
+        "sub-005"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-009",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-007",
+        "sub-008"
+      ],
+      "test_subjects": [
+        "sub-006"
+      ]
+    },
+    {
+      "fold": 6,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-010"
+      ],
+      "val_subjects": [
+        "sub-008",
+        "sub-009"
+      ],
+      "test_subjects": [
+        "sub-007"
+      ]
+    },
+    {
+      "fold": 7,
+      "train_subjects": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007"
+      ],
+      "val_subjects": [
+        "sub-009",
+        "sub-010"
+      ],
+      "test_subjects": [
+        "sub-008"
+      ]
+    },
+    {
+      "fold": 8,
+      "train_subjects": [
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008"
+      ],
+      "val_subjects": [
+        "sub-010",
+        "sub-001"
+      ],
+      "test_subjects": [
+        "sub-009"
+      ]
+    },
+    {
+      "fold": 9,
+      "train_subjects": [
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009"
+      ],
+      "val_subjects": [
+        "sub-001",
+        "sub-002"
+      ],
+      "test_subjects": [
+        "sub-010"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "subject": "sub-001",
+      "record": "sub-001_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-001\\ses-001",
+      "epochs": 615,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "21d54c4cd0c6a9948d414be6c6ad4dcf84f69af8270ad24e4595f5baa957403d",
+        "y.npy": "6b830e8a46d5615c856581cdd7227a910019ac99c1b862236d68fadff4b9af50",
+        "ids.npy": "a7d0d7703525f7ba423f5dcfb21e73464706abf61627df164a9b6baf8e7d2b4b",
+        "complete_v4.json": "b06f3b709ceb52a289573336e130c8d7edd401620ab2b28a39ae65c64ed9ef68"
+      }
+    },
+    {
+      "subject": "sub-001",
+      "record": "sub-001_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-001\\ses-002",
+      "epochs": 658,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "5d166ea8a2f8ded09e72fac622a0347c4ab774832a47f503018a2c98bd0952b3",
+        "y.npy": "d8664c9798aff5397fbb7185a1af9f32d3c0e4a995fc1e97726b83cb1042f93a",
+        "ids.npy": "db5046d6e1b4a9a8b3c070af391ad7bb188fdcabeb09e04c4af34d257b67e116",
+        "complete_v4.json": "767eaf9f36569eca41bbff91cd85cde6f04151c7b93f2bda463056027eb76241"
+      }
+    },
+    {
+      "subject": "sub-002",
+      "record": "sub-002_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-002\\ses-001",
+      "epochs": 827,
+      "montage": "scalp C3-M2",
+      "hashes": {
+        "x.npy": "6319f637879609ea15ba1460e5966129c5482b138c800fa5a925bf4de9487fcd",
+        "y.npy": "35303b159e64aeb01c44c336e69cca22fa6420963ba282c9437b9882b6437d8a",
+        "ids.npy": "ed9c7339391e309593744e0ab5d91d7a0e0c0befb5329686b9bd0f29e15bba66",
+        "complete_v4.json": "f289c6ed2582010325fcb98dd200aa733a84bc4094f3a292ce18c35f6a87a7ae"
+      }
+    },
+    {
+      "subject": "sub-002",
+      "record": "sub-002_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-002\\ses-002",
+      "epochs": 694,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "7c430500a6da4d0b271649624d5b6f1e7cf355da75b04db6e1709ff7d1a5186b",
+        "y.npy": "ad2ed0a75224de04d7706ad8f3d8fb6c5153ecb29028fb596f74ad83ba24bc93",
+        "ids.npy": "9a53be250acc9fc436b6b37e2b5b29cf00c217150379598c2182950e8b914af8",
+        "complete_v4.json": "df238d2ec048f7d2061aec5c342dad1afe00d68030cb573b723ba5c17e69a321"
+      }
+    },
+    {
+      "subject": "sub-003",
+      "record": "sub-003_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-003\\ses-001",
+      "epochs": 408,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "c1753d34647d897072a9f8cb35e0e254f05ad932dce9fa87c3e8bbb103487f1e",
+        "y.npy": "865f01dfdb3cbf545a62f6aaf58940d15d1480d7ff7ebaddacf6fc35510fea66",
+        "ids.npy": "c581f8e9387565658e6447c6317eaf9dd139439c0ecebbe4b100cf87bb904403",
+        "complete_v4.json": "d016be0faa6d44808fd372e80e2c8d2733619f6ce40e3b04cf3cb4332402dd42"
+      }
+    },
+    {
+      "subject": "sub-003",
+      "record": "sub-003_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-003\\ses-002",
+      "epochs": 515,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "cac2e10685f0090a12c14197cf89d032d1bea36399f57fc91a3de60c208f9828",
+        "y.npy": "5543e5432eddfad1c81c86396622b458f0e15523ccb8ff0eca2b32cc546f1617",
+        "ids.npy": "1432349d0211a0653395d7c2e4451f0468e0e3dced26ba567c3aeb22eca3b822",
+        "complete_v4.json": "5f56824bc205ed74aac9660c44ba5d2623c7ff730cf05642df88e6b3e2072256"
+      }
+    },
+    {
+      "subject": "sub-004",
+      "record": "sub-004_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-004\\ses-001",
+      "epochs": 676,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "82c26fa9b712531495d1fa6b7cc248d73e26069f049141f7af057cf9858b6459",
+        "y.npy": "e47dcbeef28fb36c370ddfb3ae76a89c7f7363590047b741a996ac0bf13f1206",
+        "ids.npy": "e21d4409c3ac7146d003ea96230c941446a32b02a5b615ad1295fea6a3b75f94",
+        "complete_v4.json": "e2758eb6c1ee2ffd34cee558493f38b1b92ee6a4e555cebffd94ec4e1a213fce"
+      }
+    },
+    {
+      "subject": "sub-004",
+      "record": "sub-004_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-004\\ses-002",
+      "epochs": 661,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "d1933832347a4f76ade8169729f6dfe1300364fad5e1fa2fcebb538f6be34d1f",
+        "y.npy": "0eab53d4f6292403c7397d2f8160d7e5b07d3af865d0dc9fb4d8c568625d5331",
+        "ids.npy": "28aa1d711eb874487cddb6144a49414699900b252b6830b56a83c471227ba510",
+        "complete_v4.json": "96a33de8a4e3c3996db9a29cffca830bceacd866e063a9ffb8bed7ac28ef272e"
+      }
+    },
+    {
+      "subject": "sub-005",
+      "record": "sub-005_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-005\\ses-001",
+      "epochs": 578,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "cd030fbc9e85a6cacddc202e2984d5c27cf69220d7fe73d85e0f184bc7c8ef52",
+        "y.npy": "5922413b473b4a29fecf580edeb9002de691282ab807a587157f2b14580aeba1",
+        "ids.npy": "1e58e836a20b3e7ddec6e384c1f5a83cfa968b2d454e50ee0208c185b3148f03",
+        "complete_v4.json": "6c54202d3b41eeef1cab837ffde0501b179720a1a35c655003b235061136e7e4"
+      }
+    },
+    {
+      "subject": "sub-005",
+      "record": "sub-005_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-005\\ses-002",
+      "epochs": 692,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "710a5f7d3c88478fe091c52de4f1133726996ccc36ee807284424a17174f5d41",
+        "y.npy": "3d98c6aa303a09b8f0f553f3102aaab743ae0a6105f7c4c7387f77d13fc74dc0",
+        "ids.npy": "8aa8de65540640348662ffbf1ac6a1469029aff4cf4704de721893e1d1303198",
+        "complete_v4.json": "ac3997eb06b7666c2a66232c927c08cd94a692810ff542f7904bb34b758ee822"
+      }
+    },
+    {
+      "subject": "sub-006",
+      "record": "sub-006_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-006\\ses-001",
+      "epochs": 592,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "3a10dd3591d7bb32d0496d88f847c2369063497edf9dccf57a63cd9984588570",
+        "y.npy": "a40ce4724fb4b647e4c09b15ef8ed80afc3a697cf6dc02a8befaa3ecf217074d",
+        "ids.npy": "7029cf291f7e006e60be00744c996820149016ee4c833a109152fbe79446ae46",
+        "complete_v4.json": "4221bcd00d09debc0a49a19fb9220d104e3bce3fd1ed0bfb773523b6e10b5181"
+      }
+    },
+    {
+      "subject": "sub-007",
+      "record": "sub-007_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-007\\ses-001",
+      "epochs": 751,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "59f69b995f30ce5bd59730bf3e0d06c66fb45dc0cd4df76192d99a5baa2b263c",
+        "y.npy": "39ea259eb382c94be74979ff064f8a3b38c4da7737d27d85c197faf69bb9f422",
+        "ids.npy": "63a9ed5c8fc5cd6a710716dfde68222b0c6c91b8759084c2ee535c86784ff25b",
+        "complete_v4.json": "9e07755f4f3a5a75ba3b6b4151edc5341962f23b1d6059b6635a446e890ac834"
+      }
+    },
+    {
+      "subject": "sub-007",
+      "record": "sub-007_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-007\\ses-002",
+      "epochs": 576,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "5b1305228d40dc5c734719cbd49b700bff41632b546ee7ff465cedbfaaeb9b3a",
+        "y.npy": "0addf13a4ed38e5ea19a89009c4f887c7bea63cec214bf7a16336ba4ee7a63a0",
+        "ids.npy": "9fe9f1e9893b1cf581a7ff5bdfb3be1b47f747dc17383d06a059389075664c0b",
+        "complete_v4.json": "6652091de687757348220f4e7a95a3fac546c4a8f75e66be4a02f6288c0b356a"
+      }
+    },
+    {
+      "subject": "sub-008",
+      "record": "sub-008_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-008\\ses-001",
+      "epochs": 768,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "dff3f4b51dbacaae294c7f39a331f143a3180dea7ff4d1e9bf58c31d4dc29719",
+        "y.npy": "64097f11e2dccdfcff0b9dc9429c19d33cf99d910571fe5ddc65f501af0823c0",
+        "ids.npy": "3f48b46588c2b1aab5996f57cf4d9b0510bab3d7343e4603b828461f4a962983",
+        "complete_v4.json": "e9a06520cd3d929eb0eebaa8c6d0e8dd8ae38464e8d66ecb32e33d0fa51b6afc"
+      }
+    },
+    {
+      "subject": "sub-008",
+      "record": "sub-008_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-008\\ses-002",
+      "epochs": 802,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "50e19879d9d95317b838e8116f6694a2bc6f068e528b21622a20620d6026e14a",
+        "y.npy": "452bfdbca56aca1288e29f6f4336640b92ce3f70ff52d6ea80454403f881cc96",
+        "ids.npy": "e69eeafd13876521bc1611d61bd798c66f3caa2272cdc5623579e7c07c676bd4",
+        "complete_v4.json": "fa75554792704109030a956ab0bd5952115a9f23c082c26b8ed068a3d4c55a4b"
+      }
+    },
+    {
+      "subject": "sub-009",
+      "record": "sub-009_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-009\\ses-001",
+      "epochs": 880,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "9fac5ee3680cedf4b5df9950528d2c78642616e655364aa00ed01f46cf1bac0a",
+        "y.npy": "af2e6209a2e4558191a03788660cb0f2c4e092da0d1bde2e19ba0f58953924f9",
+        "ids.npy": "d00e6215f650b15294a64fcb1f697f67f19f61268c8e052958b5ba870d65c2cb",
+        "complete_v4.json": "7c339b27e49e530cff9979da7023031010980f60c4b176a3d083b70fae943edb"
+      }
+    },
+    {
+      "subject": "sub-009",
+      "record": "sub-009_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-009\\ses-002",
+      "epochs": 738,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "0823955f7e3e435253ced15688feef6431c5c67675306381be4effc25e0315e3",
+        "y.npy": "c4733a510996f4191085fc2dd28061a41f1bdf185a5056e8ee78814a6eecb321",
+        "ids.npy": "fb6f4b28fa84a40e366a9555ea50907df4266c4a2fd5b7c263c61fd729e02c23",
+        "complete_v4.json": "3c75cbcfd3feead8b6a078b38a466b37045a488ddbb984230530c9d076e89012"
+      }
+    },
+    {
+      "subject": "sub-010",
+      "record": "sub-010_ses-001",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-010\\ses-001",
+      "epochs": 294,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "c00fd0cdbeda0d4369a5db584721d1e9284def4028faccaa5362d848520e1454",
+        "y.npy": "a394c77f997054357b326d68fd832161ec97b6d2b1d2ea25760c934b0402656b",
+        "ids.npy": "dd0ae3989cd180f5c94309307d4524ae4b0a0114da019d989e9a4354829806b5",
+        "complete_v4.json": "b3a53a51f744e4046d2a27c639f64b3b1a49fc56efdc5ba819df04eecf0a22e7"
+      }
+    },
+    {
+      "subject": "sub-010",
+      "record": "sub-010_ses-002",
+      "folder": "C:\\0Me\\EEG_Project\\mehrshad\\data\\eesm\\processed\\ds005178\\sub-010\\ses-002",
+      "epochs": 501,
+      "montage": "scalp C4-M1",
+      "hashes": {
+        "x.npy": "977a4ef2d2610c307aa2098540939c31bc4551d732175a4e49ee5fc42996078a",
+        "y.npy": "8defc8bddd5a114a629c4d818bb28551525cf878be7344508712cb4ad561fce9",
+        "ids.npy": "935dd04df445b0900409368144380d71c5f0d658ca1bb13589a3d83b0a4095cb",
+        "complete_v4.json": "f44c7aef3cd542466ba7921f95a9c8b2de90ae9950c4f0b475388e24b7354a4a"
+      }
+    }
+  ],
+  "source_hashes": {
+    "mehrshad\\research\\full_training_20261218\\eesm_loso_engine.py": "e48bc05262928f839891d8ccc2ec52d4b939f72ff79bc4f6b526f1502a668a9c",
+    "mehrshad\\research\\full_training_20261218\\run_eesm23_loso.py": "12df511f991476f307803e80446386d0816cf5219f3a720de0f67a27ffe2e492",
+    "mehrshad\\research\\full_training_20261218\\night_normalization.py": "f47a9c5cf45130fc1d8ffec5c56d5604f40453fe2351a7bff3b0d969375bacd4",
+    "mehrshad\\research\\full_training_20261218\\subject_evaluation.py": "a66b31d87b92c437a9adb479a73a1765323bf740019df32a21a2473c96d245ee",
+    "mehrshad\\research\\full_training_20261218\\n1_screen\\features.py": "31aa9448fe748b65c184aff914356b44359086ae2e532bf18f4e36d11eeea757",
+    "mehrshad\\research\\n1_kd_20261216\\kd_pipeline.py": "c732bdaedad5e9d85ecb192787c587023e8235d88e28a1f1dffb55e410328633",
+    "mehrshad\\research\\n1_kd_20261216\\provided_architecture.py": "b986933b1b4a891733ee12f1bda877329d00f23ee21ccd23b548ce0608333234",
+    "mehrshad\\research\\n1_kd_20261216\\groupnorm_adapter.py": "1e16fdcbb93fb9106abde8bd989d45f7e0ec69d2ceb84850b2e4c37c0a0c6576"
+  },
+  "epochs": 40,
+  "patience": 8,
+  "batch": 4,
+  "device": "cuda",
+  "precision": "bf16",
+  "smoke": false,
+  "refinement_seeds": [
+    433,
+    434,
+    435
+  ],
+  "refinement_arms": [
+    "kd_raw",
+    "kd_control",
+    "kd_alpha_direct",
+    "kd_full_dynamic"
+  ],
+  "norm": "GroupNorm; independent complete-night median/IQR scaling and clip10",
+  "loss": "CE N1weight2 + KL T3 +0.5cosine",
+  "amp_initial_scale": null,
+  "calibration": "two inner validation subjects only",
+  "context": "offline BiGRU and offline prepared filtering",
+  "normalization_mode": "robust_night_clip10",
+  "night_normalization": {
+    "sub-001_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.019313093274831772,
+        0.20529892295598984,
+        0.08497515320777893
+      ],
+      "scale": [
+        12.159437229707969,
+        14.224299870441506,
+        7.164223977622033
+      ],
+      "pct_clipped": [
+        1.076260162601626,
+        0.31474254742547425,
+        1.326991869918699
+      ],
+      "post": [
+        {
+          "std": 1.7333972339020367,
+          "p99": 5.406162062950058,
+          "max_abs": 10.0,
+          "pct_clipped": 1.076260162601626
+        },
+        {
+          "std": 1.7640980840993126,
+          "p99": 5.444242235890745,
+          "max_abs": 10.0,
+          "pct_clipped": 0.31474254742547425
+        },
+        {
+          "std": 1.8496820413424597,
+          "p99": 5.989451755262102,
+          "max_abs": 10.0,
+          "pct_clipped": 1.326991869918699
+        }
+      ],
+      "sample_count_per_channel": 1845000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-001_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.17554840445518494,
+        0.15653376281261444,
+        -0.01641719788312912
+      ],
+      "scale": [
+        9.029976242916288,
+        15.279120343477175,
+        9.630722603797201
+      ],
+      "pct_clipped": [
+        0.7094224924012158,
+        0.20182370820668694,
+        1.2536474164133737
+      ],
+      "post": [
+        {
+          "std": 1.5681573585278192,
+          "p99": 4.186490981563323,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7094224924012158
+        },
+        {
+          "std": 1.73038705142528,
+          "p99": 5.2032045881116895,
+          "max_abs": 10.0,
+          "pct_clipped": 0.20182370820668694
+        },
+        {
+          "std": 1.8819650142127724,
+          "p99": 6.431001399563788,
+          "max_abs": 10.0,
+          "pct_clipped": 1.2536474164133737
+        }
+      ],
+      "sample_count_per_channel": 1974000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-002_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.1070510745048523,
+        0.4109857827425003,
+        0.3538321703672409
+      ],
+      "scale": [
+        8.715181170337813,
+        21.991097346622045,
+        14.798448458422554
+      ],
+      "pct_clipped": [
+        0.7514308746473196,
+        0.7002015316404675,
+        0.5683192261185006
+      ],
+      "post": [
+        {
+          "std": 1.7187875314558443,
+          "p99": 5.1510004636104645,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7514308746473196
+        },
+        {
+          "std": 1.903293725531159,
+          "p99": 5.527097087504974,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7002015316404675
+        },
+        {
+          "std": 1.8445766003715758,
+          "p99": 5.633913753134897,
+          "max_abs": 10.0,
+          "pct_clipped": 0.5683192261185006
+        }
+      ],
+      "sample_count_per_channel": 2481000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-002_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.0350202526897192,
+        0.46677476167678833,
+        -0.14212319254875183
+      ],
+      "scale": [
+        7.768137783646011,
+        22.414212980912797,
+        13.056114323834992
+      ],
+      "pct_clipped": [
+        0.5367915465898175,
+        0.4442843419788665,
+        0.6478866474543707
+      ],
+      "post": [
+        {
+          "std": 1.67667368812635,
+          "p99": 4.932115324511267,
+          "max_abs": 10.0,
+          "pct_clipped": 0.5367915465898175
+        },
+        {
+          "std": 1.7639162886512372,
+          "p99": 4.9006886988559435,
+          "max_abs": 10.0,
+          "pct_clipped": 0.4442843419788665
+        },
+        {
+          "std": 1.8587093699973578,
+          "p99": 6.014098602129478,
+          "max_abs": 10.0,
+          "pct_clipped": 0.6478866474543707
+        }
+      ],
+      "sample_count_per_channel": 2082000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-003_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -4.354776620864868,
+        -0.11705369874835014,
+        0.07721416652202606
+      ],
+      "scale": [
+        69.15192464548187,
+        18.53307987233395,
+        9.814785604389913
+      ],
+      "pct_clipped": [
+        2.6392156862745098,
+        0.04681372549019608,
+        0.6086601307189543
+      ],
+      "post": [
+        {
+          "std": 2.5326970938470548,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 2.6392156862745098
+        },
+        {
+          "std": 1.6220025284597377,
+          "p99": 4.926739565117006,
+          "max_abs": 10.0,
+          "pct_clipped": 0.04681372549019608
+        },
+        {
+          "std": 1.8047547380037061,
+          "p99": 5.748445735969819,
+          "max_abs": 10.0,
+          "pct_clipped": 0.6086601307189543
+        }
+      ],
+      "sample_count_per_channel": 1224000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-003_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.3235638290643692,
+        0.24877086281776428,
+        0.0050505539402365685
+      ],
+      "scale": [
+        11.608269254662611,
+        20.023346242774835,
+        11.146755274009276
+      ],
+      "pct_clipped": [
+        2.6614886731391585,
+        0.183042071197411,
+        0.9225242718446602
+      ],
+      "post": [
+        {
+          "std": 2.290466255789056,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 2.6614886731391585
+        },
+        {
+          "std": 1.9589158130227085,
+          "p99": 5.861782354133905,
+          "max_abs": 10.0,
+          "pct_clipped": 0.183042071197411
+        },
+        {
+          "std": 1.9403362569910227,
+          "p99": 6.714444837586384,
+          "max_abs": 10.0,
+          "pct_clipped": 0.9225242718446602
+        }
+      ],
+      "sample_count_per_channel": 1545000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-004_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.018172302283346653,
+        0.6676684617996216,
+        0.2150532379746437
+      ],
+      "scale": [
+        9.089589039822204,
+        17.740273204536717,
+        12.445146914488907
+      ],
+      "pct_clipped": [
+        1.1571499013806708,
+        0.33570019723865874,
+        0.34536489151873767
+      ],
+      "post": [
+        {
+          "std": 1.8688002629081417,
+          "p99": 6.60118360295591,
+          "max_abs": 10.0,
+          "pct_clipped": 1.1571499013806708
+        },
+        {
+          "std": 1.8064400733384014,
+          "p99": 5.161357068505665,
+          "max_abs": 10.0,
+          "pct_clipped": 0.33570019723865874
+        },
+        {
+          "std": 1.7689879337563459,
+          "p99": 5.429399514991371,
+          "max_abs": 10.0,
+          "pct_clipped": 0.34536489151873767
+        }
+      ],
+      "sample_count_per_channel": 2028000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-004_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.006867225514724851,
+        0.6095874309539795,
+        0.2672024518251419
+      ],
+      "scale": [
+        9.385490257495459,
+        16.907556533522914,
+        14.249556363806136
+      ],
+      "pct_clipped": [
+        0.8279374684820978,
+        0.3661623802319718,
+        0.6628340897629854
+      ],
+      "post": [
+        {
+          "std": 1.7693889592697936,
+          "p99": 5.582318636000086,
+          "max_abs": 10.0,
+          "pct_clipped": 0.8279374684820978
+        },
+        {
+          "std": 1.826517794397862,
+          "p99": 5.313600786447663,
+          "max_abs": 10.0,
+          "pct_clipped": 0.3661623802319718
+        },
+        {
+          "std": 1.8684601278956632,
+          "p99": 5.917668849218816,
+          "max_abs": 10.0,
+          "pct_clipped": 0.6628340897629854
+        }
+      ],
+      "sample_count_per_channel": 1983000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-005_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.010092804208397865,
+        0.3850078582763672,
+        -0.18233909457921982
+      ],
+      "scale": [
+        9.967983180706089,
+        15.642153229315799,
+        55.484675362821356
+      ],
+      "pct_clipped": [
+        1.5447520184544408,
+        0.11234140715109574,
+        1.3219723183391003
+      ],
+      "post": [
+        {
+          "std": 1.8598276814244332,
+          "p99": 7.622913831340501,
+          "max_abs": 10.0,
+          "pct_clipped": 1.5447520184544408
+        },
+        {
+          "std": 1.5209535351411325,
+          "p99": 4.091412233811153,
+          "max_abs": 10.0,
+          "pct_clipped": 0.11234140715109574
+        },
+        {
+          "std": 2.27675581620207,
+          "p99": 8.347126762607497,
+          "max_abs": 10.0,
+          "pct_clipped": 1.3219723183391003
+        }
+      ],
+      "sample_count_per_channel": 1734000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-005_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.012467816937714815,
+        0.289886012673378,
+        -0.6091733574867249
+      ],
+      "scale": [
+        9.027176858734103,
+        26.218740982880085,
+        84.75168255430287
+      ],
+      "pct_clipped": [
+        0.5786608863198458,
+        17.721290944123314,
+        2.1094894026974953
+      ],
+      "post": [
+        {
+          "std": 1.6273868426434757,
+          "p99": 4.666784833030102,
+          "max_abs": 10.0,
+          "pct_clipped": 0.5786608863198458
+        },
+        {
+          "std": 4.601942072528428,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 17.721290944123314
+        },
+        {
+          "std": 2.4954755792914547,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 2.1094894026974953
+        }
+      ],
+      "sample_count_per_channel": 2076000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-006_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.1283060535788536,
+        0.49083027243614197,
+        0.2949948012828827
+      ],
+      "scale": [
+        7.711450474881744,
+        16.31536845158978,
+        13.943901221374603
+      ],
+      "pct_clipped": [
+        1.4177364864864865,
+        0.7019144144144144,
+        0.34662162162162163
+      ],
+      "post": [
+        {
+          "std": 1.9184618946122463,
+          "p99": 6.79962037769587,
+          "max_abs": 10.0,
+          "pct_clipped": 1.4177364864864865
+        },
+        {
+          "std": 1.9782895110018752,
+          "p99": 6.050317801051315,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7019144144144144
+        },
+        {
+          "std": 1.7065805835497678,
+          "p99": 4.686003596699022,
+          "max_abs": 10.0,
+          "pct_clipped": 0.34662162162162163
+        }
+      ],
+      "sample_count_per_channel": 1776000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-007_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.06752259656786919,
+        0.30149655044078827,
+        -0.3679340034723282
+      ],
+      "scale": [
+        8.999629462044172,
+        13.711975449710934,
+        76.20579237056452
+      ],
+      "pct_clipped": [
+        0.814513981358189,
+        0.3276964047936085,
+        2.6705281846426985
+      ],
+      "post": [
+        {
+          "std": 1.5609307378547146,
+          "p99": 4.11111497104555,
+          "max_abs": 10.0,
+          "pct_clipped": 0.814513981358189
+        },
+        {
+          "std": 1.580943404727574,
+          "p99": 4.353918219347249,
+          "max_abs": 10.0,
+          "pct_clipped": 0.3276964047936085
+        },
+        {
+          "std": 2.7513318849207726,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 2.6705281846426985
+        }
+      ],
+      "sample_count_per_channel": 2253000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-007_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.030061185359954834,
+        0.25473062694072723,
+        0.06864743679761887
+      ],
+      "scale": [
+        13.08725413689509,
+        12.542935542151287,
+        32.37999097717283
+      ],
+      "pct_clipped": [
+        1.5000578703703704,
+        0.2594328703703704,
+        3.724074074074074
+      ],
+      "post": [
+        {
+          "std": 1.8098799399283187,
+          "p99": 6.966882139318477,
+          "max_abs": 10.0,
+          "pct_clipped": 1.5000578703703704
+        },
+        {
+          "std": 1.4879319543218157,
+          "p99": 4.013066667568784,
+          "max_abs": 10.0,
+          "pct_clipped": 0.2594328703703704
+        },
+        {
+          "std": 2.9590284072836837,
+          "p99": 10.0,
+          "max_abs": 10.0,
+          "pct_clipped": 3.724074074074074
+        }
+      ],
+      "sample_count_per_channel": 1728000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-008_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.02500199619680643,
+        0.21699553728103638,
+        0.11548572778701782
+      ],
+      "scale": [
+        8.370990619706882,
+        13.097165713695194,
+        10.401164597409606
+      ],
+      "pct_clipped": [
+        0.5972656249999999,
+        0.15698784722222223,
+        0.18984375
+      ],
+      "post": [
+        {
+          "std": 1.5603470285309335,
+          "p99": 4.3776303735507085,
+          "max_abs": 10.0,
+          "pct_clipped": 0.5972656249999999
+        },
+        {
+          "std": 1.4896904974946,
+          "p99": 4.044462786937594,
+          "max_abs": 10.0,
+          "pct_clipped": 0.15698784722222223
+        },
+        {
+          "std": 1.5411294124925436,
+          "p99": 4.353557495750889,
+          "max_abs": 10.0,
+          "pct_clipped": 0.18984375
+        }
+      ],
+      "sample_count_per_channel": 2304000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-008_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.024703530594706535,
+        0.24850903451442719,
+        0.11037769913673401
+      ],
+      "scale": [
+        8.97638833441156,
+        14.156457354168255,
+        11.228601869161709
+      ],
+      "pct_clipped": [
+        0.6991271820448878,
+        1.635743973399834,
+        0.3166251039068994
+      ],
+      "post": [
+        {
+          "std": 1.5799194105544956,
+          "p99": 4.484976557335255,
+          "max_abs": 10.0,
+          "pct_clipped": 0.6991271820448878
+        },
+        {
+          "std": 2.048674379181845,
+          "p99": 7.817398872973905,
+          "max_abs": 10.0,
+          "pct_clipped": 1.635743973399834
+        },
+        {
+          "std": 1.6019593096369344,
+          "p99": 4.560315318782478,
+          "max_abs": 10.0,
+          "pct_clipped": 0.3166251039068994
+        }
+      ],
+      "sample_count_per_channel": 2406000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-009_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.046134768053889275,
+        0.36889122426509857,
+        0.21143987774848938
+      ],
+      "scale": [
+        7.897066047628531,
+        14.037881633179069,
+        11.857635902043311
+      ],
+      "pct_clipped": [
+        0.906060606060606,
+        0.7074621212121212,
+        0.7720075757575757
+      ],
+      "post": [
+        {
+          "std": 1.9529246422185378,
+          "p99": 6.72329800870137,
+          "max_abs": 10.0,
+          "pct_clipped": 0.906060606060606
+        },
+        {
+          "std": 2.0304251402545237,
+          "p99": 6.23679234340793,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7074621212121212
+        },
+        {
+          "std": 1.9847531324480654,
+          "p99": 6.136717243932247,
+          "max_abs": 10.0,
+          "pct_clipped": 0.7720075757575757
+        }
+      ],
+      "sample_count_per_channel": 2640000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-009_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        -0.01497489120811224,
+        0.35295502841472626,
+        0.20508311688899994
+      ],
+      "scale": [
+        7.297514537228308,
+        29.100586373417087,
+        11.02487955290912
+      ],
+      "pct_clipped": [
+        0.6449864498644987,
+        0.2559620596205962,
+        1.8190605239385729
+      ],
+      "post": [
+        {
+          "std": 1.7677711215045104,
+          "p99": 5.569170231245343,
+          "max_abs": 10.0,
+          "pct_clipped": 0.6449864498644987
+        },
+        {
+          "std": 1.7174478183335016,
+          "p99": 4.499349611521786,
+          "max_abs": 10.0,
+          "pct_clipped": 0.2559620596205962
+        },
+        {
+          "std": 2.3390352541703776,
+          "p99": 9.133818952775833,
+          "max_abs": 10.0,
+          "pct_clipped": 1.8190605239385729
+        }
+      ],
+      "sample_count_per_channel": 2214000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-010_ses-001": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.006849834695458412,
+        0.022725087590515614,
+        0.2224000170826912
+      ],
+      "scale": [
+        7.206055055803448,
+        14.470897886392576,
+        10.740887515402287
+      ],
+      "pct_clipped": [
+        2.0234693877551018,
+        0.40793650793650793,
+        0.9841269841269842
+      ],
+      "post": [
+        {
+          "std": 2.002706821900205,
+          "p99": 9.409777349802534,
+          "max_abs": 10.0,
+          "pct_clipped": 2.0234693877551018
+        },
+        {
+          "std": 1.6130560145423636,
+          "p99": 4.73203400692257,
+          "max_abs": 10.0,
+          "pct_clipped": 0.40793650793650793
+        },
+        {
+          "std": 1.932349512889637,
+          "p99": 6.662233887448359,
+          "max_abs": 10.0,
+          "pct_clipped": 0.9841269841269842
+        }
+      ],
+      "sample_count_per_channel": 882000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    },
+    "sub-010_ses-002": {
+      "mode": "robust_night_clip10",
+      "med": [
+        0.04053711146116257,
+        0.07039099931716919,
+        0.11606569588184357
+      ],
+      "scale": [
+        8.415437625994901,
+        17.2732459976583,
+        11.651275830299403
+      ],
+      "pct_clipped": [
+        1.3741849634065204,
+        0.12235528942115768,
+        0.21723220226214238
+      ],
+      "post": [
+        {
+          "std": 1.7744209656885177,
+          "p99": 6.413406017082128,
+          "max_abs": 10.0,
+          "pct_clipped": 1.3741849634065204
+        },
+        {
+          "std": 1.4407454430601223,
+          "p99": 3.942397908129121,
+          "max_abs": 10.0,
+          "pct_clipped": 0.12235528942115768
+        },
+        {
+          "std": 1.5534449006278739,
+          "p99": 4.499945661595969,
+          "max_abs": 10.0,
+          "pct_clipped": 0.21723220226214238
+        }
+      ],
+      "sample_count_per_channel": 1503000,
+      "fit_scope": "own complete retained night; waveform only; offline"
+    }
+  },
+  "baseline_protocol_sha256": "ac91735a19c17a2b9a5399f5abd54df3483d058c09a2c9b76c95473141966ce6",
+  "normalization_scope": "label-free whole-night offline adaptation; not causal online",
+  "dynamic_feature_signal": "same robustly normalized and clipped ear waveform"
+}
