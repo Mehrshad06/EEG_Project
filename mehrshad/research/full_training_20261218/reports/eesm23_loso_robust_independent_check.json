@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "independent_numeric_comparisons": 5400,
+  "paired_metric_bootstraps_verified": 18,
+  "subject_rows": 300,
+  "test_subjects": 10,
+  "bootstrap_resamples": 10000,
+  "nan_inf_found": false,
+  "method": "Independent saved-logit sklearn metrics and direct numpy paired resampling; tolerance1e-12"
+}
